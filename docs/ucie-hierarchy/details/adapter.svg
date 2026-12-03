@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1842" height="4656" viewBox="0 0 1842 4656" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" style="background:#f8fafc">
+  <defs>
+    <marker id="ah-solid" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1f2937"/></marker>
+    <marker id="ah-thin" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker>
+    <marker id="ah-stream" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5C5C00"/></marker>
+    <marker id="ah-axil" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0D47A1"/></marker>
+    <marker id="ah-tilelink" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#00796B"/></marker>
+    <marker id="ah-cdc" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6A1B9A"/></marker>
+    <marker id="ah-open" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0.5,0.5 L0.5,5.5 L8,3 z" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/></marker>
+  </defs>
+  <rect width="1842" height="4656" fill="#f8fafc" id="_canvas_bg"/>
+  <text x="785.0" y="24" text-anchor="middle" font-size="21" font-weight="600" fill="#1f2937" letter-spacing="0.2">D2DAdapter · mainband, sideband and stall handshakes</text>
+  <rect id="group_D2DAdapter" x="332" y="38" width="906" height="488" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="346" y="56" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">D2DADAPTER</text>
+  <rect id="group_wiring_D2DAdapter" x="20" y="750" width="968" height="3870" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="34" y="768" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">D2DADAPTER / RTL IO CONNECTIONS</text>
+  <rect id="fdi" x="36" y="244" width="250" height="90" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="161" y="287" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">FDI</text>
+  <text x="161" y="303" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">ProtocolLayer</text>
+  <rect id="rdi" x="1284" y="244" width="250" height="90" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1409" y="287" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RDI</text>
+  <text x="1409" y="303" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">LogicalPhy</text>
+  <rect id="fstall" x="348" y="66" width="250" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="473" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">FDIStallHandler</text>
+  <rect id="manager" x="660" y="66" width="250" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="785" y="109" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">AdapterSM</text>
+  <text x="785" y="125" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">linkManager</text>
+  <rect id="rstall" x="972" y="66" width="250" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1097" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RDIStallHandler</text>
+  <rect id="main" x="660" y="244" width="250" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="785" y="287" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DMainbandModule</text>
+  <text x="785" y="303" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">TX/RX buffers + TX stall FSM</text>
+  <rect id="sb" x="660" y="422" width="250" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="785" y="472" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DSidebandModule</text>
+  <rect id="wire_7" x="36" y="778" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="821" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DMainbandModule · d2dMainband</text>
+  <text x="247" y="837" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_8" x="660" y="778" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="821" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="816" y="837" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_9" x="36" y="956" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="999" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DMainbandModule · d2dMainband</text>
+  <text x="247" y="1015" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi · Bundle</text>
+  <rect id="wire_10" x="660" y="956" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="999" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="816" y="1015" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi · Rdi</text>
+  <rect id="wire_11" x="36" y="1134" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="1177" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DMainbandModule · d2dMainband</text>
+  <text x="247" y="1193" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.state · D2DMainbandStateIO</text>
+  <rect id="wire_12" x="660" y="1134" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="1177" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RDIStallHandler · rdiStallHandler</text>
+  <text x="816" y="1193" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.mainbandStallDone</text>
+  <rect id="wire_13" x="36" y="1312" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="1355" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DSidebandModule · d2dSideband</text>
+  <text x="247" y="1371" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_14" x="660" y="1312" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="1355" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="816" y="1371" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_15" x="36" y="1490" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="1533" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DSidebandModule · d2dSideband</text>
+  <text x="247" y="1549" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi · Bundle</text>
+  <rect id="wire_16" x="660" y="1490" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="1533" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="816" y="1549" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi · Rdi</text>
+  <rect id="wire_17" x="36" y="1668" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="1711" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DSidebandModule · d2dSideband</text>
+  <text x="247" y="1727" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.regs · AdapterSidebandStatusIO</text>
+  <rect id="wire_18" x="660" y="1668" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="1711" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="816" y="1727" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.regs · AdapterRegIO</text>
+  <rect id="wire_19" x="36" y="1846" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="1889" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DSidebandModule · d2dSideband</text>
+  <text x="247" y="1905" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.sb · D2DSidebandModuleIO</text>
+  <rect id="wire_20" x="660" y="1846" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="1889" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">AdapterSM · linkManager</text>
+  <text x="816" y="1905" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.sb</text>
+  <rect id="wire_21" x="36" y="2024" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="2067" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">FDIStallHandler · fdiStallHandler</text>
+  <text x="247" y="2083" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.linkStallDone</text>
+  <rect id="wire_22" x="660" y="2024" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="2067" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">AdapterSM · linkManager</text>
+  <text x="816" y="2083" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.linkmgmt</text>
+  <rect id="wire_23" x="36" y="2202" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="2245" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">FDIStallHandler · fdiStallHandler</text>
+  <text x="247" y="2261" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.plStallReq</text>
+  <rect id="wire_24" x="660" y="2202" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="2245" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="816" y="2261" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_25" x="36" y="2380" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="2423" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DMainbandModule · d2dMainband</text>
+  <text x="247" y="2439" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.state · D2DMainbandStateIO</text>
+  <rect id="wire_26" x="660" y="2380" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="2423" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="816" y="2439" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_27" x="36" y="2558" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="2601" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">FDIStallHandler · fdiStallHandler</text>
+  <text x="247" y="2617" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.lpStallAck</text>
+  <rect id="wire_28" x="660" y="2558" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="2601" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="816" y="2617" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_29" x="36" y="2736" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="2779" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="247" y="2795" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_30" x="660" y="2736" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="2779" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">AdapterSM · linkManager</text>
+  <text x="816" y="2795" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi</text>
+  <rect id="wire_31" x="36" y="2914" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="2957" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="247" y="2973" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi · Rdi</text>
+  <rect id="wire_32" x="660" y="2914" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="2957" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">AdapterSM · linkManager</text>
+  <text x="816" y="2973" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi</text>
+  <rect id="wire_33" x="36" y="3092" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="3135" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="247" y="3151" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi · Rdi</text>
+  <rect id="wire_34" x="660" y="3092" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="3135" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RDIStallHandler · rdiStallHandler</text>
+  <text x="816" y="3151" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.plStallReq</text>
+  <rect id="wire_35" x="36" y="3270" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="3313" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DMainbandModule · d2dMainband</text>
+  <text x="247" y="3329" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.state · D2DMainbandStateIO</text>
+  <rect id="wire_36" x="660" y="3270" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="3313" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">AdapterSM · linkManager</text>
+  <text x="816" y="3329" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi</text>
+  <rect id="wire_37" x="36" y="3448" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="3491" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="247" y="3507" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.regs · AdapterRegIO</text>
+  <rect id="wire_38" x="660" y="3448" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="3491" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">AdapterSM · linkManager</text>
+  <text x="816" y="3507" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.link</text>
+  <rect id="wire_39" x="36" y="3626" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="3669" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">FDIStallHandler · fdiStallHandler</text>
+  <text x="247" y="3685" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.linkStallReq</text>
+  <rect id="wire_40" x="660" y="3626" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="3669" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">AdapterSM · linkManager</text>
+  <text x="816" y="3685" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.linkmgmt</text>
+  <rect id="wire_41" x="36" y="3804" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="3847" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="247" y="3863" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.regs · AdapterRegIO</text>
+  <rect id="wire_42" x="660" y="3804" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="3847" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">AdapterSM · linkManager</text>
+  <text x="816" y="3863" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.param</text>
+  <rect id="wire_43" x="36" y="3982" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="4025" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="247" y="4041" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_44" x="660" y="3982" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="4025" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="816" y="4041" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_45" x="36" y="4160" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="4203" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="247" y="4219" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi · Rdi</text>
+  <rect id="wire_46" x="660" y="4160" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="4203" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="816" y="4219" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_47" x="36" y="4338" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="4381" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DAdapter IO · D2DAdapterIO</text>
+  <text x="247" y="4397" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi · Rdi</text>
+  <rect id="wire_48" x="660" y="4338" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="4381" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RDIStallHandler · rdiStallHandler</text>
+  <text x="816" y="4397" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.lpStallAck</text>
+  <rect id="wire_49" x="36" y="4516" width="422" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="247" y="4559" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">D2DMainbandModule · d2dMainband</text>
+  <text x="247" y="4575" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.state · D2DMainbandStateIO</text>
+  <rect id="wire_50" x="660" y="4516" width="312" height="90" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="816" y="4559" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RDIStallHandler · rdiStallHandler</text>
+  <text x="816" y="4575" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.mainbandStallReq</text>
+  <mask id="edge-label-clearance" maskUnits="userSpaceOnUse">
+    <rect width="1842" height="4656" fill="#ffffff"/>
+    <rect x="413.9" y="264.0" width="118.2" height="19.0" fill="#000000"/>
+    <rect x="1037.9" y="249.0" width="118.2" height="19.0" fill="#000000"/>
+    <rect x="313.3" y="179.0" width="30.7" height="19.0" fill="#000000"/>
+    <rect x="625.3" y="86.0" width="30.7" height="19.0" fill="#000000"/>
+    <rect x="1259.0" y="190.5" width="84.0" height="19.0" fill="#000000"/>
+    <rect x="841.0" y="198.0" width="94.0" height="19.0" fill="#000000"/>
+    <rect x="749.3" y="168.5" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="999.0" y="296.5" width="56.5" height="19.0" fill="#000000"/>
+    <rect x="347.1" y="317.5" width="64.9" height="19.0" fill="#000000"/>
+    <rect x="1103.0" y="379.8" width="64.9" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="784.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="824.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="962.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="1002.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="491.6" y="1160.0" width="134.9" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="1318.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="1358.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="1496.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="1536.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="1694.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="1852.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="547.0" y="1892.0" width="24.0" height="19.0" fill="#000000"/>
+    <rect x="527.0" y="2050.0" width="64.0" height="19.0" fill="#000000"/>
+    <rect x="522.8" y="2228.0" width="72.4" height="19.0" fill="#000000"/>
+    <rect x="519.5" y="2406.0" width="79.0" height="19.0" fill="#000000"/>
+    <rect x="524.1" y="2584.0" width="69.8" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="2742.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="2782.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="2920.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="546.2" y="2960.0" width="25.7" height="19.0" fill="#000000"/>
+    <rect x="522.8" y="3118.0" width="72.4" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="3296.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="540.7" y="3474.0" width="36.5" height="19.0" fill="#000000"/>
+    <rect x="517.4" y="3652.0" width="83.2" height="19.0" fill="#000000"/>
+    <rect x="529.9" y="3830.0" width="58.2" height="19.0" fill="#000000"/>
+    <rect x="512.8" y="4008.0" width="92.4" height="19.0" fill="#000000"/>
+    <rect x="527.4" y="4186.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="524.1" y="4364.0" width="69.8" height="19.0" fill="#000000"/>
+    <rect x="495.7" y="4542.0" width="126.5" height="19.0" fill="#000000"/>
+  </mask>
+  <path id="edge_fdi_to_main" d="M 286.0,289.0 L 660.0,289.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_main_to_rdi" d="M 910.0,274.0 L 1284.0,274.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_fstall_to_fdi" d="M 348.0,111.0 L 318.0,111.0 L 318.0,266.0 L 286.0,266.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_manager_to_fstall" d="M 660.0,111.0 L 629.0,111.0 L 598.0,111.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_rdi_to_rstall" d="M 1284.0,289.0 L 1253.0,289.0 L 1253.0,111.0 L 1222.0,111.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_rstall_to_main" d="M 972.0,111.0 L 941.0,111.0 L 941.0,304.0 L 910.0,304.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_manager_to_main" d="M 743.3,156.0 L 743.3,200.0 L 785.0,200.0 L 785.0,244.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_manager_to_sb" d="M 880.0,156.0 L 880.0,175.0 L 993.0,175.0 L 993.0,437.0 L 910.0,437.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_fdi_to_sb" d="M 286.0,311.5 L 473.0,311.5 L 473.0,467.0 L 660.0,467.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_sb_to_rdi" d="M 910.0,467.0 L 1097.0,467.0 L 1097.0,311.5 L 1284.0,311.5" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_7_to_wire_8" d="M 458.0,803.0 L 660.0,803.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_8_to_wire_7" d="M 660.0,843.0 L 458.0,843.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_9_to_wire_10" d="M 458.0,981.0 L 660.0,981.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_10_to_wire_9" d="M 660.0,1021.0 L 458.0,1021.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_11_to_wire_12" d="M 458.0,1179.0 L 660.0,1179.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_13_to_wire_14" d="M 458.0,1337.0 L 660.0,1337.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_14_to_wire_13" d="M 660.0,1377.0 L 458.0,1377.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_15_to_wire_16" d="M 458.0,1515.0 L 660.0,1515.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_16_to_wire_15" d="M 660.0,1555.0 L 458.0,1555.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_17_to_wire_18" d="M 458.0,1713.0 L 660.0,1713.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_19_to_wire_20" d="M 458.0,1871.0 L 660.0,1871.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_20_to_wire_19" d="M 660.0,1911.0 L 458.0,1911.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_21_to_wire_22" d="M 458.0,2069.0 L 660.0,2069.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_23_to_wire_24" d="M 458.0,2247.0 L 660.0,2247.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_26_to_wire_25" d="M 660.0,2425.0 L 458.0,2425.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_28_to_wire_27" d="M 660.0,2603.0 L 458.0,2603.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_29_to_wire_30" d="M 458.0,2761.0 L 660.0,2761.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_30_to_wire_29" d="M 660.0,2801.0 L 458.0,2801.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_31_to_wire_32" d="M 458.0,2939.0 L 660.0,2939.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_32_to_wire_31" d="M 660.0,2979.0 L 458.0,2979.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_33_to_wire_34" d="M 458.0,3137.0 L 660.0,3137.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_36_to_wire_35" d="M 660.0,3315.0 L 458.0,3315.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_38_to_wire_37" d="M 660.0,3493.0 L 458.0,3493.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_40_to_wire_39" d="M 660.0,3671.0 L 458.0,3671.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_42_to_wire_41" d="M 660.0,3849.0 L 458.0,3849.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_44_to_wire_43" d="M 660.0,4027.0 L 458.0,4027.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_46_to_wire_45" d="M 660.0,4205.0 L 458.0,4205.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_48_to_wire_47" d="M 660.0,4383.0 L 458.0,4383.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_50_to_wire_49" d="M 660.0,4561.0 L 458.0,4561.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <text x="473.0" y="278.8" text-anchor="middle" font-size="15" fill="#1f2937">mainband TX/RX</text>
+  <text x="1097.0" y="263.8" text-anchor="middle" font-size="15" fill="#1f2937">mainband TX/RX</text>
+  <text x="328.7" y="193.8" text-anchor="middle" font-size="15" fill="#1f2937">stall</text>
+  <text x="640.7" y="100.8" text-anchor="middle" font-size="15" fill="#1f2937">stall</text>
+  <text x="1301.0" y="205.2" text-anchor="middle" font-size="15" fill="#1f2937">stall req/ack</text>
+  <text x="888.0" y="212.8" text-anchor="middle" font-size="15" fill="#1f2937">stall req/done</text>
+  <text x="780.9" y="183.2" text-anchor="middle" font-size="15" fill="#1f2937">link state</text>
+  <text x="1027.3" y="311.2" text-anchor="middle" font-size="15" fill="#1f2937">SB msg</text>
+  <text x="379.5" y="332.2" text-anchor="middle" font-size="15" fill="#1f2937">cfg/credit</text>
+  <text x="1135.4" y="394.5" text-anchor="middle" font-size="15" fill="#1f2937">cfg/credit</text>
+  <text x="559.0" y="798.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="559.0" y="838.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="559.0" y="976.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="559.0" y="1016.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="559.0" y="1174.8" text-anchor="middle" font-size="15" fill="#1f2937">mainbandStallDone</text>
+  <text x="559.0" y="1332.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="559.0" y="1372.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="559.0" y="1510.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="559.0" y="1550.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="559.0" y="1708.8" text-anchor="middle" font-size="15" fill="#1f2937">8 signals</text>
+  <text x="559.0" y="1866.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="559.0" y="1906.8" text-anchor="middle" font-size="15" fill="#1f2937">snt</text>
+  <text x="559.0" y="2064.8" text-anchor="middle" font-size="15" fill="#1f2937">stalldone</text>
+  <text x="559.0" y="2242.8" text-anchor="middle" font-size="15" fill="#1f2937">plStallReq</text>
+  <text x="559.0" y="2420.8" text-anchor="middle" font-size="15" fill="#1f2937">rxActiveSts</text>
+  <text x="559.0" y="2598.8" text-anchor="middle" font-size="15" fill="#1f2937">lpStallAck</text>
+  <text x="559.0" y="2756.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="559.0" y="2796.8" text-anchor="middle" font-size="15" fill="#1f2937">4 signals</text>
+  <text x="559.0" y="2934.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="559.0" y="2974.8" text-anchor="middle" font-size="15" fill="#1f2937">req</text>
+  <text x="559.0" y="3132.8" text-anchor="middle" font-size="15" fill="#1f2937">plStallReq</text>
+  <text x="559.0" y="3310.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="559.0" y="3488.8" text-anchor="middle" font-size="15" fill="#1f2937">state</text>
+  <text x="559.0" y="3666.8" text-anchor="middle" font-size="15" fill="#1f2937">linkStallReq</text>
+  <text x="559.0" y="3844.8" text-anchor="middle" font-size="15" fill="#1f2937">success</text>
+  <text x="559.0" y="4022.8" text-anchor="middle" font-size="15" fill="#1f2937">plProtocolVld</text>
+  <text x="559.0" y="4200.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="559.0" y="4378.8" text-anchor="middle" font-size="15" fill="#1f2937">lpStallAck</text>
+  <text x="559.0" y="4556.8" text-anchor="middle" font-size="15" fill="#1f2937">mainbandStallReq</text>
+  <rect id="legend_card" x="1586" y="46" width="240" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+  <text x="1706" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937" letter-spacing="0.4">Clock domains</text>
+  <rect x="1600" y="86" width="22" height="14" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.2" rx="2"/>
+  <text x="1632" y="98" font-size="13" fill="#1f2937">sbClk</text>
+</svg>

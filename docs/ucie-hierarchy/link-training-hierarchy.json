@@ -1,0 +1,340 @@
+{
+  "title": "LinkTrainingSM · phase control and training handshakes",
+  "top": "LinkTrainingSM",
+  "legend": "compact",
+  "domains": {
+    "sbClk": {
+      "color": "#BFDBFE",
+      "border": "#1D4ED8"
+    }
+  },
+  "groups": {
+    "Training phase control": {
+      "label": "Training phase control"
+    },
+    "SBInitSM": {
+      "label": "SBInitSM"
+    },
+    "MBInitSM": {
+      "label": "MBInitSM"
+    },
+    "MBTrainSM": {
+      "label": "MBTrainSM"
+    }
+  },
+  "blocks": [
+    {
+      "id": "ltsm",
+      "label": "LinkTrainingSM",
+      "row": 0,
+      "col": 0,
+      "sublabel": "start / done · SubFsmControlIO",
+      "group": "Training phase control",
+      "domain": "sbClk"
+    },
+    {
+      "id": "sb",
+      "label": "SBInitSM",
+      "row": 0,
+      "col": 1,
+      "sublabel": "io.fsmCtrl",
+      "group": "Training phase control",
+      "domain": "sbClk"
+    },
+    {
+      "id": "mbi",
+      "label": "MBInitSM",
+      "row": 1,
+      "col": 1,
+      "sublabel": "io.fsmCtrl",
+      "group": "Training phase control",
+      "domain": "sbClk"
+    },
+    {
+      "id": "mbt",
+      "label": "MBTrainSM",
+      "row": 2,
+      "col": 1,
+      "sublabel": "io.fsmCtrl / io.trainingCtrl",
+      "group": "Training phase control",
+      "domain": "sbClk"
+    },
+    {
+      "id": "tn",
+      "label": "PHY lane trainer",
+      "row": 3,
+      "col": 1,
+      "sublabel": "PhyTrainIO.mbTrain",
+      "external": true
+    },
+    {
+      "id": "sbreq",
+      "label": "SBInitRequester",
+      "row": 0,
+      "col": 3,
+      "sublabel": "requester.io.outOfReset",
+      "group": "SBInitSM",
+      "domain": "sbClk"
+    },
+    {
+      "id": "sbresp",
+      "label": "SBInitResponder",
+      "row": 0,
+      "col": 4,
+      "sublabel": "responder.io.start",
+      "group": "SBInitSM",
+      "domain": "sbClk"
+    },
+    {
+      "id": "mireq",
+      "label": "MBInitRequester",
+      "row": 1,
+      "col": 3,
+      "sublabel": "requesterRdy / txWidthChanged",
+      "group": "MBInitSM",
+      "domain": "sbClk"
+    },
+    {
+      "id": "miresp",
+      "label": "MBInitResponder",
+      "row": 1,
+      "col": 4,
+      "sublabel": "responderRdy / rxWidthChanged",
+      "group": "MBInitSM",
+      "domain": "sbClk"
+    },
+    {
+      "id": "mtreq",
+      "label": "MBTrainRequester",
+      "row": 2,
+      "col": 3,
+      "sublabel": "local initiating and ready",
+      "group": "MBTrainSM",
+      "domain": "sbClk"
+    },
+    {
+      "id": "mtresp",
+      "label": "MBTrainResponder",
+      "row": 2,
+      "col": 4,
+      "sublabel": "responder ready and remote status",
+      "group": "MBTrainSM",
+      "domain": "sbClk"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ltsm",
+      "to": "sb",
+      "width": "SBINIT start/done",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            293,
+            98
+          ],
+          [
+            448,
+            98
+          ]
+        ]
+      }
+    },
+    {
+      "from": "ltsm",
+      "to": "mbi",
+      "width": "start/done",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            293,
+            116
+          ],
+          [
+            343,
+            116
+          ],
+          [
+            343,
+            292
+          ],
+          [
+            448,
+            292
+          ]
+        ]
+      },
+      "label": {
+        "segment": 1,
+        "t": 0.53,
+        "dx": -1
+      }
+    },
+    {
+      "from": "ltsm",
+      "to": "mbt",
+      "width": "start/done",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            293,
+            134
+          ],
+          [
+            390,
+            134
+          ],
+          [
+            390,
+            468
+          ],
+          [
+            448,
+            468
+          ]
+        ]
+      },
+      "label": {
+        "segment": 1,
+        "t": 0.66,
+        "dx": 1
+      }
+    },
+    {
+      "from": "mbt",
+      "to": "tn",
+      "width": "trainingCtrl",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            570.5,
+            506
+          ],
+          [
+            570.5,
+            606
+          ]
+        ]
+      }
+    },
+    {
+      "from": "sb",
+      "to": "sbreq",
+      "width": "start",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            693,
+            116
+          ],
+          [
+            1248,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "mbi",
+      "to": "mireq",
+      "width": "start / PHY params",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            693,
+            292
+          ],
+          [
+            1248,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "mbt",
+      "to": "mtreq",
+      "width": "start / train params",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            693,
+            468
+          ],
+          [
+            1248,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "sbreq",
+      "to": "sbresp",
+      "width": "outOfReset",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1493,
+            116
+          ],
+          [
+            1648,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "mireq",
+      "to": "miresp",
+      "width": "ready / width change",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1493,
+            292
+          ],
+          [
+            1648,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "mtreq",
+      "to": "mtresp",
+      "width": "ready / phase status",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1493,
+            468
+          ],
+          [
+            1648,
+            468
+          ]
+        ]
+      }
+    }
+  ],
+  "grid": {
+    "cell_w": 245,
+    "cell_h": 76,
+    "gutter_x": 155,
+    "gutter_y": 100,
+    "margin": 48
+  }
+}

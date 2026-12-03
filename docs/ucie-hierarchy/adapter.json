@@ -1,0 +1,212 @@
+{
+  "title": "D2DAdapter · mainband, sideband and stall handshakes",
+  "top": "D2DAdapter",
+  "domains": {
+    "sbClk": {}
+  },
+  "blocks": [
+    {
+      "id": "fdi",
+      "row": 1,
+      "col": 0,
+      "label": "FDI",
+      "external": true,
+      "sublabel": "ProtocolLayer"
+    },
+    {
+      "id": "rdi",
+      "row": 1,
+      "col": 4,
+      "label": "RDI",
+      "external": true,
+      "sublabel": "LogicalPhy"
+    },
+    {
+      "id": "fstall",
+      "row": 0,
+      "col": 1,
+      "label": "FDIStallHandler",
+      "domain": "sbClk",
+      "group": "D2DAdapter"
+    },
+    {
+      "id": "manager",
+      "row": 0,
+      "col": 2,
+      "label": "AdapterSM",
+      "domain": "sbClk",
+      "sublabel": "linkManager",
+      "group": "D2DAdapter"
+    },
+    {
+      "id": "rstall",
+      "row": 0,
+      "col": 3,
+      "label": "RDIStallHandler",
+      "domain": "sbClk",
+      "group": "D2DAdapter"
+    },
+    {
+      "id": "main",
+      "row": 1,
+      "col": 2,
+      "label": "D2DMainbandModule",
+      "domain": "sbClk",
+      "sublabel": "TX/RX buffers + TX stall FSM",
+      "group": "D2DAdapter"
+    },
+    {
+      "id": "sb",
+      "row": 2,
+      "col": 2,
+      "label": "D2DSidebandModule",
+      "domain": "sbClk",
+      "group": "D2DAdapter"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fdi",
+      "to": "main",
+      "kind": "generic",
+      "width": "mainband TX/RX",
+      "route": {
+        "points": [
+          [
+            286,
+            289
+          ],
+          [
+            660,
+            289
+          ]
+        ]
+      }
+    },
+    {
+      "from": "main",
+      "to": "rdi",
+      "kind": "generic",
+      "width": "mainband TX/RX",
+      "route": {
+        "points": [
+          [
+            910,
+            274
+          ],
+          [
+            1284,
+            274
+          ]
+        ]
+      }
+    },
+    {
+      "from": "fstall",
+      "to": "fdi",
+      "kind": "generic",
+      "width": "stall",
+      "route": {
+        "points": [
+          [
+            348,
+            111
+          ],
+          [
+            318,
+            111
+          ],
+          [
+            318,
+            266
+          ],
+          [
+            286,
+            266
+          ]
+        ]
+      }
+    },
+    {
+      "from": "manager",
+      "to": "fstall",
+      "kind": "generic",
+      "width": "stall"
+    },
+    {
+      "from": "rdi",
+      "to": "rstall",
+      "kind": "generic",
+      "width": "stall req/ack"
+    },
+    {
+      "from": "rstall",
+      "to": "main",
+      "kind": "generic",
+      "width": "stall req/done"
+    },
+    {
+      "from": "manager",
+      "to": "main",
+      "kind": "generic",
+      "width": "link state"
+    },
+    {
+      "from": "manager",
+      "to": "sb",
+      "kind": "generic",
+      "width": "SB msg",
+      "route": {
+        "points": [
+          [
+            880,
+            156
+          ],
+          [
+            880,
+            175
+          ],
+          [
+            993,
+            175
+          ],
+          [
+            993,
+            437
+          ],
+          [
+            910,
+            437
+          ]
+        ]
+      }
+    },
+    {
+      "from": "fdi",
+      "to": "sb",
+      "kind": "generic",
+      "width": "cfg/credit"
+    },
+    {
+      "from": "sb",
+      "to": "rdi",
+      "kind": "generic",
+      "width": "cfg/credit",
+      "label": {
+        "segment": 1,
+        "t": 0.5,
+        "dx": 0
+      }
+    }
+  ],
+  "legend": "compact",
+  "groups": {
+    "D2DAdapter": {}
+  },
+  "grid": {
+    "cell_w": 250,
+    "cell_h": 90,
+    "gutter_x": 62,
+    "gutter_y": 88
+  }
+}

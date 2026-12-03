@@ -1,0 +1,6433 @@
+{
+  "title": "LogPhySidebandChannel · source hierarchy and state registers",
+  "top": "LogPhySidebandChannel",
+  "domains": {
+    "sbClk": {}
+  },
+  "blocks": [
+    {
+      "id": "n0",
+      "row": 0,
+      "col": 0,
+      "label": "SidebandInterfaceNode",
+      "domain": "sbClk",
+      "sublabel": "fdiIntfNode",
+      "group": "D2DSidebandChannel"
+    },
+    {
+      "id": "n1",
+      "row": 0,
+      "col": 1,
+      "label": "SidebandSwitch",
+      "domain": "sbClk",
+      "sublabel": "switch",
+      "group": "D2DSidebandChannel"
+    },
+    {
+      "id": "n2",
+      "row": 0,
+      "col": 2,
+      "label": "SidebandInterfaceNode",
+      "domain": "sbClk",
+      "sublabel": "rdiIntfNode",
+      "group": "D2DSidebandChannel"
+    },
+    {
+      "id": "n3",
+      "row": 0,
+      "col": 3,
+      "label": "SkidBuffer",
+      "domain": "sbClk",
+      "sublabel": "layerInBuffer",
+      "group": "D2DSidebandChannel"
+    },
+    {
+      "id": "n4",
+      "row": 1,
+      "col": 0,
+      "label": "SkidBuffer",
+      "domain": "sbClk",
+      "sublabel": "layerOutBuffer",
+      "group": "D2DSidebandChannel"
+    },
+    {
+      "id": "n5",
+      "row": 3,
+      "col": 0,
+      "label": "SidebandInterfaceNode",
+      "domain": "sbClk",
+      "sublabel": "rdiIntfNode",
+      "group": "LogPhySidebandChannel"
+    },
+    {
+      "id": "n6",
+      "row": 3,
+      "col": 1,
+      "label": "SidebandSwitch",
+      "domain": "sbClk",
+      "sublabel": "switch",
+      "group": "LogPhySidebandChannel"
+    },
+    {
+      "id": "n7",
+      "row": 3,
+      "col": 2,
+      "label": "SidebandLinkNode",
+      "domain": "sbClk",
+      "sublabel": "linkNode",
+      "group": "LogPhySidebandChannel"
+    },
+    {
+      "id": "n8",
+      "row": 3,
+      "col": 3,
+      "label": "SkidBuffer",
+      "domain": "sbClk",
+      "sublabel": "layerInBuffer",
+      "group": "LogPhySidebandChannel"
+    },
+    {
+      "id": "n9",
+      "row": 4,
+      "col": 0,
+      "label": "SkidBuffer",
+      "domain": "sbClk",
+      "sublabel": "layerOutBuffer",
+      "group": "LogPhySidebandChannel"
+    },
+    {
+      "id": "n10",
+      "row": 6,
+      "col": 0,
+      "label": "SidebandSwitch",
+      "domain": "sbClk",
+      "sublabel": "switch",
+      "group": "ProtocolSidebandChannel"
+    },
+    {
+      "id": "n11",
+      "row": 6,
+      "col": 1,
+      "label": "SidebandInterfaceNode",
+      "domain": "sbClk",
+      "sublabel": "fdiIntfNode",
+      "group": "ProtocolSidebandChannel"
+    },
+    {
+      "id": "n12",
+      "row": 6,
+      "col": 2,
+      "label": "SkidBuffer",
+      "domain": "sbClk",
+      "sublabel": "layerInBuffer",
+      "group": "ProtocolSidebandChannel"
+    },
+    {
+      "id": "n13",
+      "row": 6,
+      "col": 3,
+      "label": "SkidBuffer",
+      "domain": "sbClk",
+      "sublabel": "layerOutBuffer",
+      "group": "ProtocolSidebandChannel"
+    },
+    {
+      "id": "n14",
+      "row": 8,
+      "col": 0,
+      "label": "SidebandInterfaceSerializer",
+      "domain": "sbClk",
+      "sublabel": "serializer",
+      "group": "SidebandInterfaceNode"
+    },
+    {
+      "id": "n15",
+      "row": 8,
+      "col": 1,
+      "label": "SkidBuffer",
+      "domain": "sbClk",
+      "sublabel": "skidBuffer",
+      "group": "SidebandInterfaceNode"
+    },
+    {
+      "id": "n16",
+      "row": 8,
+      "col": 2,
+      "label": "SidebandInterfaceDeserializer",
+      "domain": "sbClk",
+      "sublabel": "deserializer",
+      "group": "SidebandInterfaceNode"
+    },
+    {
+      "id": "n17",
+      "row": 8,
+      "col": 3,
+      "label": "SidebandPriorityQueue",
+      "domain": "sbClk",
+      "sublabel": "priorityQueue",
+      "group": "SidebandInterfaceNode"
+    },
+    {
+      "id": "n18",
+      "row": 10,
+      "col": 0,
+      "label": "SidebandLinkSerializer",
+      "domain": "sbClk",
+      "sublabel": "serializer",
+      "group": "SidebandLinkNode"
+    },
+    {
+      "id": "n19",
+      "row": 10,
+      "col": 1,
+      "label": "SkidBuffer",
+      "domain": "sbClk",
+      "sublabel": "skidBuffer",
+      "group": "SidebandLinkNode"
+    },
+    {
+      "id": "n20",
+      "row": 10,
+      "col": 2,
+      "label": "SidebandLinkDeserializer",
+      "domain": "sbClk",
+      "sublabel": "deserializer",
+      "group": "SidebandLinkNode"
+    },
+    {
+      "id": "n21",
+      "row": 10,
+      "col": 3,
+      "label": "SidebandPriorityQueue",
+      "domain": "sbClk",
+      "sublabel": "priorityQueue",
+      "group": "SidebandLinkNode"
+    },
+    {
+      "id": "n22",
+      "row": 12,
+      "col": 0,
+      "label": "SerializerState",
+      "domain": "sbClk",
+      "sublabel": "currentState · init sIdle",
+      "group": "SidebandLinkSerializer"
+    },
+    {
+      "id": "n23",
+      "row": 14,
+      "col": 0,
+      "label": "AsyncQueue",
+      "domain": "sbClk",
+      "sublabel": "rxQueue",
+      "group": "SidebandLinkDeserializer"
+    },
+    {
+      "id": "n24",
+      "row": 16,
+      "col": 0,
+      "label": "EnqueueArbiter",
+      "domain": "sbClk",
+      "sublabel": "enqArbiter",
+      "group": "SidebandPriorityQueue"
+    },
+    {
+      "id": "n25",
+      "row": 16,
+      "col": 1,
+      "label": "Arbiter",
+      "domain": "sbClk",
+      "sublabel": "deqArbiter",
+      "group": "SidebandPriorityQueue"
+    },
+    {
+      "id": "n26",
+      "row": 18,
+      "col": 0,
+      "label": "RRArbiter",
+      "domain": "sbClk",
+      "sublabel": "arbiterToCurrLayer",
+      "group": "SidebandSwitch"
+    },
+    {
+      "id": "n27",
+      "row": 18,
+      "col": 1,
+      "label": "RRArbiter",
+      "domain": "sbClk",
+      "sublabel": "arbiterToUpperLayer",
+      "group": "SidebandSwitch"
+    },
+    {
+      "id": "n28",
+      "row": 18,
+      "col": 2,
+      "label": "RRArbiter",
+      "domain": "sbClk",
+      "sublabel": "arbiterToLowerLayer",
+      "group": "SidebandSwitch"
+    },
+    {
+      "id": "wire_29",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.rxCreditReturn",
+      "row": 20,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_30",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.fdi · Bundle",
+      "row": 20,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_31",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.rxOut",
+      "row": 21,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_32",
+      "label": "SidebandSwitch_1 · switch",
+      "sublabel": "io.upperLayer",
+      "row": 21,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_33",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.rxPriorityQueuesFull",
+      "row": 22,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_34",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 22,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_35",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.sbParityErr",
+      "row": 23,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_36",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 23,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_37",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.txIn",
+      "row": 24,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_38",
+      "label": "SidebandSwitch_1 · switch",
+      "sublabel": "io.upperLayer",
+      "row": 24,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_39",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.txOut",
+      "row": 25,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_40",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.fdi · Bundle",
+      "row": 25,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_41",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.rxIn",
+      "row": 26,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_42",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.fdi · Bundle",
+      "row": 26,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_43",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.txCreditReturn",
+      "row": 27,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_44",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.fdi · Bundle",
+      "row": 27,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_45",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 28,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_46",
+      "label": "SkidBuffer · layerInBuffer",
+      "sublabel": "io.in",
+      "row": 28,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_47",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.rdi · Bundle",
+      "row": 29,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_48",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.rxIn",
+      "row": 29,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_49",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.rdi · Bundle",
+      "row": 30,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_50",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.txCreditReturn",
+      "row": 30,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_51",
+      "label": "SkidBuffer · layerInBuffer",
+      "sublabel": "io.out",
+      "row": 31,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_52",
+      "label": "SidebandSwitch_1 · switch",
+      "sublabel": "io.currLayer",
+      "row": 31,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_53",
+      "label": "SkidBuffer · layerOutBuffer",
+      "sublabel": "io.in",
+      "row": 32,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_54",
+      "label": "SidebandSwitch_1 · switch",
+      "sublabel": "io.currLayer",
+      "row": 32,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_55",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 33,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_56",
+      "label": "SkidBuffer · layerOutBuffer",
+      "sublabel": "io.out",
+      "row": 33,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_57",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 34,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_58",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 34,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_59",
+      "label": "SkidBuffer · layerOutBuffer",
+      "sublabel": "io.out",
+      "row": 35,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_60",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 35,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_61",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.rdi · Bundle",
+      "row": 36,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_62",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.rxCreditReturn",
+      "row": 36,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_63",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.rxOut",
+      "row": 37,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_64",
+      "label": "SidebandSwitch_1 · switch",
+      "sublabel": "io.lowerLayer",
+      "row": 37,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_65",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 38,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_66",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.rxPriorityQueuesFull",
+      "row": 38,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_67",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 39,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_68",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.sbParityErr",
+      "row": 39,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_69",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.txIn",
+      "row": 40,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_70",
+      "label": "SidebandSwitch_1 · switch",
+      "sublabel": "io.lowerLayer",
+      "row": 40,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_71",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.rdi · Bundle",
+      "row": 41,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_72",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.txOut",
+      "row": 41,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_73",
+      "label": "D2DSidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 42,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_74",
+      "label": "SidebandSwitch_1 · switch",
+      "sublabel": "io.err",
+      "row": 42,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_D2DSidebandChannel"
+    },
+    {
+      "id": "wire_75",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 44,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_76",
+      "label": "SkidBuffer · layerInBuffer",
+      "sublabel": "io.in",
+      "row": 44,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_77",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 45,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_78",
+      "label": "SkidBuffer · layerOutBuffer",
+      "sublabel": "io.out",
+      "row": 45,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_79",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.link · Bundle",
+      "row": 46,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_80",
+      "label": "SidebandLinkNode · linkNode",
+      "sublabel": "io.ctrl · Bundle",
+      "row": 46,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_81",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.link · Bundle",
+      "row": 47,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_82",
+      "label": "SidebandLinkNode · linkNode",
+      "sublabel": "io.rxIn · Bundle",
+      "row": 47,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_83",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.rdi · Bundle",
+      "row": 48,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_84",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.rxIn",
+      "row": 48,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_85",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.rdi · Bundle",
+      "row": 49,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_86",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.txCreditReturn",
+      "row": 49,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_87",
+      "label": "SkidBuffer · layerInBuffer",
+      "sublabel": "io.out",
+      "row": 50,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_88",
+      "label": "SidebandSwitch_2 · switch",
+      "sublabel": "io.currLayer",
+      "row": 50,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_89",
+      "label": "SkidBuffer · layerOutBuffer",
+      "sublabel": "io.in",
+      "row": 51,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_90",
+      "label": "SidebandLinkNode · linkNode",
+      "sublabel": "io.rxOut · DecoupledIO[SbLinkRxWord]",
+      "row": 51,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_91",
+      "label": "SkidBuffer · layerOutBuffer",
+      "sublabel": "io.in",
+      "row": 52,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_92",
+      "label": "SidebandSwitch_2 · switch",
+      "sublabel": "io.currLayer",
+      "row": 52,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_93",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 53,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_94",
+      "label": "SidebandLinkNode · linkNode",
+      "sublabel": "io.err · Bundle",
+      "row": 53,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_95",
+      "label": "SidebandLinkNode · linkNode",
+      "sublabel": "io.rxOut · DecoupledIO[SbLinkRxWord]",
+      "row": 54,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_96",
+      "label": "SidebandSwitch_2 · switch",
+      "sublabel": "io.lowerLayer",
+      "row": 54,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_97",
+      "label": "SidebandLinkNode · linkNode",
+      "sublabel": "io.txIn",
+      "row": 55,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_98",
+      "label": "SidebandSwitch_2 · switch",
+      "sublabel": "io.lowerLayer",
+      "row": 55,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_99",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.link · Bundle",
+      "row": 56,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_100",
+      "label": "SidebandLinkNode · linkNode",
+      "sublabel": "io.txOut · Bundle",
+      "row": 56,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_101",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 57,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_102",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 57,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_103",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.rdi · Bundle",
+      "row": 58,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_104",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 58,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_105",
+      "label": "SkidBuffer · layerOutBuffer",
+      "sublabel": "io.in",
+      "row": 59,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_106",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 59,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_107",
+      "label": "SidebandLinkNode · linkNode",
+      "sublabel": "io.rxOut · DecoupledIO[SbLinkRxWord]",
+      "row": 60,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_108",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 60,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_109",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 61,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_110",
+      "label": "SidebandSwitch_2 · switch",
+      "sublabel": "io.currLayer",
+      "row": 61,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_111",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 62,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_112",
+      "label": "SidebandSwitch_2 · switch",
+      "sublabel": "io.lowerLayer",
+      "row": 62,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_113",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.rdi · Bundle",
+      "row": 63,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_114",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.rxCreditReturn",
+      "row": 63,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_115",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.rxOut",
+      "row": 64,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_116",
+      "label": "SidebandSwitch_2 · switch",
+      "sublabel": "io.upperLayer",
+      "row": 64,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_117",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 65,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_118",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.rxPriorityQueuesFull",
+      "row": 65,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_119",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 66,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_120",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.sbParityErr",
+      "row": 66,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_121",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.txIn",
+      "row": 67,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_122",
+      "label": "SidebandSwitch_2 · switch",
+      "sublabel": "io.upperLayer",
+      "row": 67,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_123",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.rdi · Bundle",
+      "row": 68,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_124",
+      "label": "SidebandInterfaceNode · rdiIntfNode",
+      "sublabel": "io.txOut",
+      "row": 68,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_125",
+      "label": "LogPhySidebandChannel IO · Bundle",
+      "sublabel": "io.layer · Bundle",
+      "row": 69,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_126",
+      "label": "SidebandSwitch_2 · switch",
+      "sublabel": "io.err",
+      "row": 69,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_LogPhySidebandChannel"
+    },
+    {
+      "id": "wire_127",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.rxCreditReturn",
+      "row": 71,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_128",
+      "label": "ProtocolSidebandChannel IO · Bundle",
+      "sublabel": "io.fdi · Bundle",
+      "row": 71,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_129",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.rxOut",
+      "row": 72,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_130",
+      "label": "SidebandSwitch · switch",
+      "sublabel": "io.lowerLayer · Bundle",
+      "row": 72,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_131",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.txIn",
+      "row": 73,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_132",
+      "label": "SidebandSwitch · switch",
+      "sublabel": "io.lowerLayer · Bundle",
+      "row": 73,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_133",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.txOut",
+      "row": 74,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_134",
+      "label": "ProtocolSidebandChannel IO · Bundle",
+      "sublabel": "io.fdi · Bundle",
+      "row": 74,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_135",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.rxIn",
+      "row": 75,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_136",
+      "label": "ProtocolSidebandChannel IO · Bundle",
+      "sublabel": "io.fdi · Bundle",
+      "row": 75,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_137",
+      "label": "SidebandInterfaceNode · fdiIntfNode",
+      "sublabel": "io.txCreditReturn",
+      "row": 76,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_138",
+      "label": "ProtocolSidebandChannel IO · Bundle",
+      "sublabel": "io.fdi · Bundle",
+      "row": 76,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_139",
+      "label": "SkidBuffer · layerInBuffer",
+      "sublabel": "io.out",
+      "row": 77,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_140",
+      "label": "SidebandSwitch · switch",
+      "sublabel": "io.currLayer · Bundle",
+      "row": 77,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_141",
+      "label": "SkidBuffer · layerOutBuffer",
+      "sublabel": "io.in",
+      "row": 78,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_142",
+      "label": "SidebandSwitch · switch",
+      "sublabel": "io.currLayer · Bundle",
+      "row": 78,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_143",
+      "label": "SkidBuffer · layerInBuffer",
+      "sublabel": "io.in",
+      "row": 79,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_144",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 79,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_145",
+      "label": "SkidBuffer · layerOutBuffer",
+      "sublabel": "io.out",
+      "row": 80,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_146",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 80,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_ProtocolSidebandChannel"
+    },
+    {
+      "id": "wire_147",
+      "label": "SidebandInterfaceDeserializer · deserializer",
+      "sublabel": "io.out",
+      "row": 82,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_148",
+      "label": "SidebandPriorityQueue · priorityQueue",
+      "sublabel": "io.enq",
+      "row": 82,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_149",
+      "label": "SidebandInterfaceDeserializer · deserializer",
+      "sublabel": "io.in",
+      "row": 83,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_150",
+      "label": "SidebandInterfaceNode IO · Bundle",
+      "sublabel": "io.rxIn",
+      "row": 83,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_151",
+      "label": "SidebandInterfaceNode IO · Bundle",
+      "sublabel": "io.rxOut",
+      "row": 84,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_152",
+      "label": "SidebandPriorityQueue · priorityQueue",
+      "sublabel": "io.deq",
+      "row": 84,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_153",
+      "label": "SidebandInterfaceNode IO · Bundle",
+      "sublabel": "io.txIn",
+      "row": 85,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_154",
+      "label": "SkidBuffer · skidBuffer",
+      "sublabel": "io.in",
+      "row": 85,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_155",
+      "label": "SidebandInterfaceNode IO · Bundle",
+      "sublabel": "io.rxCreditReturn",
+      "row": 86,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_156",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 86,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_157",
+      "label": "SidebandInterfaceNode IO · Bundle",
+      "sublabel": "io.rxPriorityQueuesFull",
+      "row": 87,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_158",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 87,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_159",
+      "label": "SidebandInterfaceNode IO · Bundle",
+      "sublabel": "io.sbParityErr",
+      "row": 88,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_160",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 88,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_161",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 89,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_162",
+      "label": "SidebandPriorityQueue · priorityQueue",
+      "sublabel": "io.enq",
+      "row": 89,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_163",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 90,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_164",
+      "label": "SidebandInterfaceSerializer · serializer",
+      "sublabel": "io.in",
+      "row": 90,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_165",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 91,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_166",
+      "label": "SkidBuffer · skidBuffer",
+      "sublabel": "io.out",
+      "row": 91,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_167",
+      "label": "SidebandInterfaceNode IO · Bundle",
+      "sublabel": "io.txOut",
+      "row": 92,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_168",
+      "label": "SidebandInterfaceSerializer · serializer",
+      "sublabel": "io.out",
+      "row": 92,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_169",
+      "label": "SidebandInterfaceSerializer · serializer",
+      "sublabel": "io.in",
+      "row": 93,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_170",
+      "label": "SkidBuffer · skidBuffer",
+      "sublabel": "io.out",
+      "row": 93,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceNode"
+    },
+    {
+      "id": "wire_171",
+      "label": "SidebandLinkDeserializer · deserializer",
+      "sublabel": "io.ctrl · Bundle",
+      "row": 95,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_172",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.err · Bundle",
+      "row": 95,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_173",
+      "label": "SidebandLinkDeserializer · deserializer",
+      "sublabel": "io.out · DecoupledIO[SbLinkRxWord]",
+      "row": 96,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_174",
+      "label": "SidebandPriorityQueue_4 · priorityQueue",
+      "sublabel": "io.enq",
+      "row": 96,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_175",
+      "label": "SidebandLinkDeserializer · deserializer",
+      "sublabel": "io.ctrl · Bundle",
+      "row": 97,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_176",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.ctrl · Bundle",
+      "row": 97,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_177",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.ctrl · Bundle",
+      "row": 98,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_178",
+      "label": "SidebandLinkSerializer · serializer",
+      "sublabel": "io.ctrl · Bundle",
+      "row": 98,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_179",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.ctrl · Bundle",
+      "row": 99,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_180",
+      "label": "SkidBuffer · skidBuffer",
+      "sublabel": "io.in",
+      "row": 99,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_181",
+      "label": "SidebandLinkDeserializer · deserializer",
+      "sublabel": "io.in · Bundle",
+      "row": 100,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_182",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.rxIn · Bundle",
+      "row": 100,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_183",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.rxOut · DecoupledIO[SbLinkRxWord]",
+      "row": 101,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_184",
+      "label": "SidebandPriorityQueue_4 · priorityQueue",
+      "sublabel": "io.deq",
+      "row": 101,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_185",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.txIn",
+      "row": 102,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_186",
+      "label": "SkidBuffer · skidBuffer",
+      "sublabel": "io.in",
+      "row": 102,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_187",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.ctrl · Bundle",
+      "row": 103,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_188",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 103,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_189",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.err · Bundle",
+      "row": 104,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_190",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 104,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_191",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.rxOut · DecoupledIO[SbLinkRxWord]",
+      "row": 105,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_192",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 105,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_193",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.txIn",
+      "row": 106,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_194",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 106,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_195",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 107,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_196",
+      "label": "SidebandPriorityQueue_4 · priorityQueue",
+      "sublabel": "io.enq",
+      "row": 107,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_197",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 108,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_198",
+      "label": "SidebandLinkSerializer · serializer",
+      "sublabel": "io.in",
+      "row": 108,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_199",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 109,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_200",
+      "label": "SkidBuffer · skidBuffer",
+      "sublabel": "io.in",
+      "row": 109,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_201",
+      "label": "SidebandLinkSerializer · serializer",
+      "sublabel": "io.in",
+      "row": 110,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_202",
+      "label": "SkidBuffer · skidBuffer",
+      "sublabel": "io.out",
+      "row": 110,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_203",
+      "label": "SidebandLinkNode IO · Bundle",
+      "sublabel": "io.txOut · Bundle",
+      "row": 111,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_204",
+      "label": "SidebandLinkSerializer · serializer",
+      "sublabel": "io.out · Bundle",
+      "row": 111,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkNode"
+    },
+    {
+      "id": "wire_205",
+      "label": "SidebandLinkSerializer IO · Bundle",
+      "sublabel": "io.ctrl · Bundle",
+      "row": 113,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkSerializer"
+    },
+    {
+      "id": "wire_206",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 113,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkSerializer"
+    },
+    {
+      "id": "wire_207",
+      "label": "SidebandLinkSerializer IO · Bundle",
+      "sublabel": "io.in",
+      "row": 114,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkSerializer"
+    },
+    {
+      "id": "wire_208",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 114,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkSerializer"
+    },
+    {
+      "id": "wire_209",
+      "label": "SidebandLinkSerializer IO · Bundle",
+      "sublabel": "io.out · Bundle",
+      "row": 115,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkSerializer"
+    },
+    {
+      "id": "wire_210",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 115,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkSerializer"
+    },
+    {
+      "id": "wire_211",
+      "label": "SidebandLinkDeserializer IO · Bundle",
+      "sublabel": "io.out · DecoupledIO[SbLinkRxWord]",
+      "row": 117,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkDeserializer"
+    },
+    {
+      "id": "wire_212",
+      "label": "AsyncQueue · rxQueue",
+      "sublabel": "io.deq",
+      "row": 117,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkDeserializer"
+    },
+    {
+      "id": "wire_213",
+      "label": "SidebandLinkDeserializer IO · Bundle",
+      "sublabel": "io.ctrl · Bundle",
+      "row": 118,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkDeserializer"
+    },
+    {
+      "id": "wire_214",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 118,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkDeserializer"
+    },
+    {
+      "id": "wire_215",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 119,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkDeserializer"
+    },
+    {
+      "id": "wire_216",
+      "label": "AsyncQueue · rxQueue",
+      "sublabel": "io.enq",
+      "row": 119,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandLinkDeserializer"
+    },
+    {
+      "id": "wire_217",
+      "label": "Arbiter4_UInt128 · deqArbiter",
+      "sublabel": "io.in",
+      "row": 121,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandPriorityQueue"
+    },
+    {
+      "id": "wire_218",
+      "label": "Queue32_UInt128 · queues [×N]",
+      "sublabel": "io.deq",
+      "row": 121,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandPriorityQueue"
+    },
+    {
+      "id": "wire_219",
+      "label": "Arbiter4_UInt128 · deqArbiter",
+      "sublabel": "io.out",
+      "row": 122,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandPriorityQueue"
+    },
+    {
+      "id": "wire_220",
+      "label": "SidebandPriorityQueue IO · Bundle",
+      "sublabel": "io.deq",
+      "row": 122,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandPriorityQueue"
+    },
+    {
+      "id": "wire_221",
+      "label": "EnqueueArbiter · enqArbiter",
+      "sublabel": "io.in",
+      "row": 123,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandPriorityQueue"
+    },
+    {
+      "id": "wire_222",
+      "label": "SidebandPriorityQueue IO · Bundle",
+      "sublabel": "io.enq",
+      "row": 123,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandPriorityQueue"
+    },
+    {
+      "id": "wire_223",
+      "label": "EnqueueArbiter · enqArbiter",
+      "sublabel": "io.out",
+      "row": 124,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandPriorityQueue"
+    },
+    {
+      "id": "wire_224",
+      "label": "Queue32_UInt128 · queues [×N]",
+      "sublabel": "io.enq",
+      "row": 124,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandPriorityQueue"
+    },
+    {
+      "id": "wire_225",
+      "label": "RRArbiter2_UInt128 · arbiterToCurrLayer",
+      "sublabel": "io.out",
+      "row": 126,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_226",
+      "label": "SidebandSwitch IO · Bundle",
+      "sublabel": "io.currLayer · Bundle",
+      "row": 126,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_227",
+      "label": "RRArbiter2_UInt128 · arbiterToLowerLayer",
+      "sublabel": "io.out",
+      "row": 127,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_228",
+      "label": "SidebandSwitch IO · Bundle",
+      "sublabel": "io.lowerLayer · Bundle",
+      "row": 127,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_229",
+      "label": "RRArbiter2_UInt128 · arbiterToLowerLayer",
+      "sublabel": "io.in",
+      "row": 128,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_230",
+      "label": "SidebandSwitch IO · Bundle",
+      "sublabel": "io.currLayer · Bundle",
+      "row": 128,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_231",
+      "label": "RRArbiter2_UInt128 · arbiterToCurrLayer",
+      "sublabel": "io.in",
+      "row": 129,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_232",
+      "label": "SidebandSwitch IO · Bundle",
+      "sublabel": "io.lowerLayer · Bundle",
+      "row": 129,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_233",
+      "label": "RRArbiter2_UInt128 · arbiterToCurrLayer",
+      "sublabel": "io.in",
+      "row": 130,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_234",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 130,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_235",
+      "label": "RRArbiter2_UInt128 · arbiterToLowerLayer",
+      "sublabel": "io.in",
+      "row": 131,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_236",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 131,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_237",
+      "label": "SidebandSwitch IO · Bundle",
+      "sublabel": "io.currLayer · Bundle",
+      "row": 132,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_238",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 132,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_239",
+      "label": "SidebandSwitch IO · Bundle",
+      "sublabel": "io.lowerLayer · Bundle",
+      "row": 133,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_240",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 133,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandSwitch"
+    },
+    {
+      "id": "wire_241",
+      "label": "SkidBuffer IO · Bundle",
+      "sublabel": "io.in",
+      "row": 135,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SkidBuffer"
+    },
+    {
+      "id": "wire_242",
+      "label": "SkidBuffer IO · Bundle",
+      "sublabel": "io.out",
+      "row": 135,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SkidBuffer"
+    },
+    {
+      "id": "wire_243",
+      "label": "SkidBuffer IO · Bundle",
+      "sublabel": "io.in",
+      "row": 136,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SkidBuffer"
+    },
+    {
+      "id": "wire_244",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 136,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SkidBuffer"
+    },
+    {
+      "id": "wire_245",
+      "label": "SkidBuffer IO · Bundle",
+      "sublabel": "io.out",
+      "row": 137,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SkidBuffer"
+    },
+    {
+      "id": "wire_246",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 137,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SkidBuffer"
+    },
+    {
+      "id": "wire_247",
+      "label": "SidebandInterfaceSerializer IO · Bundle",
+      "sublabel": "io.in",
+      "row": 139,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceSerializer"
+    },
+    {
+      "id": "wire_248",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 139,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceSerializer"
+    },
+    {
+      "id": "wire_249",
+      "label": "SidebandInterfaceSerializer IO · Bundle",
+      "sublabel": "io.out",
+      "row": 140,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceSerializer"
+    },
+    {
+      "id": "wire_250",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 140,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceSerializer"
+    },
+    {
+      "id": "wire_251",
+      "label": "SidebandInterfaceDeserializer IO · Bundle",
+      "sublabel": "io.in",
+      "row": 142,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceDeserializer"
+    },
+    {
+      "id": "wire_252",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 142,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceDeserializer"
+    },
+    {
+      "id": "wire_253",
+      "label": "SidebandInterfaceDeserializer IO · Bundle",
+      "sublabel": "io.out",
+      "row": 143,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceDeserializer"
+    },
+    {
+      "id": "wire_254",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 143,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_SidebandInterfaceDeserializer"
+    },
+    {
+      "id": "wire_255",
+      "label": "AsyncQueue IO",
+      "sublabel": "io.deq",
+      "row": 145,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_AsyncQueue"
+    },
+    {
+      "id": "wire_256",
+      "label": "AsyncQueueSink_SbLinkRxWord · sink",
+      "sublabel": "io.deq",
+      "row": 145,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_AsyncQueue"
+    },
+    {
+      "id": "wire_257",
+      "label": "AsyncQueue IO",
+      "sublabel": "io.enq",
+      "row": 146,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_AsyncQueue"
+    },
+    {
+      "id": "wire_258",
+      "label": "AsyncQueueSource_SbLinkRxWord · source",
+      "sublabel": "io.enq",
+      "row": 146,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_AsyncQueue"
+    },
+    {
+      "id": "wire_259",
+      "label": "AsyncQueueSink_SbLinkRxWord · sink",
+      "sublabel": "io.async",
+      "row": 147,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_AsyncQueue"
+    },
+    {
+      "id": "wire_260",
+      "label": "AsyncQueueSource_SbLinkRxWord · source",
+      "sublabel": "io.async",
+      "row": 147,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_AsyncQueue"
+    },
+    {
+      "id": "wire_261",
+      "label": "EnqueueArbiter IO · Bundle",
+      "sublabel": "io.in",
+      "row": 149,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_EnqueueArbiter"
+    },
+    {
+      "id": "wire_262",
+      "label": "EnqueueArbiter IO · Bundle",
+      "sublabel": "io.out",
+      "row": 149,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_EnqueueArbiter"
+    },
+    {
+      "id": "wire_263",
+      "label": "EnqueueArbiter IO · Bundle",
+      "sublabel": "io.in",
+      "row": 150,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_EnqueueArbiter"
+    },
+    {
+      "id": "wire_264",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 150,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_EnqueueArbiter"
+    },
+    {
+      "id": "wire_265",
+      "label": "EnqueueArbiter IO · Bundle",
+      "sublabel": "io.out",
+      "row": 151,
+      "col": 0,
+      "w": 466,
+      "domain": "sbClk",
+      "group": "wiring_EnqueueArbiter"
+    },
+    {
+      "id": "wire_266",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 151,
+      "col": 2,
+      "w": 356,
+      "domain": "sbClk",
+      "group": "wiring_EnqueueArbiter"
+    }
+  ],
+  "edges": [
+    {
+      "from": "wire_29",
+      "to": "wire_30",
+      "kind": "generic",
+      "width": "rxCreditReturn",
+      "route": {
+        "points": [
+          [
+            502,
+            2459.0
+          ],
+          [
+            748,
+            2459.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_31",
+      "to": "wire_32",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            2557.0
+          ],
+          [
+            748,
+            2557.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_32",
+      "to": "wire_31",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            2597.0
+          ],
+          [
+            502,
+            2597.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_33",
+      "to": "wire_34",
+      "kind": "generic",
+      "width": "rxPriorityQueuesFull",
+      "route": {
+        "points": [
+          [
+            502,
+            2695.0
+          ],
+          [
+            748,
+            2695.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_35",
+      "to": "wire_36",
+      "kind": "generic",
+      "width": "sbParityErr",
+      "route": {
+        "points": [
+          [
+            502,
+            2813.0
+          ],
+          [
+            748,
+            2813.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_37",
+      "to": "wire_38",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            2911.0
+          ],
+          [
+            748,
+            2911.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_38",
+      "to": "wire_37",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            2951.0
+          ],
+          [
+            502,
+            2951.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_39",
+      "to": "wire_40",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            3049.0
+          ],
+          [
+            748,
+            3049.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_42",
+      "to": "wire_41",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            3167.0
+          ],
+          [
+            502,
+            3167.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_44",
+      "to": "wire_43",
+      "kind": "generic",
+      "width": "txCreditReturn",
+      "route": {
+        "points": [
+          [
+            748,
+            3285.0
+          ],
+          [
+            502,
+            3285.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_45",
+      "to": "wire_46",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            3383.0
+          ],
+          [
+            748,
+            3383.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_46",
+      "to": "wire_45",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            3423.0
+          ],
+          [
+            502,
+            3423.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_47",
+      "to": "wire_48",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            3521.0
+          ],
+          [
+            748,
+            3521.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_49",
+      "to": "wire_50",
+      "kind": "generic",
+      "width": "txCreditReturn",
+      "route": {
+        "points": [
+          [
+            502,
+            3639.0
+          ],
+          [
+            748,
+            3639.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_51",
+      "to": "wire_52",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            3737.0
+          ],
+          [
+            748,
+            3737.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_52",
+      "to": "wire_51",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            3777.0
+          ],
+          [
+            502,
+            3777.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_53",
+      "to": "wire_54",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            3855.0
+          ],
+          [
+            748,
+            3855.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_54",
+      "to": "wire_53",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            3895.0
+          ],
+          [
+            502,
+            3895.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_56",
+      "to": "wire_55",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            3993.0
+          ],
+          [
+            502,
+            3993.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_58",
+      "to": "wire_57",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            4111.0
+          ],
+          [
+            502,
+            4111.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_60",
+      "to": "wire_59",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            4229.0
+          ],
+          [
+            502,
+            4229.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_62",
+      "to": "wire_61",
+      "kind": "generic",
+      "width": "rxCreditReturn",
+      "route": {
+        "points": [
+          [
+            748,
+            4347.0
+          ],
+          [
+            502,
+            4347.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_63",
+      "to": "wire_64",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            4445.0
+          ],
+          [
+            748,
+            4445.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_64",
+      "to": "wire_63",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            4485.0
+          ],
+          [
+            502,
+            4485.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_66",
+      "to": "wire_65",
+      "kind": "generic",
+      "width": "rxPriorityQueuesFull",
+      "route": {
+        "points": [
+          [
+            748,
+            4583.0
+          ],
+          [
+            502,
+            4583.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_68",
+      "to": "wire_67",
+      "kind": "generic",
+      "width": "sbParityErr",
+      "route": {
+        "points": [
+          [
+            748,
+            4701.0
+          ],
+          [
+            502,
+            4701.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_69",
+      "to": "wire_70",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            4799.0
+          ],
+          [
+            748,
+            4799.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_70",
+      "to": "wire_69",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            4839.0
+          ],
+          [
+            502,
+            4839.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_72",
+      "to": "wire_71",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            4937.0
+          ],
+          [
+            502,
+            4937.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_74",
+      "to": "wire_73",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            5055.0
+          ],
+          [
+            502,
+            5055.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_75",
+      "to": "wire_76",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            5271.0
+          ],
+          [
+            748,
+            5271.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_76",
+      "to": "wire_75",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            5311.0
+          ],
+          [
+            502,
+            5311.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_77",
+      "to": "wire_78",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            5389.0
+          ],
+          [
+            748,
+            5389.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_78",
+      "to": "wire_77",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            5429.0
+          ],
+          [
+            502,
+            5429.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_79",
+      "to": "wire_80",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            5507.0
+          ],
+          [
+            748,
+            5507.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_80",
+      "to": "wire_79",
+      "kind": "generic",
+      "width": "allPacketsSent",
+      "route": {
+        "points": [
+          [
+            748,
+            5547.0
+          ],
+          [
+            502,
+            5547.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_81",
+      "to": "wire_82",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            5645.0
+          ],
+          [
+            748,
+            5645.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_83",
+      "to": "wire_84",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            5763.0
+          ],
+          [
+            748,
+            5763.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_85",
+      "to": "wire_86",
+      "kind": "generic",
+      "width": "txCreditReturn",
+      "route": {
+        "points": [
+          [
+            502,
+            5881.0
+          ],
+          [
+            748,
+            5881.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_87",
+      "to": "wire_88",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            5979.0
+          ],
+          [
+            748,
+            5979.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_88",
+      "to": "wire_87",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            6019.0
+          ],
+          [
+            502,
+            6019.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_89",
+      "to": "wire_90",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            6097.0
+          ],
+          [
+            748,
+            6097.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_90",
+      "to": "wire_89",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            6137.0
+          ],
+          [
+            502,
+            6137.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_91",
+      "to": "wire_92",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            6215.0
+          ],
+          [
+            748,
+            6215.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_92",
+      "to": "wire_91",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            6255.0
+          ],
+          [
+            502,
+            6255.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_94",
+      "to": "wire_93",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            6353.0
+          ],
+          [
+            502,
+            6353.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_95",
+      "to": "wire_96",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            6451.0
+          ],
+          [
+            748,
+            6451.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_96",
+      "to": "wire_95",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            6491.0
+          ],
+          [
+            502,
+            6491.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_97",
+      "to": "wire_98",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            6569.0
+          ],
+          [
+            748,
+            6569.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_98",
+      "to": "wire_97",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            6609.0
+          ],
+          [
+            502,
+            6609.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_100",
+      "to": "wire_99",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            6707.0
+          ],
+          [
+            502,
+            6707.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_102",
+      "to": "wire_101",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            6825.0
+          ],
+          [
+            502,
+            6825.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_104",
+      "to": "wire_103",
+      "kind": "generic",
+      "width": "activity",
+      "route": {
+        "points": [
+          [
+            748,
+            6943.0
+          ],
+          [
+            502,
+            6943.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_106",
+      "to": "wire_105",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            7061.0
+          ],
+          [
+            502,
+            7061.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_108",
+      "to": "wire_107",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            7179.0
+          ],
+          [
+            502,
+            7179.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_109",
+      "to": "wire_110",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            7297.0
+          ],
+          [
+            748,
+            7297.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_111",
+      "to": "wire_112",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            502,
+            7415.0
+          ],
+          [
+            748,
+            7415.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_114",
+      "to": "wire_113",
+      "kind": "generic",
+      "width": "rxCreditReturn",
+      "route": {
+        "points": [
+          [
+            748,
+            7533.0
+          ],
+          [
+            502,
+            7533.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_115",
+      "to": "wire_116",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            7631.0
+          ],
+          [
+            748,
+            7631.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_116",
+      "to": "wire_115",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            7671.0
+          ],
+          [
+            502,
+            7671.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_118",
+      "to": "wire_117",
+      "kind": "generic",
+      "width": "rxPriorityQueuesFull",
+      "route": {
+        "points": [
+          [
+            748,
+            7769.0
+          ],
+          [
+            502,
+            7769.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_120",
+      "to": "wire_119",
+      "kind": "generic",
+      "width": "sbParityErr",
+      "route": {
+        "points": [
+          [
+            748,
+            7887.0
+          ],
+          [
+            502,
+            7887.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_121",
+      "to": "wire_122",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            7985.0
+          ],
+          [
+            748,
+            7985.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_122",
+      "to": "wire_121",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            8025.0
+          ],
+          [
+            502,
+            8025.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_124",
+      "to": "wire_123",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            8123.0
+          ],
+          [
+            502,
+            8123.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_126",
+      "to": "wire_125",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            8241.0
+          ],
+          [
+            502,
+            8241.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_127",
+      "to": "wire_128",
+      "kind": "generic",
+      "width": "rxCreditReturn",
+      "route": {
+        "points": [
+          [
+            502,
+            8477.0
+          ],
+          [
+            748,
+            8477.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_129",
+      "to": "wire_130",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            8575.0
+          ],
+          [
+            748,
+            8575.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_130",
+      "to": "wire_129",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            8615.0
+          ],
+          [
+            502,
+            8615.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_131",
+      "to": "wire_132",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            8693.0
+          ],
+          [
+            748,
+            8693.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_132",
+      "to": "wire_131",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            8733.0
+          ],
+          [
+            502,
+            8733.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_133",
+      "to": "wire_134",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            8831.0
+          ],
+          [
+            748,
+            8831.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_136",
+      "to": "wire_135",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            8949.0
+          ],
+          [
+            502,
+            8949.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_138",
+      "to": "wire_137",
+      "kind": "generic",
+      "width": "txCreditReturn",
+      "route": {
+        "points": [
+          [
+            748,
+            9067.0
+          ],
+          [
+            502,
+            9067.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_139",
+      "to": "wire_140",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            9165.0
+          ],
+          [
+            748,
+            9165.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_140",
+      "to": "wire_139",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            9205.0
+          ],
+          [
+            502,
+            9205.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_141",
+      "to": "wire_142",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            9283.0
+          ],
+          [
+            748,
+            9283.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_142",
+      "to": "wire_141",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            9323.0
+          ],
+          [
+            502,
+            9323.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_144",
+      "to": "wire_143",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            9421.0
+          ],
+          [
+            502,
+            9421.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_146",
+      "to": "wire_145",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            9539.0
+          ],
+          [
+            502,
+            9539.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_147",
+      "to": "wire_148",
+      "kind": "generic",
+      "width": "bits",
+      "route": {
+        "points": [
+          [
+            502,
+            9775.0
+          ],
+          [
+            748,
+            9775.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_150",
+      "to": "wire_149",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            9893.0
+          ],
+          [
+            502,
+            9893.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_151",
+      "to": "wire_152",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            9991.0
+          ],
+          [
+            748,
+            9991.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_152",
+      "to": "wire_151",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            10031.0
+          ],
+          [
+            502,
+            10031.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_153",
+      "to": "wire_154",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            10109.0
+          ],
+          [
+            748,
+            10109.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_154",
+      "to": "wire_153",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            10149.0
+          ],
+          [
+            502,
+            10149.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_156",
+      "to": "wire_155",
+      "kind": "generic",
+      "width": "rxCreditReturn",
+      "route": {
+        "points": [
+          [
+            748,
+            10247.0
+          ],
+          [
+            502,
+            10247.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_158",
+      "to": "wire_157",
+      "kind": "generic",
+      "width": "rxPriorityQueuesFull",
+      "route": {
+        "points": [
+          [
+            748,
+            10365.0
+          ],
+          [
+            502,
+            10365.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_160",
+      "to": "wire_159",
+      "kind": "generic",
+      "width": "sbParityErr",
+      "route": {
+        "points": [
+          [
+            748,
+            10483.0
+          ],
+          [
+            502,
+            10483.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_161",
+      "to": "wire_162",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            502,
+            10601.0
+          ],
+          [
+            748,
+            10601.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_163",
+      "to": "wire_164",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            10719.0
+          ],
+          [
+            748,
+            10719.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_165",
+      "to": "wire_166",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            10837.0
+          ],
+          [
+            748,
+            10837.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_168",
+      "to": "wire_167",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            10955.0
+          ],
+          [
+            502,
+            10955.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_170",
+      "to": "wire_169",
+      "kind": "generic",
+      "width": "bits",
+      "route": {
+        "points": [
+          [
+            748,
+            11073.0
+          ],
+          [
+            502,
+            11073.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_171",
+      "to": "wire_172",
+      "kind": "generic",
+      "width": "desTimedout",
+      "route": {
+        "points": [
+          [
+            502,
+            11309.0
+          ],
+          [
+            748,
+            11309.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_173",
+      "to": "wire_174",
+      "kind": "generic",
+      "width": "bits",
+      "route": {
+        "points": [
+          [
+            502,
+            11407.0
+          ],
+          [
+            748,
+            11407.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_174",
+      "to": "wire_173",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            11447.0
+          ],
+          [
+            502,
+            11447.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_176",
+      "to": "wire_175",
+      "kind": "generic",
+      "width": "rxMode",
+      "route": {
+        "points": [
+          [
+            748,
+            11545.0
+          ],
+          [
+            502,
+            11545.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_177",
+      "to": "wire_178",
+      "kind": "generic",
+      "width": "txMode",
+      "route": {
+        "points": [
+          [
+            502,
+            11663.0
+          ],
+          [
+            748,
+            11663.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_179",
+      "to": "wire_180",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            502,
+            11781.0
+          ],
+          [
+            748,
+            11781.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_182",
+      "to": "wire_181",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            11899.0
+          ],
+          [
+            502,
+            11899.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_183",
+      "to": "wire_184",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            11997.0
+          ],
+          [
+            748,
+            11997.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_184",
+      "to": "wire_183",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            748,
+            12037.0
+          ],
+          [
+            502,
+            12037.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_185",
+      "to": "wire_186",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            12135.0
+          ],
+          [
+            748,
+            12135.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_188",
+      "to": "wire_187",
+      "kind": "generic",
+      "width": "allPacketsSent",
+      "route": {
+        "points": [
+          [
+            748,
+            12253.0
+          ],
+          [
+            502,
+            12253.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_190",
+      "to": "wire_189",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            12371.0
+          ],
+          [
+            502,
+            12371.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_192",
+      "to": "wire_191",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            12489.0
+          ],
+          [
+            502,
+            12489.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_194",
+      "to": "wire_193",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            12607.0
+          ],
+          [
+            502,
+            12607.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_195",
+      "to": "wire_196",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            12725.0
+          ],
+          [
+            748,
+            12725.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_197",
+      "to": "wire_198",
+      "kind": "generic",
+      "width": "bits",
+      "route": {
+        "points": [
+          [
+            502,
+            12843.0
+          ],
+          [
+            748,
+            12843.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_199",
+      "to": "wire_200",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            502,
+            12961.0
+          ],
+          [
+            748,
+            12961.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_201",
+      "to": "wire_202",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            13059.0
+          ],
+          [
+            748,
+            13059.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_202",
+      "to": "wire_201",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            13099.0
+          ],
+          [
+            502,
+            13099.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_204",
+      "to": "wire_203",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            13197.0
+          ],
+          [
+            502,
+            13197.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_205",
+      "to": "wire_206",
+      "kind": "generic",
+      "width": "txMode",
+      "route": {
+        "points": [
+          [
+            502,
+            13433.0
+          ],
+          [
+            748,
+            13433.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_207",
+      "to": "wire_208",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            13531.0
+          ],
+          [
+            748,
+            13531.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_208",
+      "to": "wire_207",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            13571.0
+          ],
+          [
+            502,
+            13571.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_210",
+      "to": "wire_209",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            13669.0
+          ],
+          [
+            502,
+            13669.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_211",
+      "to": "wire_212",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            13885.0
+          ],
+          [
+            748,
+            13885.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_212",
+      "to": "wire_211",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            13925.0
+          ],
+          [
+            502,
+            13925.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_214",
+      "to": "wire_213",
+      "kind": "generic",
+      "width": "desTimedout",
+      "route": {
+        "points": [
+          [
+            748,
+            14023.0
+          ],
+          [
+            502,
+            14023.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_215",
+      "to": "wire_216",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            14141.0
+          ],
+          [
+            748,
+            14141.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_217",
+      "to": "wire_218",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            14357.0
+          ],
+          [
+            748,
+            14357.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_218",
+      "to": "wire_217",
+      "kind": "generic",
+      "width": "8 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            14397.0
+          ],
+          [
+            502,
+            14397.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_219",
+      "to": "wire_220",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            14475.0
+          ],
+          [
+            748,
+            14475.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_220",
+      "to": "wire_219",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            14515.0
+          ],
+          [
+            502,
+            14515.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_221",
+      "to": "wire_222",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            14593.0
+          ],
+          [
+            748,
+            14593.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_222",
+      "to": "wire_221",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            14633.0
+          ],
+          [
+            502,
+            14633.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_223",
+      "to": "wire_224",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            14711.0
+          ],
+          [
+            748,
+            14711.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_224",
+      "to": "wire_223",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            14751.0
+          ],
+          [
+            502,
+            14751.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_225",
+      "to": "wire_226",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            14947.0
+          ],
+          [
+            748,
+            14947.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_226",
+      "to": "wire_225",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            14987.0
+          ],
+          [
+            502,
+            14987.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_227",
+      "to": "wire_228",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            15065.0
+          ],
+          [
+            748,
+            15065.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_228",
+      "to": "wire_227",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            15105.0
+          ],
+          [
+            502,
+            15105.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_230",
+      "to": "wire_229",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            15203.0
+          ],
+          [
+            502,
+            15203.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_232",
+      "to": "wire_231",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            15321.0
+          ],
+          [
+            502,
+            15321.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_234",
+      "to": "wire_233",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            15439.0
+          ],
+          [
+            502,
+            15439.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_236",
+      "to": "wire_235",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            15557.0
+          ],
+          [
+            502,
+            15557.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_238",
+      "to": "wire_237",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            15675.0
+          ],
+          [
+            502,
+            15675.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_240",
+      "to": "wire_239",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            15793.0
+          ],
+          [
+            502,
+            15793.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_241",
+      "to": "wire_242",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            16029.0
+          ],
+          [
+            748,
+            16029.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_243",
+      "to": "wire_244",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            16127.0
+          ],
+          [
+            748,
+            16127.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_244",
+      "to": "wire_243",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            16167.0
+          ],
+          [
+            502,
+            16167.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_245",
+      "to": "wire_246",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            16245.0
+          ],
+          [
+            748,
+            16245.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_246",
+      "to": "wire_245",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            16285.0
+          ],
+          [
+            502,
+            16285.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_247",
+      "to": "wire_248",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            16481.0
+          ],
+          [
+            748,
+            16481.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_248",
+      "to": "wire_247",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            16521.0
+          ],
+          [
+            502,
+            16521.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_250",
+      "to": "wire_249",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            16619.0
+          ],
+          [
+            502,
+            16619.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_251",
+      "to": "wire_252",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            16855.0
+          ],
+          [
+            748,
+            16855.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_254",
+      "to": "wire_253",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            16973.0
+          ],
+          [
+            502,
+            16973.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_255",
+      "to": "wire_256",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            502,
+            17189.0
+          ],
+          [
+            748,
+            17189.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_256",
+      "to": "wire_255",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            17229.0
+          ],
+          [
+            502,
+            17229.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_257",
+      "to": "wire_258",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            17307.0
+          ],
+          [
+            748,
+            17307.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_258",
+      "to": "wire_257",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            17347.0
+          ],
+          [
+            502,
+            17347.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_259",
+      "to": "wire_260",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            17425.0
+          ],
+          [
+            748,
+            17425.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_260",
+      "to": "wire_259",
+      "kind": "generic",
+      "width": "6 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            17465.0
+          ],
+          [
+            502,
+            17465.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_261",
+      "to": "wire_262",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            17681.0
+          ],
+          [
+            748,
+            17681.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_263",
+      "to": "wire_264",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            17779.0
+          ],
+          [
+            748,
+            17779.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_264",
+      "to": "wire_263",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            748,
+            17819.0
+          ],
+          [
+            502,
+            17819.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_265",
+      "to": "wire_266",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            502,
+            17897.0
+          ],
+          [
+            748,
+            17897.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_266",
+      "to": "wire_265",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            748,
+            17937.0
+          ],
+          [
+            502,
+            17937.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    }
+  ],
+  "legend": false,
+  "groups": {
+    "D2DSidebandChannel": {
+      "label": "D2DSidebandChannel"
+    },
+    "LogPhySidebandChannel": {
+      "label": "LogPhySidebandChannel"
+    },
+    "ProtocolSidebandChannel": {
+      "label": "ProtocolSidebandChannel"
+    },
+    "SidebandInterfaceNode": {
+      "label": "SidebandInterfaceNode"
+    },
+    "SidebandLinkNode": {
+      "label": "SidebandLinkNode"
+    },
+    "SidebandLinkSerializer": {
+      "label": "SidebandLinkSerializer"
+    },
+    "SidebandLinkDeserializer": {
+      "label": "SidebandLinkDeserializer"
+    },
+    "SidebandPriorityQueue": {
+      "label": "SidebandPriorityQueue"
+    },
+    "SidebandSwitch": {
+      "label": "SidebandSwitch"
+    },
+    "wiring_D2DSidebandChannel": {
+      "label": "D2DSidebandChannel / RTL IO connections"
+    },
+    "wiring_LogPhySidebandChannel": {
+      "label": "LogPhySidebandChannel / RTL IO connections"
+    },
+    "wiring_ProtocolSidebandChannel": {
+      "label": "ProtocolSidebandChannel / RTL IO connections"
+    },
+    "wiring_SidebandInterfaceNode": {
+      "label": "SidebandInterfaceNode / RTL IO connections"
+    },
+    "wiring_SidebandLinkNode": {
+      "label": "SidebandLinkNode / RTL IO connections"
+    },
+    "wiring_SidebandLinkSerializer": {
+      "label": "SidebandLinkSerializer / RTL IO connections"
+    },
+    "wiring_SidebandLinkDeserializer": {
+      "label": "SidebandLinkDeserializer / RTL IO connections"
+    },
+    "wiring_SidebandPriorityQueue": {
+      "label": "SidebandPriorityQueue / RTL IO connections"
+    },
+    "wiring_SidebandSwitch": {
+      "label": "SidebandSwitch / RTL IO connections"
+    },
+    "wiring_SkidBuffer": {
+      "label": "SkidBuffer / RTL IO connections"
+    },
+    "wiring_SidebandInterfaceSerializer": {
+      "label": "SidebandInterfaceSerializer / RTL IO connections"
+    },
+    "wiring_SidebandInterfaceDeserializer": {
+      "label": "SidebandInterfaceDeserializer / RTL IO connections"
+    },
+    "wiring_AsyncQueue": {
+      "label": "AsyncQueue / RTL IO connections"
+    },
+    "wiring_EnqueueArbiter": {
+      "label": "EnqueueArbiter / RTL IO connections"
+    }
+  },
+  "grid": {
+    "cell_w": 330,
+    "cell_h": 66,
+    "gutter_x": 26,
+    "gutter_y": 52
+  }
+}

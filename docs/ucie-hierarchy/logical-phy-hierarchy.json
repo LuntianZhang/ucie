@@ -1,0 +1,386 @@
+{
+  "title": "LogicalPhy · RDI, training and AFE paths",
+  "top": "LogicalPhy",
+  "legend": "compact",
+  "domains": {
+    "sbClk": {
+      "color": "#BFDBFE",
+      "border": "#1D4ED8"
+    }
+  },
+  "groups": {
+    "LogicalPhy": {
+      "label": "LogicalPhy"
+    }
+  },
+  "blocks": [
+    {
+      "id": "rdi",
+      "label": "Adapter RDI",
+      "row": 0,
+      "col": 0,
+      "sublabel": "LogicalPhy.io.rdi · Rdi",
+      "external": true
+    },
+    {
+      "id": "mb",
+      "label": "MainbandLaneController",
+      "row": 0,
+      "col": 1,
+      "sublabel": "io.rdi / io.mbLanes",
+      "group": "LogicalPhy",
+      "domain": "sbClk"
+    },
+    {
+      "id": "gating",
+      "label": "Logical PHY top logic",
+      "row": 0,
+      "col": 2,
+      "sublabel": "lane XOR and TX pattern mux",
+      "group": "LogicalPhy",
+      "domain": "sbClk"
+    },
+    {
+      "id": "afe",
+      "label": "Mainband AFE",
+      "row": 0,
+      "col": 4,
+      "sublabel": "io.analog.mainband · MainbandLaneIO",
+      "external": true
+    },
+    {
+      "id": "csr",
+      "label": "Register bridge",
+      "row": 1,
+      "col": 0,
+      "sublabel": "LogicalPhyCtrlIO / LogicalPhyStatusIO",
+      "external": true
+    },
+    {
+      "id": "ltsm",
+      "label": "LinkTrainingSM",
+      "row": 1,
+      "col": 1,
+      "sublabel": "ltsm · state and lane masks",
+      "group": "LogicalPhy",
+      "domain": "sbClk"
+    },
+    {
+      "id": "trainer",
+      "label": "PhyLaneTrainer",
+      "row": 1,
+      "col": 2,
+      "sublabel": "io.phyTrainIo · PhyTrainIO",
+      "group": "LogicalPhy",
+      "domain": "sbClk"
+    },
+    {
+      "id": "rctrl",
+      "label": "RDIController",
+      "row": 2,
+      "col": 0,
+      "sublabel": "io.rdi / io.sbLaneIo",
+      "group": "LogicalPhy",
+      "domain": "sbClk"
+    },
+    {
+      "id": "arb",
+      "label": "RRArbiter",
+      "row": 2,
+      "col": 1,
+      "sublabel": "sidebandTxArbiter · TX select",
+      "group": "LogicalPhy",
+      "domain": "sbClk"
+    },
+    {
+      "id": "txq",
+      "label": "Queue",
+      "row": 2,
+      "col": 2,
+      "sublabel": "sidebandTxQueue · one entry",
+      "group": "LogicalPhy",
+      "domain": "sbClk"
+    },
+    {
+      "id": "sb",
+      "label": "LogPhySidebandChannel",
+      "row": 2,
+      "col": 3,
+      "sublabel": "io.layer / io.rdi / io.link",
+      "group": "LogicalPhy",
+      "domain": "sbClk"
+    },
+    {
+      "id": "sbafe",
+      "label": "Sideband AFE",
+      "row": 2,
+      "col": 4,
+      "sublabel": "io.analog.sidebandLink",
+      "external": true
+    },
+    {
+      "id": "rxq",
+      "label": "Queue",
+      "row": 3,
+      "col": 2,
+      "sublabel": "sidebandRxQueue · one entry",
+      "group": "LogicalPhy",
+      "domain": "sbClk"
+    }
+  ],
+  "edges": [
+    {
+      "from": "rdi",
+      "to": "mb",
+      "width": "RDI mainband",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            298,
+            116
+          ],
+          [
+            453,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "mb",
+      "to": "gating",
+      "width": "lane words",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            703,
+            116
+          ],
+          [
+            858,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "gating",
+      "to": "afe",
+      "width": "AFE TX/RX",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1108,
+            116
+          ],
+          [
+            1668,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "csr",
+      "to": "ltsm",
+      "width": "control / status",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            298,
+            292
+          ],
+          [
+            453,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "ltsm",
+      "to": "trainer",
+      "width": "phyTrainIo",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            703,
+            292
+          ],
+          [
+            858,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "rctrl",
+      "to": "arb",
+      "width": "SB packet TX",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            298,
+            468
+          ],
+          [
+            453,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "arb",
+      "to": "txq",
+      "width": "TX selected",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            703,
+            468
+          ],
+          [
+            858,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "txq",
+      "to": "sb",
+      "width": "layer in",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1108,
+            468
+          ],
+          [
+            1263,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "sb",
+      "to": "sbafe",
+      "width": "SidebandPhyLinkIO",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1513,
+            468
+          ],
+          [
+            1668,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "ltsm",
+      "to": "mb",
+      "width": "lane masks",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            578.0,
+            254
+          ],
+          [
+            578.0,
+            154
+          ]
+        ]
+      }
+    },
+    {
+      "from": "ltsm",
+      "to": "arb",
+      "width": "training SB TX",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            578.0,
+            330
+          ],
+          [
+            578.0,
+            430
+          ]
+        ]
+      }
+    },
+    {
+      "from": "sb",
+      "to": "rxq",
+      "width": "layer out",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1388.0,
+            506
+          ],
+          [
+            1388,
+            548
+          ],
+          [
+            983,
+            548
+          ],
+          [
+            983.0,
+            606
+          ]
+        ]
+      }
+    },
+    {
+      "from": "rxq",
+      "to": "rctrl",
+      "width": "SB packet RX",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            858,
+            644
+          ],
+          [
+            173,
+            644
+          ],
+          [
+            173.0,
+            506
+          ]
+        ]
+      }
+    }
+  ],
+  "grid": {
+    "cell_w": 250,
+    "cell_h": 76,
+    "gutter_x": 155,
+    "gutter_y": 100,
+    "margin": 48
+  }
+}

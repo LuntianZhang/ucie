@@ -1,0 +1,5018 @@
+{
+  "title": "UCIe · SoC integration and link datapath",
+  "top": "UcieChipletLink",
+  "domains": {
+    "chip clock": {},
+    "sbClk": {},
+    "phyTestClk": {},
+    "PHY lane clocks": {},
+    "multiple clock domains": {
+      "color": "#E2E8F0",
+      "border": "#64748B"
+    }
+  },
+  "blocks": [
+    {
+      "id": "soc",
+      "row": 0,
+      "col": 0,
+      "label": "SoC TileLink",
+      "external": true,
+      "sublabel": "managerNode / clientNode"
+    },
+    {
+      "id": "tl",
+      "row": 0,
+      "col": 1,
+      "label": "TileLink A/D + credit",
+      "domain": "chip clock",
+      "group": "UcieTL"
+    },
+    {
+      "id": "controller",
+      "row": 0,
+      "col": 2,
+      "label": "UcieController",
+      "domain": "sbClk",
+      "sublabel": "UcieDigitalTop",
+      "group": "UcieTL"
+    },
+    {
+      "id": "phy",
+      "row": 0,
+      "col": 3,
+      "label": "Phy",
+      "domain": "PHY lane clocks",
+      "sublabel": "mainband + sideband pads",
+      "group": "UcieTL"
+    },
+    {
+      "id": "bumps",
+      "row": 0,
+      "col": 4,
+      "label": "UCIe bumps",
+      "external": true
+    },
+    {
+      "id": "mmio",
+      "row": 1,
+      "col": 0,
+      "label": "SoC TileLink MMIO",
+      "external": true,
+      "sublabel": "regNode"
+    },
+    {
+      "id": "xbar",
+      "row": 1,
+      "col": 1,
+      "label": "TLXbar",
+      "domain": "chip clock",
+      "group": "UcieTL"
+    },
+    {
+      "id": "regs",
+      "row": 1,
+      "col": 2,
+      "label": "UcieTLRegs",
+      "domain": "phyTestClk",
+      "group": "UcieTL"
+    },
+    {
+      "id": "test",
+      "row": 1,
+      "col": 3,
+      "label": "PhyTest",
+      "domain": "phyTestClk",
+      "group": "UcieTL"
+    },
+    {
+      "id": "clk",
+      "row": 2,
+      "col": 1,
+      "label": "UcieClkRegs",
+      "domain": "chip clock",
+      "group": "UcieTL"
+    },
+    {
+      "id": "wire_10",
+      "label": "TLAsyncCrossingSource · asource [×N]",
+      "sublabel": "auto.in.a",
+      "row": 4,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_11",
+      "label": "TLXbar_i1_o3 · xbar",
+      "sublabel": "auto.anon.out",
+      "row": 4,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_12",
+      "label": "TLAsyncCrossingSource · asource [×N]",
+      "sublabel": "auto.in.d",
+      "row": 5,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_13",
+      "label": "TLXbar_i1_o3 · xbar",
+      "sublabel": "auto.anon.out",
+      "row": 5,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_14",
+      "label": "TLAsyncCrossingSource · asource [×N]",
+      "sublabel": "auto.out.a",
+      "row": 6,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_15",
+      "label": "UcieController · controller",
+      "sublabel": "auto.controller.regs",
+      "row": 6,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_16",
+      "label": "TLAsyncCrossingSource · asource [×N]",
+      "sublabel": "auto.out.a",
+      "row": 7,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_17",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "auto.phytest.regs",
+      "row": 7,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_18",
+      "label": "TLAsyncCrossingSource · asource [×N]",
+      "sublabel": "auto.out.d",
+      "row": 8,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_19",
+      "label": "UcieController · controller",
+      "sublabel": "auto.controller.regs",
+      "row": 8,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_20",
+      "label": "TLAsyncCrossingSource · asource [×N]",
+      "sublabel": "auto.out.d",
+      "row": 9,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_21",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "auto.phytest.regs",
+      "row": 9,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_22",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "auto.in.a",
+      "row": 10,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_23",
+      "label": "TLXbar_i1_o3 · xbar",
+      "sublabel": "auto.anon.out",
+      "row": 10,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_24",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "auto.in.d",
+      "row": 11,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_25",
+      "label": "TLXbar_i1_o3 · xbar",
+      "sublabel": "auto.anon.out",
+      "row": 11,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_26",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.clkEn",
+      "row": 12,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_27",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 12,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_28",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.clkPhaseSel",
+      "row": 13,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_29",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 13,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_30",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.mainClkSel",
+      "row": 14,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_31",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 14,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_32",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.phyTestClkBypassEn",
+      "row": 15,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_33",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 15,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_34",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.phyTestClkDiv",
+      "row": 16,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_35",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 16,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_36",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.phyTestClkEn",
+      "row": 17,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_37",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 17,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_38",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.phyTestClkSrcSel",
+      "row": 18,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_39",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 18,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_40",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.pll12En",
+      "row": 19,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_41",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 19,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_42",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.pll8En",
+      "row": 20,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_43",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 20,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_44",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.rxClkEn",
+      "row": 21,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_45",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 21,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_46",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.rxClkFromTxQ",
+      "row": 22,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_47",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 22,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_48",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.rxDividerRstb",
+      "row": 23,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_49",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 23,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_50",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.rxDividerRstb",
+      "row": 24,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_51",
+      "label": "PhyTest · test",
+      "sublabel": "io.rxDividerRstb",
+      "row": 24,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_52",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.sbClkBypassEn",
+      "row": 25,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_53",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 25,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_54",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.sbClkDiv",
+      "row": 26,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_55",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 26,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_56",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.sbClkEn",
+      "row": 27,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_57",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 27,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_58",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.sbClkSrcSel",
+      "row": 28,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_59",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 28,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_60",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.txClkDiv",
+      "row": 29,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_61",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 29,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_62",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.txClkPhase",
+      "row": 30,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_63",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 30,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_64",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.txDividerRstb",
+      "row": 31,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_65",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 31,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_66",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.txDividerRstb",
+      "row": 32,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_67",
+      "label": "PhyTest · test",
+      "sublabel": "io.txDividerRstb",
+      "row": 32,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_68",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.x2En",
+      "row": 33,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_69",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 33,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_70",
+      "label": "UcieController · controller",
+      "sublabel": "io.chipFacingIo · UcieDigitalTopChipIO",
+      "row": 34,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_71",
+      "label": "AsyncQueue_13 · rxAQ",
+      "sublabel": "io.enq",
+      "row": 34,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_72",
+      "label": "UcieController · controller",
+      "sublabel": "io.chipFacingIo · UcieDigitalTopChipIO",
+      "row": 35,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_73",
+      "label": "AsyncQueue_13 · txAQ",
+      "sublabel": "io.deq",
+      "row": 35,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_74",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.freqSel",
+      "row": 36,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_75",
+      "label": "UcieController · controller",
+      "sublabel": "io.phyFacingIo · UcieDigitalTopPhyIO",
+      "row": 36,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_76",
+      "label": "UcieController · controller",
+      "sublabel": "io.phyFacingIo · UcieDigitalTopPhyIO",
+      "row": 37,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_77",
+      "label": "Phy · phy",
+      "sublabel": "io.sb · SbIO",
+      "row": 37,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_78",
+      "label": "UcieController · controller",
+      "sublabel": "io.phyFacingIo · UcieDigitalTopPhyIO",
+      "row": 38,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_79",
+      "label": "AsyncQueue_6 · txUcieFifo",
+      "sublabel": "io.enq",
+      "row": 38,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_80",
+      "label": "UcieTL IO · UcieBumpsIO",
+      "sublabel": "auto.client.out",
+      "row": 39,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_81",
+      "label": "Queue63_UcieTXA · rxABuffer",
+      "sublabel": "io.deq",
+      "row": 39,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_82",
+      "label": "UcieTL IO · UcieBumpsIO",
+      "sublabel": "auto.client.out",
+      "row": 40,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_83",
+      "label": "SidebandSerial_1 · sbTl",
+      "sublabel": "io.tx",
+      "row": 40,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_84",
+      "label": "UcieTL IO · UcieBumpsIO",
+      "sublabel": "auto.client.out",
+      "row": 41,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_85",
+      "label": "AsyncQueue_13 · txAQ",
+      "sublabel": "io.enq",
+      "row": 41,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_86",
+      "label": "UcieTL IO · UcieBumpsIO",
+      "sublabel": "auto.manager.in",
+      "row": 42,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_87",
+      "label": "Queue63_UcieTXD · rxDBuffer",
+      "sublabel": "io.deq",
+      "row": 42,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_88",
+      "label": "UcieTL IO · UcieBumpsIO",
+      "sublabel": "auto.regs.in",
+      "row": 43,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_89",
+      "label": "TLXbar_i1_o3 · xbar",
+      "sublabel": "auto.anon.in",
+      "row": 43,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_90",
+      "label": "UcieTL IO · UcieBumpsIO",
+      "sublabel": "io.phy · PhyBumpsIO",
+      "row": 44,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_91",
+      "label": "Phy · phy",
+      "sublabel": "io.top · PhyBumpsIO",
+      "row": 44,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_92",
+      "label": "CreditCounter · aCreditCounter",
+      "sublabel": "io.ret",
+      "row": 45,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_93",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 45,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_94",
+      "label": "CreditCounter · aCreditCounter",
+      "sublabel": "io.used",
+      "row": 46,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_95",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 46,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_96",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.pllLock",
+      "row": 47,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_97",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 47,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_98",
+      "label": "UcieController · controller",
+      "sublabel": "io.chipFacingIo · UcieDigitalTopChipIO",
+      "row": 48,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_99",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 48,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_100",
+      "label": "UcieController · controller",
+      "sublabel": "io.phyFacingIo · UcieDigitalTopPhyIO",
+      "row": 49,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_101",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 49,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_102",
+      "label": "CreditCounter · dCreditCounter",
+      "sublabel": "io.ret",
+      "row": 50,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_103",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 50,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_104",
+      "label": "CreditCounter · dCreditCounter",
+      "sublabel": "io.used",
+      "row": 51,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_105",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 51,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_106",
+      "label": "UcieTL IO · UcieBumpsIO",
+      "sublabel": "auto.client.out",
+      "row": 52,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_107",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 52,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_108",
+      "label": "UcieTL IO · UcieBumpsIO",
+      "sublabel": "auto.manager.in",
+      "row": 53,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_109",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 53,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_110",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 54,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_111",
+      "label": "Phy · phy",
+      "sublabel": "io.sb · SbIO",
+      "row": 54,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_112",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 55,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_113",
+      "label": "Phy · phy",
+      "sublabel": "io.tx · TxIO",
+      "row": 55,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_114",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 56,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_115",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.lastSeenTLReq",
+      "row": 56,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_116",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 57,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_117",
+      "label": "Queue63_UcieTXA · rxABuffer",
+      "sublabel": "io.enq",
+      "row": 57,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_118",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 58,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_119",
+      "label": "AsyncQueue_13 · rxAQ",
+      "sublabel": "io.enq",
+      "row": 58,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_120",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 59,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_121",
+      "label": "Queue63_UcieTXD · rxDBuffer",
+      "sublabel": "io.enq",
+      "row": 59,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_122",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 60,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_123",
+      "label": "AsyncQueue_8 · rxTestFifo",
+      "sublabel": "io.enq",
+      "row": 60,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_124",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 61,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_125",
+      "label": "AsyncQueue_8 · rxTlFifo",
+      "sublabel": "io.enq",
+      "row": 61,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_126",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 62,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_127",
+      "label": "AsyncQueue_8 · rxUcieFifo",
+      "sublabel": "io.enq",
+      "row": 62,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_128",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 63,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_129",
+      "label": "SidebandSerial_1 · sbTl",
+      "sublabel": "io.rxRst",
+      "row": 63,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_130",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 64,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_131",
+      "label": "SidebandSerial_1 · sbTl",
+      "sublabel": "io.tx",
+      "row": 64,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_132",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 65,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_133",
+      "label": "SidebandSerial_1 · sbTl",
+      "sublabel": "io.txRst",
+      "row": 65,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_134",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 66,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_135",
+      "label": "AsyncQueue_13 · txAQ",
+      "sublabel": "io.enq",
+      "row": 66,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_136",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 67,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_137",
+      "label": "AsyncQueue_6 · txTlFifo",
+      "sublabel": "io.enq",
+      "row": 67,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_138",
+      "label": "ClockSinkDomain_1 · clkRegs",
+      "sublabel": "io.pllLock",
+      "row": 68,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_139",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 68,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_140",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 69,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_141",
+      "label": "SidebandSerial_1 · sbTl",
+      "sublabel": "io.txClock",
+      "row": 69,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_142",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 70,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_143",
+      "label": "SidebandSerial_1 · sbTl",
+      "sublabel": "io.txReset",
+      "row": 70,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_144",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 71,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_145",
+      "label": "PhyTest · test",
+      "sublabel": "io.sbTxClock",
+      "row": 71,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_146",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 72,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_147",
+      "label": "PhyTest · test",
+      "sublabel": "io.sbTxReset",
+      "row": 72,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_148",
+      "label": "Phy · phy",
+      "sublabel": "io.debug · PhyDebugIO",
+      "row": 73,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_149",
+      "label": "PhyTest · test",
+      "sublabel": "io.debug · PhyDebugIO",
+      "row": 73,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_150",
+      "label": "Phy · phy",
+      "sublabel": "io.rx · RxIO",
+      "row": 74,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_151",
+      "label": "AsyncQueue_8 · rxTestFifo",
+      "sublabel": "io.enq",
+      "row": 74,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_152",
+      "label": "Phy · phy",
+      "sublabel": "io.rx · RxIO",
+      "row": 75,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_153",
+      "label": "AsyncQueue_8 · rxTlFifo",
+      "sublabel": "io.enq",
+      "row": 75,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_154",
+      "label": "Phy · phy",
+      "sublabel": "io.rx · RxIO",
+      "row": 76,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_155",
+      "label": "AsyncQueue_8 · rxUcieFifo",
+      "sublabel": "io.enq",
+      "row": 76,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_156",
+      "label": "Phy · phy",
+      "sublabel": "io.sb · SbIO",
+      "row": 77,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_157",
+      "label": "SidebandSerial_1 · sbTl",
+      "sublabel": "io.sb",
+      "row": 77,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_158",
+      "label": "Phy · phy",
+      "sublabel": "io.sb · SbIO",
+      "row": 78,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_159",
+      "label": "PhyTest · test",
+      "sublabel": "io.sb · SbIO",
+      "row": 78,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_160",
+      "label": "UcieController · controller",
+      "sublabel": "io.chipFacingIo · UcieDigitalTopChipIO",
+      "row": 79,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_161",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.controllerSel",
+      "row": 79,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_162",
+      "label": "Phy · phy",
+      "sublabel": "io.sb · SbIO",
+      "row": 80,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_163",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.controllerSel",
+      "row": 80,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_164",
+      "label": "Phy · phy",
+      "sublabel": "io.tx · TxIO",
+      "row": 81,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_165",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.controllerSel",
+      "row": 81,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_166",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.controllerSel",
+      "row": 82,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_167",
+      "label": "AsyncQueue_13 · rxAQ",
+      "sublabel": "io.deq",
+      "row": 82,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_168",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.controllerSel",
+      "row": 83,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_169",
+      "label": "AsyncQueue_13 · rxAQ",
+      "sublabel": "io.enq",
+      "row": 83,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_170",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.controllerSel",
+      "row": 84,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_171",
+      "label": "AsyncQueue_13 · txAQ",
+      "sublabel": "io.enq",
+      "row": 84,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_172",
+      "label": "CreditCounter · aCreditCounter",
+      "sublabel": "io.mode",
+      "row": 85,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_173",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.creditFlowEnable",
+      "row": 85,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_174",
+      "label": "CreditCounter · dCreditCounter",
+      "sublabel": "io.mode",
+      "row": 86,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_175",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.creditFlowEnable",
+      "row": 86,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_176",
+      "label": "Phy · phy",
+      "sublabel": "io.regs · PhyRegsIO",
+      "row": 87,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_177",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.phy",
+      "row": 87,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_178",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.test",
+      "row": 88,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_179",
+      "label": "PhyTest · test",
+      "sublabel": "io.regs · PhyTestRegsIO",
+      "row": 88,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_180",
+      "label": "CreditCounter · aCreditCounter",
+      "sublabel": "io.ret",
+      "row": 89,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_181",
+      "label": "Queue63_UcieTXA · rxABuffer",
+      "sublabel": "io.deq",
+      "row": 89,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_182",
+      "label": "CreditCounter · dCreditCounter",
+      "sublabel": "io.ret",
+      "row": 90,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_183",
+      "label": "Queue63_UcieTXA · rxABuffer",
+      "sublabel": "io.deq",
+      "row": 90,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_184",
+      "label": "CreditCounter · aCreditCounter",
+      "sublabel": "io.ret",
+      "row": 91,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_185",
+      "label": "Queue63_UcieTXD · rxDBuffer",
+      "sublabel": "io.deq",
+      "row": 91,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_186",
+      "label": "CreditCounter · dCreditCounter",
+      "sublabel": "io.ret",
+      "row": 92,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_187",
+      "label": "Queue63_UcieTXD · rxDBuffer",
+      "sublabel": "io.deq",
+      "row": 92,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_188",
+      "label": "AsyncQueue_8 · rxTestFifo",
+      "sublabel": "io.deq",
+      "row": 93,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_189",
+      "label": "PhyTest · test",
+      "sublabel": "io.rx · DecoupledIO",
+      "row": 93,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_190",
+      "label": "AsyncQueue_8 · rxTlFifo",
+      "sublabel": "io.deq",
+      "row": 94,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_191",
+      "label": "ValidFramer · validFramer",
+      "sublabel": "io.phy",
+      "row": 94,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_192",
+      "label": "UcieController · controller",
+      "sublabel": "io.phyFacingIo · UcieDigitalTopPhyIO",
+      "row": 95,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_193",
+      "label": "AsyncQueue_8 · rxUcieFifo",
+      "sublabel": "io.deq",
+      "row": 95,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_194",
+      "label": "ClockSinkDomain · regs",
+      "sublabel": "io.sbTlRxOverflow",
+      "row": 96,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_195",
+      "label": "SidebandSerial_1 · sbTl",
+      "sublabel": "io.rxOverflow",
+      "row": 96,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_196",
+      "label": "UcieTL IO · UcieBumpsIO",
+      "sublabel": "io.debug · DebugBumpsIO",
+      "row": 97,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_197",
+      "label": "PhyTest · test",
+      "sublabel": "io.bumps · DebugBumpsIO",
+      "row": 97,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_198",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 98,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_199",
+      "label": "PhyTest · test",
+      "sublabel": "io.rxDatapathRst",
+      "row": 98,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_200",
+      "label": "PhyTest · test",
+      "sublabel": "io.tx · DecoupledIO",
+      "row": 99,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_201",
+      "label": "AsyncQueue_6 · txTestFifo",
+      "sublabel": "io.enq",
+      "row": 99,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_202",
+      "label": "Phy · phy",
+      "sublabel": "io.clkRst · PhyClkRstIO",
+      "row": 100,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_203",
+      "label": "PhyTest · test",
+      "sublabel": "io.txDatapathRst",
+      "row": 100,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_204",
+      "label": "Phy · phy",
+      "sublabel": "io.tx · TxIO",
+      "row": 101,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_205",
+      "label": "AsyncQueue_6 · txTestFifo",
+      "sublabel": "io.deq",
+      "row": 101,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_206",
+      "label": "Phy · phy",
+      "sublabel": "io.tx · TxIO",
+      "row": 102,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_207",
+      "label": "AsyncQueue_6 · txTlFifo",
+      "sublabel": "io.deq",
+      "row": 102,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_208",
+      "label": "Phy · phy",
+      "sublabel": "io.tx · TxIO",
+      "row": 103,
+      "col": 0,
+      "w": 485,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    },
+    {
+      "id": "wire_209",
+      "label": "AsyncQueue_6 · txUcieFifo",
+      "sublabel": "io.deq",
+      "row": 103,
+      "col": 2,
+      "w": 375,
+      "domain": "multiple clock domains",
+      "group": "wiring_UcieTL"
+    }
+  ],
+  "edges": [
+    {
+      "from": "soc",
+      "to": "tl",
+      "kind": "tilelink",
+      "width": "A/D"
+    },
+    {
+      "from": "tl",
+      "to": "controller",
+      "kind": "cdc",
+      "width": "RAW",
+      "label": {
+        "segment": 0,
+        "t": 0.62,
+        "dy": 6
+      },
+      "route": {
+        "points": [
+          [
+            698,
+            135
+          ],
+          [
+            836,
+            135
+          ]
+        ]
+      }
+    },
+    {
+      "from": "controller",
+      "to": "phy",
+      "kind": "cdc",
+      "width": "AFE TX/RX"
+    },
+    {
+      "from": "phy",
+      "to": "bumps",
+      "kind": "generic",
+      "width": "MB + SB"
+    },
+    {
+      "from": "mmio",
+      "to": "xbar",
+      "kind": "tilelink",
+      "width": "TileLink"
+    },
+    {
+      "from": "xbar",
+      "to": "controller",
+      "kind": "cdc",
+      "width": "MMIO",
+      "route": {
+        "points": [
+          [
+            578,
+            290
+          ],
+          [
+            578,
+            221
+          ],
+          [
+            956,
+            221
+          ],
+          [
+            956,
+            184
+          ]
+        ]
+      }
+    },
+    {
+      "from": "xbar",
+      "to": "regs",
+      "kind": "cdc",
+      "width": "MMIO",
+      "route": {
+        "points": [
+          [
+            698,
+            327
+          ],
+          [
+            836,
+            327
+          ]
+        ]
+      }
+    },
+    {
+      "from": "xbar",
+      "to": "clk",
+      "kind": "tilelink",
+      "width": "MMIO"
+    },
+    {
+      "from": "regs",
+      "to": "test",
+      "kind": "generic",
+      "width": "test control"
+    },
+    {
+      "from": "test",
+      "to": "phy",
+      "kind": "cdc",
+      "width": "test TX/RX"
+    },
+    {
+      "from": "tl",
+      "to": "phy",
+      "kind": "cdc",
+      "width": "direct TileLink",
+      "route": {
+        "points": [
+          [
+            698,
+            111
+          ],
+          [
+            738,
+            111
+          ],
+          [
+            738,
+            70
+          ],
+          [
+            1174,
+            70
+          ],
+          [
+            1174,
+            111
+          ],
+          [
+            1214,
+            111
+          ]
+        ]
+      }
+    },
+    {
+      "from": "wire_10",
+      "to": "wire_11",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            847.0
+          ],
+          [
+            836,
+            847.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_11",
+      "to": "wire_10",
+      "kind": "generic",
+      "width": "9 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            887.0
+          ],
+          [
+            565,
+            887.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_12",
+      "to": "wire_13",
+      "kind": "generic",
+      "width": "16 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            1027.0
+          ],
+          [
+            836,
+            1027.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_13",
+      "to": "wire_12",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            836,
+            1067.0
+          ],
+          [
+            565,
+            1067.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_14",
+      "to": "wire_15",
+      "kind": "generic",
+      "width": "10 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            1207.0
+          ],
+          [
+            836,
+            1207.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_15",
+      "to": "wire_14",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            1247.0
+          ],
+          [
+            565,
+            1247.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_16",
+      "to": "wire_17",
+      "kind": "generic",
+      "width": "10 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            1387.0
+          ],
+          [
+            836,
+            1387.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_17",
+      "to": "wire_16",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            1427.0
+          ],
+          [
+            565,
+            1427.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_18",
+      "to": "wire_19",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            1567.0
+          ],
+          [
+            836,
+            1567.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_19",
+      "to": "wire_18",
+      "kind": "generic",
+      "width": "6 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            1607.0
+          ],
+          [
+            565,
+            1607.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_20",
+      "to": "wire_21",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            1747.0
+          ],
+          [
+            836,
+            1747.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_21",
+      "to": "wire_20",
+      "kind": "generic",
+      "width": "6 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            1787.0
+          ],
+          [
+            565,
+            1787.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_22",
+      "to": "wire_23",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            565,
+            1927.0
+          ],
+          [
+            836,
+            1927.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_23",
+      "to": "wire_22",
+      "kind": "generic",
+      "width": "6 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            1967.0
+          ],
+          [
+            565,
+            1967.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_24",
+      "to": "wire_25",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            2107.0
+          ],
+          [
+            836,
+            2107.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_25",
+      "to": "wire_24",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            836,
+            2147.0
+          ],
+          [
+            565,
+            2147.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_26",
+      "to": "wire_27",
+      "kind": "generic",
+      "width": "clkEn",
+      "route": {
+        "points": [
+          [
+            565,
+            2307.0
+          ],
+          [
+            836,
+            2307.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_28",
+      "to": "wire_29",
+      "kind": "generic",
+      "width": "clkPhaseSel",
+      "route": {
+        "points": [
+          [
+            565,
+            2487.0
+          ],
+          [
+            836,
+            2487.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_30",
+      "to": "wire_31",
+      "kind": "generic",
+      "width": "mainClkSel",
+      "route": {
+        "points": [
+          [
+            565,
+            2667.0
+          ],
+          [
+            836,
+            2667.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_32",
+      "to": "wire_33",
+      "kind": "generic",
+      "width": "phyTestClkBypassEn",
+      "route": {
+        "points": [
+          [
+            565,
+            2847.0
+          ],
+          [
+            836,
+            2847.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_34",
+      "to": "wire_35",
+      "kind": "generic",
+      "width": "phyTestClkDiv",
+      "route": {
+        "points": [
+          [
+            565,
+            3027.0
+          ],
+          [
+            836,
+            3027.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_36",
+      "to": "wire_37",
+      "kind": "generic",
+      "width": "phyTestClkEn",
+      "route": {
+        "points": [
+          [
+            565,
+            3207.0
+          ],
+          [
+            836,
+            3207.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_38",
+      "to": "wire_39",
+      "kind": "generic",
+      "width": "phyTestClkSrcSel",
+      "route": {
+        "points": [
+          [
+            565,
+            3387.0
+          ],
+          [
+            836,
+            3387.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_40",
+      "to": "wire_41",
+      "kind": "generic",
+      "width": "pll12En",
+      "route": {
+        "points": [
+          [
+            565,
+            3567.0
+          ],
+          [
+            836,
+            3567.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_42",
+      "to": "wire_43",
+      "kind": "generic",
+      "width": "pll8En",
+      "route": {
+        "points": [
+          [
+            565,
+            3747.0
+          ],
+          [
+            836,
+            3747.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_44",
+      "to": "wire_45",
+      "kind": "generic",
+      "width": "rxClkEn",
+      "route": {
+        "points": [
+          [
+            565,
+            3927.0
+          ],
+          [
+            836,
+            3927.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_46",
+      "to": "wire_47",
+      "kind": "generic",
+      "width": "rxClkFromTxQ",
+      "route": {
+        "points": [
+          [
+            565,
+            4107.0
+          ],
+          [
+            836,
+            4107.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_48",
+      "to": "wire_49",
+      "kind": "generic",
+      "width": "rxDividerRstb",
+      "route": {
+        "points": [
+          [
+            565,
+            4287.0
+          ],
+          [
+            836,
+            4287.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_50",
+      "to": "wire_51",
+      "kind": "generic",
+      "width": "rxDividerRstb",
+      "route": {
+        "points": [
+          [
+            565,
+            4467.0
+          ],
+          [
+            836,
+            4467.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_52",
+      "to": "wire_53",
+      "kind": "generic",
+      "width": "sbClkBypassEn",
+      "route": {
+        "points": [
+          [
+            565,
+            4647.0
+          ],
+          [
+            836,
+            4647.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_54",
+      "to": "wire_55",
+      "kind": "generic",
+      "width": "sbClkDiv",
+      "route": {
+        "points": [
+          [
+            565,
+            4827.0
+          ],
+          [
+            836,
+            4827.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_56",
+      "to": "wire_57",
+      "kind": "generic",
+      "width": "sbClkEn",
+      "route": {
+        "points": [
+          [
+            565,
+            5007.0
+          ],
+          [
+            836,
+            5007.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_58",
+      "to": "wire_59",
+      "kind": "generic",
+      "width": "sbClkSrcSel",
+      "route": {
+        "points": [
+          [
+            565,
+            5187.0
+          ],
+          [
+            836,
+            5187.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_60",
+      "to": "wire_61",
+      "kind": "generic",
+      "width": "txClkDiv",
+      "route": {
+        "points": [
+          [
+            565,
+            5367.0
+          ],
+          [
+            836,
+            5367.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_62",
+      "to": "wire_63",
+      "kind": "generic",
+      "width": "txClkPhase",
+      "route": {
+        "points": [
+          [
+            565,
+            5547.0
+          ],
+          [
+            836,
+            5547.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_64",
+      "to": "wire_65",
+      "kind": "generic",
+      "width": "txDividerRstb",
+      "route": {
+        "points": [
+          [
+            565,
+            5727.0
+          ],
+          [
+            836,
+            5727.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_66",
+      "to": "wire_67",
+      "kind": "generic",
+      "width": "txDividerRstb",
+      "route": {
+        "points": [
+          [
+            565,
+            5907.0
+          ],
+          [
+            836,
+            5907.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_68",
+      "to": "wire_69",
+      "kind": "generic",
+      "width": "x2En",
+      "route": {
+        "points": [
+          [
+            565,
+            6087.0
+          ],
+          [
+            836,
+            6087.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_70",
+      "to": "wire_71",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            6247.0
+          ],
+          [
+            836,
+            6247.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_71",
+      "to": "wire_70",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            836,
+            6287.0
+          ],
+          [
+            565,
+            6287.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_72",
+      "to": "wire_73",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            565,
+            6427.0
+          ],
+          [
+            836,
+            6427.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_73",
+      "to": "wire_72",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            6467.0
+          ],
+          [
+            565,
+            6467.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_75",
+      "to": "wire_74",
+      "kind": "generic",
+      "width": "freqSel",
+      "route": {
+        "points": [
+          [
+            836,
+            6627.0
+          ],
+          [
+            565,
+            6627.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_76",
+      "to": "wire_77",
+      "kind": "generic",
+      "width": "5 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            6787.0
+          ],
+          [
+            836,
+            6787.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_77",
+      "to": "wire_76",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            6827.0
+          ],
+          [
+            565,
+            6827.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_78",
+      "to": "wire_79",
+      "kind": "generic",
+      "width": "21 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            6967.0
+          ],
+          [
+            836,
+            6967.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_79",
+      "to": "wire_78",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            836,
+            7007.0
+          ],
+          [
+            565,
+            7007.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_80",
+      "to": "wire_81",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            565,
+            7147.0
+          ],
+          [
+            836,
+            7147.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_81",
+      "to": "wire_80",
+      "kind": "generic",
+      "width": "9 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            7187.0
+          ],
+          [
+            565,
+            7187.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_82",
+      "to": "wire_83",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            565,
+            7347.0
+          ],
+          [
+            836,
+            7347.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_84",
+      "to": "wire_85",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            565,
+            7527.0
+          ],
+          [
+            836,
+            7527.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_86",
+      "to": "wire_87",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            565,
+            7687.0
+          ],
+          [
+            836,
+            7687.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_87",
+      "to": "wire_86",
+      "kind": "generic",
+      "width": "9 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            7727.0
+          ],
+          [
+            565,
+            7727.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_88",
+      "to": "wire_89",
+      "kind": "generic",
+      "width": "10 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            7867.0
+          ],
+          [
+            836,
+            7867.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_89",
+      "to": "wire_88",
+      "kind": "generic",
+      "width": "9 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            7907.0
+          ],
+          [
+            565,
+            7907.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_90",
+      "to": "wire_91",
+      "kind": "generic",
+      "width": "26 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            8047.0
+          ],
+          [
+            836,
+            8047.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_91",
+      "to": "wire_90",
+      "kind": "generic",
+      "width": "22 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            8087.0
+          ],
+          [
+            565,
+            8087.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_93",
+      "to": "wire_92",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            8247.0
+          ],
+          [
+            565,
+            8247.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_95",
+      "to": "wire_94",
+      "kind": "generic",
+      "width": "used",
+      "route": {
+        "points": [
+          [
+            836,
+            8427.0
+          ],
+          [
+            565,
+            8427.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_97",
+      "to": "wire_96",
+      "kind": "generic",
+      "width": "pllLock",
+      "route": {
+        "points": [
+          [
+            836,
+            8607.0
+          ],
+          [
+            565,
+            8607.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_99",
+      "to": "wire_98",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            836,
+            8787.0
+          ],
+          [
+            565,
+            8787.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_101",
+      "to": "wire_100",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            8967.0
+          ],
+          [
+            565,
+            8967.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_103",
+      "to": "wire_102",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            9147.0
+          ],
+          [
+            565,
+            9147.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_105",
+      "to": "wire_104",
+      "kind": "generic",
+      "width": "used",
+      "route": {
+        "points": [
+          [
+            836,
+            9327.0
+          ],
+          [
+            565,
+            9327.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_107",
+      "to": "wire_106",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            9507.0
+          ],
+          [
+            565,
+            9507.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_109",
+      "to": "wire_108",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            9687.0
+          ],
+          [
+            565,
+            9687.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_110",
+      "to": "wire_111",
+      "kind": "generic",
+      "width": "5 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            9867.0
+          ],
+          [
+            836,
+            9867.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_112",
+      "to": "wire_113",
+      "kind": "generic",
+      "width": "20 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            10047.0
+          ],
+          [
+            836,
+            10047.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_114",
+      "to": "wire_115",
+      "kind": "generic",
+      "width": "lastSeenTLReq",
+      "route": {
+        "points": [
+          [
+            565,
+            10227.0
+          ],
+          [
+            836,
+            10227.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_116",
+      "to": "wire_117",
+      "kind": "generic",
+      "width": "13 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            10407.0
+          ],
+          [
+            836,
+            10407.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_118",
+      "to": "wire_119",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            565,
+            10587.0
+          ],
+          [
+            836,
+            10587.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_120",
+      "to": "wire_121",
+      "kind": "generic",
+      "width": "13 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            10767.0
+          ],
+          [
+            836,
+            10767.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_122",
+      "to": "wire_123",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            565,
+            10947.0
+          ],
+          [
+            836,
+            10947.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_124",
+      "to": "wire_125",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            565,
+            11127.0
+          ],
+          [
+            836,
+            11127.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_126",
+      "to": "wire_127",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            565,
+            11307.0
+          ],
+          [
+            836,
+            11307.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_128",
+      "to": "wire_129",
+      "kind": "generic",
+      "width": "rxRst",
+      "route": {
+        "points": [
+          [
+            565,
+            11487.0
+          ],
+          [
+            836,
+            11487.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_130",
+      "to": "wire_131",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            11667.0
+          ],
+          [
+            836,
+            11667.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_132",
+      "to": "wire_133",
+      "kind": "generic",
+      "width": "txRst",
+      "route": {
+        "points": [
+          [
+            565,
+            11847.0
+          ],
+          [
+            836,
+            11847.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_134",
+      "to": "wire_135",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            12027.0
+          ],
+          [
+            836,
+            12027.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_136",
+      "to": "wire_137",
+      "kind": "generic",
+      "width": "21 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            12207.0
+          ],
+          [
+            836,
+            12207.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_139",
+      "to": "wire_138",
+      "kind": "generic",
+      "width": "pllLock",
+      "route": {
+        "points": [
+          [
+            836,
+            12387.0
+          ],
+          [
+            565,
+            12387.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_140",
+      "to": "wire_141",
+      "kind": "generic",
+      "width": "txClock",
+      "route": {
+        "points": [
+          [
+            565,
+            12567.0
+          ],
+          [
+            836,
+            12567.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_142",
+      "to": "wire_143",
+      "kind": "generic",
+      "width": "txReset",
+      "route": {
+        "points": [
+          [
+            565,
+            12747.0
+          ],
+          [
+            836,
+            12747.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_144",
+      "to": "wire_145",
+      "kind": "generic",
+      "width": "sbTxClock",
+      "route": {
+        "points": [
+          [
+            565,
+            12927.0
+          ],
+          [
+            836,
+            12927.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_146",
+      "to": "wire_147",
+      "kind": "generic",
+      "width": "sbTxReset",
+      "route": {
+        "points": [
+          [
+            565,
+            13107.0
+          ],
+          [
+            836,
+            13107.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_148",
+      "to": "wire_149",
+      "kind": "generic",
+      "width": "25 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            13287.0
+          ],
+          [
+            836,
+            13287.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_150",
+      "to": "wire_151",
+      "kind": "generic",
+      "width": "18 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            13467.0
+          ],
+          [
+            836,
+            13467.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_152",
+      "to": "wire_153",
+      "kind": "generic",
+      "width": "18 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            13647.0
+          ],
+          [
+            836,
+            13647.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_154",
+      "to": "wire_155",
+      "kind": "generic",
+      "width": "18 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            13827.0
+          ],
+          [
+            836,
+            13827.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_156",
+      "to": "wire_157",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            13987.0
+          ],
+          [
+            836,
+            13987.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_157",
+      "to": "wire_156",
+      "kind": "generic",
+      "width": "5 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            14027.0
+          ],
+          [
+            565,
+            14027.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_158",
+      "to": "wire_159",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            14167.0
+          ],
+          [
+            836,
+            14167.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_159",
+      "to": "wire_158",
+      "kind": "generic",
+      "width": "5 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            14207.0
+          ],
+          [
+            565,
+            14207.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_161",
+      "to": "wire_160",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            836,
+            14367.0
+          ],
+          [
+            565,
+            14367.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_163",
+      "to": "wire_162",
+      "kind": "generic",
+      "width": "5 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            14547.0
+          ],
+          [
+            565,
+            14547.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_165",
+      "to": "wire_164",
+      "kind": "generic",
+      "width": "20 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            14727.0
+          ],
+          [
+            565,
+            14727.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_166",
+      "to": "wire_167",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            565,
+            14907.0
+          ],
+          [
+            836,
+            14907.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_168",
+      "to": "wire_169",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            565,
+            15087.0
+          ],
+          [
+            836,
+            15087.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_170",
+      "to": "wire_171",
+      "kind": "generic",
+      "width": "valid",
+      "route": {
+        "points": [
+          [
+            565,
+            15267.0
+          ],
+          [
+            836,
+            15267.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_173",
+      "to": "wire_172",
+      "kind": "generic",
+      "width": "mode",
+      "route": {
+        "points": [
+          [
+            836,
+            15447.0
+          ],
+          [
+            565,
+            15447.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_175",
+      "to": "wire_174",
+      "kind": "generic",
+      "width": "mode",
+      "route": {
+        "points": [
+          [
+            836,
+            15627.0
+          ],
+          [
+            565,
+            15627.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_177",
+      "to": "wire_176",
+      "kind": "generic",
+      "width": "1592 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            15807.0
+          ],
+          [
+            565,
+            15807.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_178",
+      "to": "wire_179",
+      "kind": "generic",
+      "width": "229 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            15967.0
+          ],
+          [
+            836,
+            15967.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_179",
+      "to": "wire_178",
+      "kind": "generic",
+      "width": "70 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            16007.0
+          ],
+          [
+            565,
+            16007.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_181",
+      "to": "wire_180",
+      "kind": "generic",
+      "width": "bits",
+      "route": {
+        "points": [
+          [
+            836,
+            16167.0
+          ],
+          [
+            565,
+            16167.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_183",
+      "to": "wire_182",
+      "kind": "generic",
+      "width": "bits",
+      "route": {
+        "points": [
+          [
+            836,
+            16347.0
+          ],
+          [
+            565,
+            16347.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_185",
+      "to": "wire_184",
+      "kind": "generic",
+      "width": "bits",
+      "route": {
+        "points": [
+          [
+            836,
+            16527.0
+          ],
+          [
+            565,
+            16527.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_187",
+      "to": "wire_186",
+      "kind": "generic",
+      "width": "bits",
+      "route": {
+        "points": [
+          [
+            836,
+            16707.0
+          ],
+          [
+            565,
+            16707.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_188",
+      "to": "wire_189",
+      "kind": "generic",
+      "width": "19 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            16887.0
+          ],
+          [
+            836,
+            16887.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_190",
+      "to": "wire_191",
+      "kind": "generic",
+      "width": "18 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            17067.0
+          ],
+          [
+            836,
+            17067.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_193",
+      "to": "wire_192",
+      "kind": "generic",
+      "width": "19 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            17247.0
+          ],
+          [
+            565,
+            17247.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_195",
+      "to": "wire_194",
+      "kind": "generic",
+      "width": "sbTlRxOverflow",
+      "route": {
+        "points": [
+          [
+            836,
+            17427.0
+          ],
+          [
+            565,
+            17427.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_197",
+      "to": "wire_196",
+      "kind": "generic",
+      "width": "5 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            17607.0
+          ],
+          [
+            565,
+            17607.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_199",
+      "to": "wire_198",
+      "kind": "generic",
+      "width": "rxDatapathRst",
+      "route": {
+        "points": [
+          [
+            836,
+            17787.0
+          ],
+          [
+            565,
+            17787.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_200",
+      "to": "wire_201",
+      "kind": "generic",
+      "width": "21 signals",
+      "route": {
+        "points": [
+          [
+            565,
+            17947.0
+          ],
+          [
+            836,
+            17947.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_201",
+      "to": "wire_200",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            836,
+            17987.0
+          ],
+          [
+            565,
+            17987.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_203",
+      "to": "wire_202",
+      "kind": "generic",
+      "width": "txDatapathRst",
+      "route": {
+        "points": [
+          [
+            836,
+            18147.0
+          ],
+          [
+            565,
+            18147.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_205",
+      "to": "wire_204",
+      "kind": "generic",
+      "width": "20 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            18327.0
+          ],
+          [
+            565,
+            18327.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_207",
+      "to": "wire_206",
+      "kind": "generic",
+      "width": "20 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            18507.0
+          ],
+          [
+            565,
+            18507.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_209",
+      "to": "wire_208",
+      "kind": "generic",
+      "width": "20 signals",
+      "route": {
+        "points": [
+          [
+            836,
+            18687.0
+          ],
+          [
+            565,
+            18687.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    }
+  ],
+  "legend": "compact",
+  "groups": {
+    "UcieTL": {
+      "label": "UcieChipletLink / UcieTL"
+    },
+    "wiring_UcieTL": {
+      "label": "UcieTL / RTL IO connections"
+    }
+  },
+  "grid": {
+    "cell_w": 240,
+    "cell_h": 74,
+    "gutter_x": 138,
+    "gutter_y": 106,
+    "margin": 80
+  }
+}

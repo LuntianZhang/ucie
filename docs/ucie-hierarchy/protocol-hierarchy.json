@@ -1,0 +1,321 @@
+{
+  "title": "ProtocolLayer · mainband TX/RX, FDI control and sideband",
+  "top": "ProtocolLayer",
+  "legend": "compact",
+  "domains": {
+    "sbClk": {
+      "color": "#BFDBFE",
+      "border": "#1D4ED8"
+    }
+  },
+  "groups": {
+    "ProtocolLayer": {
+      "label": "ProtocolLayer"
+    }
+  },
+  "blocks": [
+    {
+      "id": "ctx",
+      "label": "Chip mainband TX",
+      "row": 0,
+      "col": 0,
+      "sublabel": "io.mainbandTx · ProtocolRawBeat",
+      "external": true
+    },
+    {
+      "id": "tx",
+      "label": "ProtocolMainbandTx",
+      "row": 0,
+      "col": 1,
+      "sublabel": "ProtocolMainbandTxIO",
+      "group": "ProtocolLayer",
+      "domain": "sbClk"
+    },
+    {
+      "id": "ftx",
+      "label": "Adapter FDI TX",
+      "row": 0,
+      "col": 2,
+      "sublabel": "Fdi.lpData / lpValid / plTrdy",
+      "external": true
+    },
+    {
+      "id": "crx",
+      "label": "Chip mainband RX",
+      "row": 1,
+      "col": 0,
+      "sublabel": "io.mainbandRx · ProtocolRawBeat",
+      "external": true
+    },
+    {
+      "id": "rx",
+      "label": "ProtocolMainbandRx",
+      "row": 1,
+      "col": 1,
+      "sublabel": "ProtocolMainbandRxIO · rxReadyForActive",
+      "group": "ProtocolLayer",
+      "domain": "sbClk"
+    },
+    {
+      "id": "frx",
+      "label": "Adapter FDI RX",
+      "row": 1,
+      "col": 2,
+      "sublabel": "Fdi.plData / plValid",
+      "external": true
+    },
+    {
+      "id": "ctrlio",
+      "label": "Register bridge",
+      "row": 2,
+      "col": 0,
+      "sublabel": "ProtocolLayerCtrlIO / StatusIO",
+      "external": true
+    },
+    {
+      "id": "state",
+      "label": "ProtocolStateController",
+      "row": 2,
+      "col": 1,
+      "sublabel": "ProtocolStateControllerIO",
+      "group": "ProtocolLayer",
+      "domain": "sbClk"
+    },
+    {
+      "id": "fctrl",
+      "label": "Adapter FDI control",
+      "row": 2,
+      "col": 2,
+      "sublabel": "Fdi state / active / stall",
+      "external": true
+    },
+    {
+      "id": "sb",
+      "label": "ProtocolSidebandChannel",
+      "row": 3,
+      "col": 1,
+      "sublabel": "io.fdi · cfg / credit",
+      "group": "ProtocolLayer",
+      "domain": "sbClk"
+    },
+    {
+      "id": "fsb",
+      "label": "Adapter FDI sideband",
+      "row": 3,
+      "col": 2,
+      "sublabel": "Fdi.lpCfg / plCfg + credit",
+      "external": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "ctx",
+      "to": "tx",
+      "width": "Decoupled RAW",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            308,
+            116
+          ],
+          [
+            498,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "tx",
+      "to": "ftx",
+      "width": "FDI mainband",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            758,
+            116
+          ],
+          [
+            948,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "frx",
+      "to": "rx",
+      "width": "FDI mainband",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            948,
+            292
+          ],
+          [
+            758,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "rx",
+      "to": "crx",
+      "width": "Decoupled RAW",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            498,
+            292
+          ],
+          [
+            308,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "ctrlio",
+      "to": "state",
+      "width": "control / status",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            308,
+            468
+          ],
+          [
+            498,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "state",
+      "to": "fctrl",
+      "width": "FDI handshake",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            758,
+            468
+          ],
+          [
+            948,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "sb",
+      "to": "fsb",
+      "width": "FDI cfg / credit",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            758,
+            644
+          ],
+          [
+            948,
+            644
+          ]
+        ]
+      }
+    },
+    {
+      "from": "tx",
+      "to": "state",
+      "width": "txIdle",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            758,
+            138
+          ],
+          [
+            786,
+            138
+          ],
+          [
+            786,
+            448
+          ],
+          [
+            758,
+            448
+          ]
+        ]
+      },
+      "label": {
+        "segment": 1,
+        "t": 0.25
+      }
+    },
+    {
+      "from": "rx",
+      "to": "state",
+      "width": "RX ready",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            650.0,
+            330
+          ],
+          [
+            650.0,
+            430
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.55,
+        "dx": 0
+      }
+    },
+    {
+      "from": "state",
+      "to": "rx",
+      "width": "rxActive + clear",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            576.0,
+            430
+          ],
+          [
+            576.0,
+            330
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.48,
+        "dx": -1
+      }
+    }
+  ],
+  "grid": {
+    "cell_w": 260,
+    "cell_h": 76,
+    "gutter_x": 190,
+    "gutter_y": 100,
+    "margin": 48
+  }
+}

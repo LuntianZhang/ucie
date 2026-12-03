@@ -1,0 +1,1643 @@
+{
+  "title": "UcieDigitalTop · FDI, RDI and register bridge",
+  "top": "UcieDigitalTop",
+  "domains": {
+    "sbClk": {}
+  },
+  "blocks": [
+    {
+      "id": "chip",
+      "row": 0,
+      "col": 0,
+      "label": "Chip-facing RAW",
+      "external": true
+    },
+    {
+      "id": "protocol",
+      "row": 0,
+      "col": 1,
+      "label": "ProtocolLayer",
+      "domain": "sbClk",
+      "group": "UcieDigitalTop"
+    },
+    {
+      "id": "adapter",
+      "row": 0,
+      "col": 2,
+      "label": "D2DAdapter",
+      "domain": "sbClk",
+      "group": "UcieDigitalTop"
+    },
+    {
+      "id": "logical",
+      "row": 0,
+      "col": 3,
+      "label": "LogicalPhy",
+      "domain": "sbClk",
+      "group": "UcieDigitalTop"
+    },
+    {
+      "id": "afe",
+      "row": 0,
+      "col": 4,
+      "label": "PHY-facing AFE",
+      "external": true
+    },
+    {
+      "id": "regs",
+      "row": 1,
+      "col": 1,
+      "label": "UcieRegTop / splice port",
+      "domain": "sbClk",
+      "sublabel": "selected by integration",
+      "group": "UcieDigitalTop"
+    },
+    {
+      "id": "bridge",
+      "row": 1,
+      "col": 2,
+      "label": "UcieRegBridge",
+      "domain": "sbClk",
+      "group": "UcieDigitalTop"
+    },
+    {
+      "id": "wire_7",
+      "label": "TLAsyncCrossingSink · asink",
+      "sublabel": "auto.in.a",
+      "row": 3,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_8",
+      "label": "UcieController IO · Bundle",
+      "sublabel": "auto.controller.regs",
+      "row": 3,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_9",
+      "label": "TLAsyncCrossingSink · asink",
+      "sublabel": "auto.in.d",
+      "row": 4,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_10",
+      "label": "UcieController IO · Bundle",
+      "sublabel": "auto.controller.regs",
+      "row": 4,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_11",
+      "label": "TLAsyncCrossingSink · asink",
+      "sublabel": "auto.out.a",
+      "row": 5,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_12",
+      "label": "TLAsyncCrossingSink · asink",
+      "sublabel": "auto.out.d",
+      "row": 5,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_13",
+      "label": "UcieController IO · Bundle",
+      "sublabel": "io.chipFacingIo · UcieDigitalTopChipIO",
+      "row": 6,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_14",
+      "label": "ProtocolLayer · ucieDigital_protocolLayer",
+      "sublabel": "io.mainbandRx · DecoupledIO[ProtocolRawBeat]",
+      "row": 6,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_15",
+      "label": "UcieController IO · Bundle",
+      "sublabel": "io.chipFacingIo · UcieDigitalTopChipIO",
+      "row": 7,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_16",
+      "label": "ProtocolLayer · ucieDigital_protocolLayer",
+      "sublabel": "io.mainbandTx · DecoupledIO[ProtocolRawBeat]",
+      "row": 7,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_17",
+      "label": "UcieController IO · Bundle",
+      "sublabel": "io.phyFacingIo · UcieDigitalTopPhyIO",
+      "row": 8,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_18",
+      "label": "LogicalPhy · ucieDigital_logicalPhy",
+      "sublabel": "io.analog · LogicalPhyAnalogIO",
+      "row": 8,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_19",
+      "label": "TLAsyncCrossingSink · asink",
+      "sublabel": "auto.out.d",
+      "row": 9,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_20",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 9,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_21",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 10,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_22",
+      "label": "UcieRegBridge · ucieDigital_regBridge",
+      "sublabel": "io.ctrl · UcieRegBridgeCtrlIO",
+      "row": 10,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_23",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 11,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_24",
+      "label": "UcieRegBridge · ucieDigital_regBridge",
+      "sublabel": "io.regs · UcieRegBlockIO",
+      "row": 11,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_25",
+      "label": "D2DAdapter · ucieDigital_d2dAdapter",
+      "sublabel": "io.fdi · Fdi",
+      "row": 12,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_26",
+      "label": "ProtocolLayer · ucieDigital_protocolLayer",
+      "sublabel": "io.fdi · Fdi",
+      "row": 12,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_27",
+      "label": "D2DAdapter · ucieDigital_d2dAdapter",
+      "sublabel": "io.rdi · Rdi",
+      "row": 13,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_28",
+      "label": "LogicalPhy · ucieDigital_logicalPhy",
+      "sublabel": "io.rdi · Rdi",
+      "row": 13,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_29",
+      "label": "D2DAdapter · ucieDigital_d2dAdapter",
+      "sublabel": "io.regs · AdapterRegIO",
+      "row": 14,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_30",
+      "label": "UcieRegBridge · ucieDigital_regBridge",
+      "sublabel": "io.adapter · AdapterRegIO",
+      "row": 14,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_31",
+      "label": "LogicalPhy · ucieDigital_logicalPhy",
+      "sublabel": "io.status · LogicalPhyStatusIO",
+      "row": 15,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_32",
+      "label": "UcieRegBridge · ucieDigital_regBridge",
+      "sublabel": "io.phyStatus · LogicalPhyStatusIO",
+      "row": 15,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_33",
+      "label": "ProtocolLayer · ucieDigital_protocolLayer",
+      "sublabel": "io.status · ProtocolLayerStatusIO",
+      "row": 16,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_34",
+      "label": "UcieRegBridge · ucieDigital_regBridge",
+      "sublabel": "io.protoStatus · ProtocolLayerStatusIO",
+      "row": 16,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_35",
+      "label": "LogicalPhy · ucieDigital_logicalPhy",
+      "sublabel": "io.ctrl · LogicalPhyCtrlIO",
+      "row": 17,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_36",
+      "label": "UcieRegBridge · ucieDigital_regBridge",
+      "sublabel": "io.phyCtrl · LogicalPhyCtrlIO",
+      "row": 17,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_37",
+      "label": "ProtocolLayer · ucieDigital_protocolLayer",
+      "sublabel": "io.ctrl · ProtocolLayerCtrlIO",
+      "row": 18,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_38",
+      "label": "UcieRegBridge · ucieDigital_regBridge",
+      "sublabel": "io.protoCtrl · ProtocolLayerCtrlIO",
+      "row": 18,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_39",
+      "label": "TLAsyncCrossingSink · asink",
+      "sublabel": "auto.out.d",
+      "row": 19,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_40",
+      "label": "UcieRegBridge · ucieDigital_regBridge",
+      "sublabel": "io.regs · UcieRegBlockIO",
+      "row": 19,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieController"
+    },
+    {
+      "id": "wire_41",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.adapter · AdapterRegIO",
+      "row": 21,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_42",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.regs · UcieRegBlockIO",
+      "row": 21,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_43",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.adapter · AdapterRegIO",
+      "row": 22,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_44",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 22,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_45",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.ctrl · UcieRegBridgeCtrlIO",
+      "row": 23,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_46",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.phyCtrl · LogicalPhyCtrlIO",
+      "row": 23,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_47",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.ctrl · UcieRegBridgeCtrlIO",
+      "row": 24,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_48",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.regs · UcieRegBlockIO",
+      "row": 24,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_49",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.ctrl · UcieRegBridgeCtrlIO",
+      "row": 25,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_50",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 25,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_51",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.phyStatus · LogicalPhyStatusIO",
+      "row": 26,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_52",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.regs · UcieRegBlockIO",
+      "row": 26,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_53",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.phyStatus · LogicalPhyStatusIO",
+      "row": 27,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_54",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 27,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_55",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.protoStatus · ProtocolLayerStatusIO",
+      "row": 28,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_56",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.regs · UcieRegBlockIO",
+      "row": 28,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_57",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.protoStatus · ProtocolLayerStatusIO",
+      "row": 29,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_58",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 29,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_59",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.phyCtrl · LogicalPhyCtrlIO",
+      "row": 30,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_60",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.regs · UcieRegBlockIO",
+      "row": 30,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_61",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.protoCtrl · ProtocolLayerCtrlIO",
+      "row": 31,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_62",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.regs · UcieRegBlockIO",
+      "row": 31,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_63",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.regs · UcieRegBlockIO",
+      "row": 32,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_64",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 32,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_65",
+      "label": "UcieRegBridge IO · Bundle",
+      "sublabel": "io.phyCtrl · LogicalPhyCtrlIO",
+      "row": 33,
+      "col": 0,
+      "w": 475,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    },
+    {
+      "id": "wire_66",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 33,
+      "col": 2,
+      "w": 365,
+      "domain": "sbClk",
+      "group": "wiring_UcieRegBridge"
+    }
+  ],
+  "edges": [
+    {
+      "from": "chip",
+      "to": "protocol",
+      "kind": "generic",
+      "width": "RAW TX/RX"
+    },
+    {
+      "from": "protocol",
+      "to": "adapter",
+      "kind": "generic",
+      "width": "FDI"
+    },
+    {
+      "from": "adapter",
+      "to": "logical",
+      "kind": "generic",
+      "width": "RDI"
+    },
+    {
+      "from": "logical",
+      "to": "afe",
+      "kind": "generic",
+      "width": "MB + SB"
+    },
+    {
+      "from": "regs",
+      "to": "bridge",
+      "kind": "generic",
+      "width": "CSR",
+      "route": {
+        "points": [
+          [
+            631,
+            311
+          ],
+          [
+            766,
+            311
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.32,
+        "dy": 4
+      }
+    },
+    {
+      "from": "bridge",
+      "to": "protocol",
+      "kind": "generic",
+      "width": "control/status"
+    },
+    {
+      "from": "bridge",
+      "to": "adapter",
+      "kind": "generic",
+      "width": "adapter regs"
+    },
+    {
+      "from": "bridge",
+      "to": "logical",
+      "kind": "generic",
+      "width": "control/status"
+    },
+    {
+      "from": "wire_7",
+      "to": "wire_8",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            646.0
+          ],
+          [
+            766,
+            646.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_8",
+      "to": "wire_7",
+      "kind": "generic",
+      "width": "10 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            686.0
+          ],
+          [
+            511,
+            686.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_9",
+      "to": "wire_10",
+      "kind": "generic",
+      "width": "6 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            831.0
+          ],
+          [
+            766,
+            831.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_10",
+      "to": "wire_9",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            871.0
+          ],
+          [
+            511,
+            871.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_11",
+      "to": "wire_12",
+      "kind": "generic",
+      "width": "5 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            1016.0
+          ],
+          [
+            766,
+            1016.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_12",
+      "to": "wire_11",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            766,
+            1056.0
+          ],
+          [
+            511,
+            1056.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_13",
+      "to": "wire_14",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            511,
+            1201.0
+          ],
+          [
+            766,
+            1201.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_14",
+      "to": "wire_13",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            1241.0
+          ],
+          [
+            511,
+            1241.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_15",
+      "to": "wire_16",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            1386.0
+          ],
+          [
+            766,
+            1386.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_16",
+      "to": "wire_15",
+      "kind": "generic",
+      "width": "ready",
+      "route": {
+        "points": [
+          [
+            766,
+            1426.0
+          ],
+          [
+            511,
+            1426.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_17",
+      "to": "wire_18",
+      "kind": "generic",
+      "width": "24 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            1571.0
+          ],
+          [
+            766,
+            1571.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_18",
+      "to": "wire_17",
+      "kind": "generic",
+      "width": "26 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            1611.0
+          ],
+          [
+            511,
+            1611.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_20",
+      "to": "wire_19",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            1776.0
+          ],
+          [
+            511,
+            1776.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_21",
+      "to": "wire_22",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            1961.0
+          ],
+          [
+            766,
+            1961.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_23",
+      "to": "wire_24",
+      "kind": "generic",
+      "width": "23 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            2146.0
+          ],
+          [
+            766,
+            2146.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_25",
+      "to": "wire_26",
+      "kind": "generic",
+      "width": "11 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            2311.0
+          ],
+          [
+            766,
+            2311.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_26",
+      "to": "wire_25",
+      "kind": "generic",
+      "width": "9 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            2351.0
+          ],
+          [
+            511,
+            2351.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_27",
+      "to": "wire_28",
+      "kind": "generic",
+      "width": "9 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            2496.0
+          ],
+          [
+            766,
+            2496.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_28",
+      "to": "wire_27",
+      "kind": "generic",
+      "width": "10 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            2536.0
+          ],
+          [
+            511,
+            2536.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_29",
+      "to": "wire_30",
+      "kind": "generic",
+      "width": "10 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            2701.0
+          ],
+          [
+            766,
+            2701.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_31",
+      "to": "wire_32",
+      "kind": "generic",
+      "width": "21 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            2886.0
+          ],
+          [
+            766,
+            2886.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_33",
+      "to": "wire_34",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            3071.0
+          ],
+          [
+            766,
+            3071.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_36",
+      "to": "wire_35",
+      "kind": "generic",
+      "width": "21 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            3256.0
+          ],
+          [
+            511,
+            3256.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_38",
+      "to": "wire_37",
+      "kind": "generic",
+      "width": "requestRetrain",
+      "route": {
+        "points": [
+          [
+            766,
+            3441.0
+          ],
+          [
+            511,
+            3441.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_40",
+      "to": "wire_39",
+      "kind": "generic",
+      "width": "data",
+      "route": {
+        "points": [
+          [
+            766,
+            3626.0
+          ],
+          [
+            511,
+            3626.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_41",
+      "to": "wire_42",
+      "kind": "generic",
+      "width": "8 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            3996.0
+          ],
+          [
+            766,
+            3996.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_43",
+      "to": "wire_44",
+      "kind": "generic",
+      "width": "10 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            4181.0
+          ],
+          [
+            766,
+            4181.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_45",
+      "to": "wire_46",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            4366.0
+          ],
+          [
+            766,
+            4366.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_47",
+      "to": "wire_48",
+      "kind": "generic",
+      "width": "linkReset",
+      "route": {
+        "points": [
+          [
+            511,
+            4551.0
+          ],
+          [
+            766,
+            4551.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_49",
+      "to": "wire_50",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            4736.0
+          ],
+          [
+            766,
+            4736.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_51",
+      "to": "wire_52",
+      "kind": "generic",
+      "width": "13 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            4921.0
+          ],
+          [
+            766,
+            4921.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_53",
+      "to": "wire_54",
+      "kind": "generic",
+      "width": "21 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            5106.0
+          ],
+          [
+            766,
+            5106.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_55",
+      "to": "wire_56",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            5291.0
+          ],
+          [
+            766,
+            5291.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_57",
+      "to": "wire_58",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            5476.0
+          ],
+          [
+            766,
+            5476.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_60",
+      "to": "wire_59",
+      "kind": "generic",
+      "width": "14 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            5661.0
+          ],
+          [
+            511,
+            5661.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_62",
+      "to": "wire_61",
+      "kind": "generic",
+      "width": "requestRetrain",
+      "route": {
+        "points": [
+          [
+            766,
+            5846.0
+          ],
+          [
+            511,
+            5846.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_63",
+      "to": "wire_64",
+      "kind": "generic",
+      "width": "23 signals",
+      "route": {
+        "points": [
+          [
+            511,
+            6011.0
+          ],
+          [
+            766,
+            6011.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_64",
+      "to": "wire_63",
+      "kind": "generic",
+      "width": "27 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            6051.0
+          ],
+          [
+            511,
+            6051.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_66",
+      "to": "wire_65",
+      "kind": "generic",
+      "width": "12 signals",
+      "route": {
+        "points": [
+          [
+            766,
+            6216.0
+          ],
+          [
+            511,
+            6216.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    }
+  ],
+  "legend": "compact",
+  "groups": {
+    "UcieDigitalTop": {},
+    "wiring_UcieController": {
+      "label": "UcieController / RTL IO connections"
+    },
+    "wiring_UcieRegBridge": {
+      "label": "UcieRegBridge / RTL IO connections"
+    }
+  },
+  "grid": {
+    "cell_w": 230,
+    "gutter_x": 135,
+    "gutter_y": 95
+  }
+}

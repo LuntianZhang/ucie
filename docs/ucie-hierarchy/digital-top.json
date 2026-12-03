@@ -1,0 +1,140 @@
+{
+  "title": "UcieDigitalTop · FDI, RDI and register bridge",
+  "top": "UcieDigitalTop",
+  "domains": {
+    "sbClk": {}
+  },
+  "blocks": [
+    {
+      "id": "chip",
+      "row": 0,
+      "col": 0,
+      "label": "Chip-facing RAW",
+      "external": true
+    },
+    {
+      "id": "protocol",
+      "row": 0,
+      "col": 1,
+      "label": "ProtocolLayer",
+      "domain": "sbClk",
+      "group": "UcieDigitalTop"
+    },
+    {
+      "id": "adapter",
+      "row": 0,
+      "col": 2,
+      "label": "D2DAdapter",
+      "domain": "sbClk",
+      "group": "UcieDigitalTop"
+    },
+    {
+      "id": "logical",
+      "row": 0,
+      "col": 3,
+      "label": "LogicalPhy",
+      "domain": "sbClk",
+      "group": "UcieDigitalTop"
+    },
+    {
+      "id": "afe",
+      "row": 0,
+      "col": 4,
+      "label": "PHY-facing AFE",
+      "external": true
+    },
+    {
+      "id": "regs",
+      "row": 1,
+      "col": 1,
+      "label": "UcieRegTop / splice port",
+      "domain": "sbClk",
+      "sublabel": "selected by integration",
+      "group": "UcieDigitalTop"
+    },
+    {
+      "id": "bridge",
+      "row": 1,
+      "col": 2,
+      "label": "UcieRegBridge",
+      "domain": "sbClk",
+      "group": "UcieDigitalTop"
+    }
+  ],
+  "edges": [
+    {
+      "from": "chip",
+      "to": "protocol",
+      "kind": "generic",
+      "width": "RAW TX/RX"
+    },
+    {
+      "from": "protocol",
+      "to": "adapter",
+      "kind": "generic",
+      "width": "FDI"
+    },
+    {
+      "from": "adapter",
+      "to": "logical",
+      "kind": "generic",
+      "width": "RDI"
+    },
+    {
+      "from": "logical",
+      "to": "afe",
+      "kind": "generic",
+      "width": "MB + SB"
+    },
+    {
+      "from": "regs",
+      "to": "bridge",
+      "kind": "generic",
+      "width": "CSR",
+      "route": {
+        "points": [
+          [
+            631,
+            311
+          ],
+          [
+            766,
+            311
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.32,
+        "dy": 4
+      }
+    },
+    {
+      "from": "bridge",
+      "to": "protocol",
+      "kind": "generic",
+      "width": "control/status"
+    },
+    {
+      "from": "bridge",
+      "to": "adapter",
+      "kind": "generic",
+      "width": "adapter regs"
+    },
+    {
+      "from": "bridge",
+      "to": "logical",
+      "kind": "generic",
+      "width": "control/status"
+    }
+  ],
+  "legend": "compact",
+  "groups": {
+    "UcieDigitalTop": {}
+  },
+  "grid": {
+    "cell_w": 230,
+    "gutter_x": 135,
+    "gutter_y": 95
+  }
+}

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2613" height="568" viewBox="0 0 2613 568" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" style="background:#f8fafc">
+  <defs>
+    <marker id="ah-solid" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1f2937"/></marker>
+    <marker id="ah-thin" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker>
+    <marker id="ah-stream" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5C5C00"/></marker>
+    <marker id="ah-axil" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0D47A1"/></marker>
+    <marker id="ah-tilelink" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#00796B"/></marker>
+    <marker id="ah-cdc" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6A1B9A"/></marker>
+    <marker id="ah-open" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0.5,0.5 L0.5,5.5 L8,3 z" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/></marker>
+  </defs>
+  <rect width="2613" height="568" fill="#f8fafc" id="_canvas_bg"/>
+  <text x="1170.5" y="24" text-anchor="middle" font-size="21" font-weight="600" fill="#1f2937" letter-spacing="0.2">UcieChipletLink / UcieTL · data path and MMIO</text>
+  <rect id="group_UcieTL" x="432" y="50" width="1477" height="470" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="446" y="68" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">UCIETL</text>
+  <rect id="soc" x="48" y="78" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="170" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SoC TileLink</text>
+  <text x="170" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">managerNode / clientNode</text>
+  <rect id="tl" x="448" y="78" width="245" height="76" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.4" rx="8"/>
+  <text x="570" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">TileLink A/D + credit</text>
+  <text x="570" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">UcieTL framing and selection</text>
+  <rect id="raw" x="848" y="78" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="970" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">AsyncQueue pair</text>
+  <text x="970" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">txAQ / rxAQ · ProtocolRawBeat</text>
+  <rect id="ctrl" x="1248" y="78" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="1370" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">UcieController</text>
+  <text x="1370" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">UcieDigitalTopIO · chip / PHY</text>
+  <rect id="phy" x="1648" y="78" width="245" height="76" fill="#BBF7D0" stroke="#15803D" stroke-width="1.4" rx="8"/>
+  <text x="1770" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Phy</text>
+  <text x="1770" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">PhyIO · TxIO / RxIO / SbIO</text>
+  <rect id="bumps" x="2048" y="78" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="2170" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Chiplet bumps</text>
+  <text x="2170" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">UcieBumpsIO / PhyBumpsIO</text>
+  <rect id="mmio" x="48" y="254" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="170" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SoC MMIO</text>
+  <text x="170" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">regNode</text>
+  <rect id="xbar" x="448" y="254" width="245" height="76" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.4" rx="8"/>
+  <text x="570" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">TLXbar</text>
+  <text x="570" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">regXbar · TileLink A/D</text>
+  <rect id="testregs" x="848" y="254" width="245" height="76" fill="#FDE68A" stroke="#B45309" stroke-width="1.4" rx="8"/>
+  <text x="970" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">UcieTLRegs</text>
+  <text x="970" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">PhyRegsIO / PhyTestIO</text>
+  <rect id="test" x="1648" y="254" width="245" height="76" fill="#FDE68A" stroke="#B45309" stroke-width="1.4" rx="8"/>
+  <text x="1770" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">PhyTest</text>
+  <text x="1770" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">TxIO / RxIO · test path</text>
+  <rect id="clkregs" x="448" y="430" width="245" height="76" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.4" rx="8"/>
+  <text x="570" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">UcieClkRegs</text>
+  <text x="570" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">clock configuration MMIO</text>
+  <mask id="edge-label-clearance" maskUnits="userSpaceOnUse">
+    <rect width="2613" height="568" fill="#ffffff"/>
+    <rect x="328.1" y="91.0" width="84.9" height="19.0" fill="#000000"/>
+    <rect x="705.6" y="91.0" width="129.8" height="19.0" fill="#000000"/>
+    <rect x="1113.1" y="91.0" width="114.9" height="19.0" fill="#000000"/>
+    <rect x="1506.0" y="91.0" width="129.0" height="19.0" fill="#000000"/>
+    <rect x="1896.6" y="91.0" width="147.8" height="19.0" fill="#000000"/>
+    <rect x="328.1" y="267.0" width="84.9" height="19.0" fill="#000000"/>
+    <rect x="729.8" y="267.0" width="81.5" height="19.0" fill="#000000"/>
+    <rect x="1331.8" y="267.0" width="77.4" height="19.0" fill="#000000"/>
+    <rect x="576.5" y="370.5" width="44.8" height="19.0" fill="#000000"/>
+    <rect x="1776.5" y="194.5" width="113.2" height="19.0" fill="#000000"/>
+    <rect x="896.8" y="175.0" width="147.3" height="19.0" fill="#000000"/>
+  </mask>
+  <path id="edge_soc_to_tl" d="M 293.0,116.0 L 448.0,116.0" stroke="#00796B" stroke-width="2.4" fill="none" marker-end="url(#ah-tilelink)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_tl_to_raw" d="M 693.0,116.0 L 848.0,116.0" stroke="#6A1B9A" stroke-width="1.8" fill="none" marker-end="url(#ah-cdc)" stroke-dasharray="6,3" mask="url(#edge-label-clearance)"/>
+  <path id="edge_raw_to_ctrl" d="M 1093.0,116.0 L 1248.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_ctrl_to_phy" d="M 1493.0,116.0 L 1648.0,116.0" stroke="#6A1B9A" stroke-width="1.8" fill="none" marker-end="url(#ah-cdc)" stroke-dasharray="6,3" mask="url(#edge-label-clearance)"/>
+  <path id="edge_phy_to_bumps" d="M 1893.0,116.0 L 2048.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_mmio_to_xbar" d="M 293.0,292.0 L 448.0,292.0" stroke="#00796B" stroke-width="2.4" fill="none" marker-end="url(#ah-tilelink)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_xbar_to_testregs" d="M 693.0,292.0 L 848.0,292.0" stroke="#6A1B9A" stroke-width="1.8" fill="none" marker-end="url(#ah-cdc)" stroke-dasharray="6,3" mask="url(#edge-label-clearance)"/>
+  <path id="edge_testregs_to_test" d="M 1093.0,292.0 L 1648.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_xbar_to_clkregs" d="M 570.5,330.0 L 570.5,430.0" stroke="#00796B" stroke-width="2.4" fill="none" marker-end="url(#ah-tilelink)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_test_to_phy" d="M 1770.5,254.0 L 1770.5,154.0" stroke="#6A1B9A" stroke-width="1.8" fill="none" marker-end="url(#ah-cdc)" stroke-dasharray="6,3" mask="url(#edge-label-clearance)"/>
+  <path id="edge_xbar_to_ctrl" d="M 570.5,254.0 L 570.5,200.0 L 1370.5,200.0 L 1370.5,154.0" stroke="#6A1B9A" stroke-width="1.8" fill="none" marker-end="url(#ah-cdc)" stroke-dasharray="6,3" mask="url(#edge-label-clearance)"/>
+  <text x="370.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">TileLink A/D</text>
+  <text x="770.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">CDC RAW framing</text>
+  <text x="1170.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">Decoupled RAW</text>
+  <text x="1570.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">CDC AFE MB / SB</text>
+  <text x="1970.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">mainband + sideband</text>
+  <text x="370.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">TileLink A/D</text>
+  <text x="770.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">CDC MMIO</text>
+  <text x="1370.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">test control</text>
+  <text x="598.9" y="385.2" text-anchor="middle" font-size="15" fill="#1f2937">MMIO</text>
+  <text x="1833.1" y="209.2" text-anchor="middle" font-size="15" fill="#1f2937">CDC test TX/RX</text>
+  <text x="970.5" y="189.8" text-anchor="middle" font-size="15" fill="#1f2937">CDC controller MMIO</text>
+  <rect id="legend_card" x="2357" y="46" width="240" height="138" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+  <text x="2477" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937" letter-spacing="0.4">Clock domains</text>
+  <rect x="2371" y="86" width="22" height="14" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.2" rx="2"/>
+  <text x="2403" y="98" font-size="13" fill="#1f2937">chip</text>
+  <rect x="2371" y="108" width="22" height="14" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.2" rx="2"/>
+  <text x="2403" y="120" font-size="13" fill="#1f2937">sbClk</text>
+  <rect x="2371" y="130" width="22" height="14" fill="#BBF7D0" stroke="#15803D" stroke-width="1.2" rx="2"/>
+  <text x="2403" y="142" font-size="13" fill="#1f2937">PHY lane clocks</text>
+  <rect x="2371" y="152" width="22" height="14" fill="#FDE68A" stroke="#B45309" stroke-width="1.2" rx="2"/>
+  <text x="2403" y="164" font-size="13" fill="#1f2937">phyTestClk</text>
+</svg>

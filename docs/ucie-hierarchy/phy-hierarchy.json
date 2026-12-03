@@ -1,0 +1,312 @@
+{
+  "title": "Phy · mainband serialization and sideband pad IO",
+  "top": "Phy",
+  "legend": "compact",
+  "domains": {
+    "TX lane": {
+      "color": "#BBF7D0",
+      "border": "#15803D"
+    },
+    "RX lane": {
+      "color": "#FBCFE8",
+      "border": "#BE185D"
+    },
+    "sbClk": {
+      "color": "#BFDBFE",
+      "border": "#1D4ED8"
+    }
+  },
+  "groups": {
+    "Phy TX": {
+      "label": "Phy TX"
+    },
+    "Phy RX": {
+      "label": "Phy RX"
+    },
+    "Phy sideband": {
+      "label": "Phy sideband"
+    }
+  },
+  "blocks": [
+    {
+      "id": "tx",
+      "label": "UcieTL mainband TX",
+      "row": 0,
+      "col": 0,
+      "sublabel": "Phy.io.tx / txNeg · TxIO",
+      "external": true
+    },
+    {
+      "id": "txsh",
+      "label": "Shuffler",
+      "row": 0,
+      "col": 1,
+      "sublabel": "txShuffler · per-lane bit remap",
+      "group": "Phy TX",
+      "domain": "TX lane"
+    },
+    {
+      "id": "txlane",
+      "label": "TxLane",
+      "row": 0,
+      "col": 2,
+      "sublabel": "io.din / io.dout",
+      "group": "Phy TX",
+      "domain": "TX lane"
+    },
+    {
+      "id": "txb",
+      "label": "TX bumps",
+      "row": 0,
+      "col": 3,
+      "sublabel": "PhyBumpsIO.txData / Valid / Track",
+      "external": true
+    },
+    {
+      "id": "rxb",
+      "label": "RX bumps",
+      "row": 1,
+      "col": 0,
+      "sublabel": "PhyBumpsIO.rxData / Valid / Track",
+      "external": true
+    },
+    {
+      "id": "rxlane",
+      "label": "RxDataLane",
+      "row": 1,
+      "col": 1,
+      "sublabel": "io.din / io.dout",
+      "group": "Phy RX",
+      "domain": "RX lane"
+    },
+    {
+      "id": "rxsh",
+      "label": "Shuffler",
+      "row": 1,
+      "col": 2,
+      "sublabel": "rxShuffler · per-lane bit remap",
+      "group": "Phy RX",
+      "domain": "RX lane"
+    },
+    {
+      "id": "rx",
+      "label": "UcieTL mainband RX",
+      "row": 1,
+      "col": 3,
+      "sublabel": "Phy.io.rx / rxNeg · RxIO",
+      "external": true
+    },
+    {
+      "id": "sbtx",
+      "label": "UcieTL sideband TX",
+      "row": 2,
+      "col": 0,
+      "sublabel": "Phy.io.sb · SbIO",
+      "external": true
+    },
+    {
+      "id": "sbd",
+      "label": "SbDriver pair",
+      "row": 2,
+      "col": 1,
+      "sublabel": "sbTxClk / sbTxData",
+      "group": "Phy sideband",
+      "domain": "sbClk"
+    },
+    {
+      "id": "sbb",
+      "label": "Sideband TX bumps",
+      "row": 2,
+      "col": 2,
+      "sublabel": "PhyBumpsIO.sbTxClk / sbTxData",
+      "external": true
+    },
+    {
+      "id": "sbrxb",
+      "label": "Sideband RX bumps",
+      "row": 3,
+      "col": 0,
+      "sublabel": "PhyBumpsIO.sbRxClk / sbRxData",
+      "external": true
+    },
+    {
+      "id": "sbrx",
+      "label": "UcieTL sideband RX",
+      "row": 3,
+      "col": 1,
+      "sublabel": "Phy.io.sb · SbIO",
+      "external": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "tx",
+      "to": "txsh",
+      "width": "parallel lane words",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            293,
+            116
+          ],
+          [
+            448,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "txsh",
+      "to": "txlane",
+      "width": "shuffled word",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            693,
+            116
+          ],
+          [
+            848,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "txlane",
+      "to": "txb",
+      "width": "serial lane",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1093,
+            116
+          ],
+          [
+            1248,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "rxb",
+      "to": "rxlane",
+      "width": "serial lane",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            293,
+            292
+          ],
+          [
+            448,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "rxlane",
+      "to": "rxsh",
+      "width": "deserialized word",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            693,
+            292
+          ],
+          [
+            848,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "rxsh",
+      "to": "rx",
+      "width": "shuffled RX words",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1093,
+            292
+          ],
+          [
+            1248,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "sbtx",
+      "to": "sbd",
+      "width": "DDR pair",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            293,
+            468
+          ],
+          [
+            448,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "sbd",
+      "to": "sbb",
+      "width": "serialized clk / data",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            693,
+            468
+          ],
+          [
+            848,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "sbrxb",
+      "to": "sbrx",
+      "width": "received clk / data",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            293,
+            644
+          ],
+          [
+            448,
+            644
+          ]
+        ]
+      }
+    }
+  ],
+  "grid": {
+    "cell_w": 245,
+    "cell_h": 76,
+    "gutter_x": 155,
+    "gutter_y": 100,
+    "margin": 48
+  }
+}

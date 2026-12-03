@@ -1,0 +1,340 @@
+{
+  "title": "D2DMainbandTxStallState · TX drain before RDI stall ACK",
+  "top": "D2DMainbandModule",
+  "domains": {
+    "sbClk": {}
+  },
+  "blocks": [
+    {
+      "id": "running",
+      "row": 1,
+      "col": 0,
+      "label": "running",
+      "domain": "sbClk",
+      "sublabel": "Reset state · admits FDI beats unless requested",
+      "group": "txStallStateReg"
+    },
+    {
+      "id": "draining",
+      "row": 1,
+      "col": 1,
+      "label": "draining",
+      "domain": "sbClk",
+      "sublabel": "Blocks FDI ingress · sends buffered beat to RDI",
+      "group": "txStallStateReg"
+    },
+    {
+      "id": "stalled",
+      "row": 1,
+      "col": 2,
+      "label": "stalled",
+      "domain": "sbClk",
+      "sublabel": "Blocks FDI and RDI TX · mainbandStallDone = 1",
+      "group": "txStallStateReg"
+    },
+    {
+      "id": "wire_3",
+      "label": "D2DMainbandModule IO · Bundle",
+      "sublabel": "io.fdi · Bundle",
+      "row": 3,
+      "col": 0,
+      "w": 665,
+      "domain": "sbClk",
+      "group": "wiring_D2DMainbandModule"
+    },
+    {
+      "id": "wire_4",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 3,
+      "col": 2,
+      "w": 555,
+      "domain": "sbClk",
+      "group": "wiring_D2DMainbandModule"
+    },
+    {
+      "id": "wire_5",
+      "label": "D2DMainbandModule IO · Bundle",
+      "sublabel": "io.rdi · Bundle",
+      "row": 4,
+      "col": 0,
+      "w": 665,
+      "domain": "sbClk",
+      "group": "wiring_D2DMainbandModule"
+    },
+    {
+      "id": "wire_6",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 4,
+      "col": 2,
+      "w": 555,
+      "domain": "sbClk",
+      "group": "wiring_D2DMainbandModule"
+    },
+    {
+      "id": "wire_7",
+      "label": "D2DMainbandModule IO · Bundle",
+      "sublabel": "io.state · D2DMainbandStateIO",
+      "row": 5,
+      "col": 0,
+      "w": 665,
+      "domain": "sbClk",
+      "group": "wiring_D2DMainbandModule"
+    },
+    {
+      "id": "wire_8",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 5,
+      "col": 2,
+      "w": 555,
+      "domain": "sbClk",
+      "group": "wiring_D2DMainbandModule"
+    }
+  ],
+  "edges": [
+    {
+      "from": "running",
+      "to": "draining",
+      "kind": "generic",
+      "width": "request",
+      "route": {
+        "points": [
+          [
+            452,
+            269
+          ],
+          [
+            612,
+            269
+          ]
+        ]
+      }
+    },
+    {
+      "from": "draining",
+      "to": "stalled",
+      "kind": "generic",
+      "width": "request + drained",
+      "route": {
+        "points": [
+          [
+            1032,
+            269
+          ],
+          [
+            1192,
+            269
+          ]
+        ]
+      }
+    },
+    {
+      "from": "draining",
+      "to": "running",
+      "kind": "generic",
+      "width": "request deasserted",
+      "route": {
+        "points": [
+          [
+            756,
+            308
+          ],
+          [
+            756,
+            343
+          ],
+          [
+            246,
+            343
+          ],
+          [
+            246,
+            308
+          ]
+        ]
+      }
+    },
+    {
+      "from": "stalled",
+      "to": "running",
+      "kind": "generic",
+      "width": "request deasserted",
+      "route": {
+        "points": [
+          [
+            1336,
+            308
+          ],
+          [
+            1336,
+            394
+          ],
+          [
+            156,
+            394
+          ],
+          [
+            156,
+            308
+          ]
+        ]
+      }
+    },
+    {
+      "from": "wire_3",
+      "to": "wire_4",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            697,
+            585.0
+          ],
+          [
+            1192,
+            585.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_4",
+      "to": "wire_3",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            1192,
+            625.0
+          ],
+          [
+            697,
+            625.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_5",
+      "to": "wire_6",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            697,
+            753.0
+          ],
+          [
+            1192,
+            753.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_6",
+      "to": "wire_5",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            1192,
+            793.0
+          ],
+          [
+            697,
+            793.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_7",
+      "to": "wire_8",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            697,
+            921.0
+          ],
+          [
+            1192,
+            921.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_8",
+      "to": "wire_7",
+      "kind": "generic",
+      "width": "mainbandStallDone",
+      "route": {
+        "points": [
+          [
+            1192,
+            961.0
+          ],
+          [
+            697,
+            961.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    }
+  ],
+  "legend": "compact",
+  "groups": {
+    "txStallStateReg": {
+      "label": "D2DMainbandModule / txStallStateReg"
+    },
+    "wiring_D2DMainbandModule": {
+      "label": "D2DMainbandModule / RTL IO connections"
+    }
+  },
+  "grid": {
+    "cell_w": 420,
+    "cell_h": 78,
+    "gutter_x": 160,
+    "gutter_y": 90,
+    "margin": 32
+  }
+}

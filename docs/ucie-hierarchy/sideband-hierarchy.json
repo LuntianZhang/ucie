@@ -1,0 +1,378 @@
+{
+  "title": "Sideband channels · config endpoints, switches and link IO",
+  "top": "LogPhySidebandChannel",
+  "legend": "compact",
+  "domains": {
+    "sbClk": {
+      "color": "#BFDBFE",
+      "border": "#1D4ED8"
+    }
+  },
+  "groups": {
+    "ProtocolSidebandChannel": {
+      "label": "ProtocolSidebandChannel"
+    },
+    "D2DSidebandChannel": {
+      "label": "D2DSidebandChannel"
+    },
+    "LogPhySidebandChannel": {
+      "label": "LogPhySidebandChannel"
+    }
+  },
+  "blocks": [
+    {
+      "id": "s0l",
+      "label": "FDI",
+      "row": 0,
+      "col": 0,
+      "sublabel": "io.fdi · cfg / credit",
+      "external": true
+    },
+    {
+      "id": "s0n",
+      "label": "SidebandInterfaceNode",
+      "row": 0,
+      "col": 1,
+      "sublabel": "fdiIntfNode",
+      "group": "ProtocolSidebandChannel",
+      "domain": "sbClk"
+    },
+    {
+      "id": "s0s",
+      "label": "SidebandSwitch",
+      "row": 0,
+      "col": 2,
+      "sublabel": "lowerLayer / currLayer",
+      "group": "ProtocolSidebandChannel",
+      "domain": "sbClk"
+    },
+    {
+      "id": "s0r",
+      "label": "SkidBuffer pair",
+      "row": 0,
+      "col": 3,
+      "sublabel": "layerInBuffer / layerOutBuffer",
+      "group": "ProtocolSidebandChannel",
+      "domain": "sbClk"
+    },
+    {
+      "id": "s0e",
+      "label": "Protocol local layer",
+      "row": 0,
+      "col": 4,
+      "sublabel": "io.layer · Decoupled in/out",
+      "external": true
+    },
+    {
+      "id": "s1l",
+      "label": "FDI",
+      "row": 1,
+      "col": 0,
+      "sublabel": "io.fdi · cfg / credit",
+      "external": true
+    },
+    {
+      "id": "s1n",
+      "label": "SidebandInterfaceNode",
+      "row": 1,
+      "col": 1,
+      "sublabel": "fdiIntfNode",
+      "group": "D2DSidebandChannel",
+      "domain": "sbClk"
+    },
+    {
+      "id": "s1s",
+      "label": "SidebandSwitch",
+      "row": 1,
+      "col": 2,
+      "sublabel": "upperLayer / lowerLayer",
+      "group": "D2DSidebandChannel",
+      "domain": "sbClk"
+    },
+    {
+      "id": "s1r",
+      "label": "SidebandInterfaceNode",
+      "row": 1,
+      "col": 3,
+      "sublabel": "rdiIntfNode",
+      "group": "D2DSidebandChannel",
+      "domain": "sbClk"
+    },
+    {
+      "id": "s1e",
+      "label": "RDI",
+      "row": 1,
+      "col": 4,
+      "sublabel": "io.rdi · cfg / credit",
+      "external": true
+    },
+    {
+      "id": "s2l",
+      "label": "RDI",
+      "row": 2,
+      "col": 0,
+      "sublabel": "io.rdi · cfg / credit",
+      "external": true
+    },
+    {
+      "id": "s2n",
+      "label": "SidebandInterfaceNode",
+      "row": 2,
+      "col": 1,
+      "sublabel": "rdiIntfNode",
+      "group": "LogPhySidebandChannel",
+      "domain": "sbClk"
+    },
+    {
+      "id": "s2s",
+      "label": "SidebandSwitch",
+      "row": 2,
+      "col": 2,
+      "sublabel": "upperLayer / lowerLayer",
+      "group": "LogPhySidebandChannel",
+      "domain": "sbClk"
+    },
+    {
+      "id": "s2r",
+      "label": "SidebandLinkNode",
+      "row": 2,
+      "col": 3,
+      "sublabel": "linkNode · io.txIn / io.rxOut",
+      "group": "LogPhySidebandChannel",
+      "domain": "sbClk"
+    },
+    {
+      "id": "s2e",
+      "label": "PHY sideband",
+      "row": 2,
+      "col": 4,
+      "sublabel": "io.link · SidebandPhyLinkIO",
+      "external": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "s0l",
+      "to": "s0n",
+      "width": "cfg / credit",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            293,
+            116
+          ],
+          [
+            448,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s0n",
+      "to": "s0s",
+      "width": "packet to/from",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            693,
+            116
+          ],
+          [
+            848,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s0s",
+      "to": "s0r",
+      "width": "packet to/from",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1093,
+            116
+          ],
+          [
+            1248,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s0r",
+      "to": "s0e",
+      "width": "layer in/out",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1493,
+            116
+          ],
+          [
+            1648,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s1l",
+      "to": "s1n",
+      "width": "cfg / credit",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            293,
+            292
+          ],
+          [
+            448,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s1n",
+      "to": "s1s",
+      "width": "packet to/from",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            693,
+            292
+          ],
+          [
+            848,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s1s",
+      "to": "s1r",
+      "width": "packet to/from",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1093,
+            292
+          ],
+          [
+            1248,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s1r",
+      "to": "s1e",
+      "width": "cfg / credit",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1493,
+            292
+          ],
+          [
+            1648,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s2l",
+      "to": "s2n",
+      "width": "cfg / credit",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            293,
+            468
+          ],
+          [
+            448,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s2n",
+      "to": "s2s",
+      "width": "packet to/from",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            693,
+            468
+          ],
+          [
+            848,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s2s",
+      "to": "s2r",
+      "width": "packet to/from",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1093,
+            468
+          ],
+          [
+            1248,
+            468
+          ]
+        ]
+      }
+    },
+    {
+      "from": "s2r",
+      "to": "s2e",
+      "width": "serial TX/RX",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1493,
+            468
+          ],
+          [
+            1648,
+            468
+          ]
+        ]
+      }
+    }
+  ],
+  "grid": {
+    "cell_w": 245,
+    "cell_h": 76,
+    "gutter_x": 155,
+    "gutter_y": 100,
+    "margin": 48
+  }
+}

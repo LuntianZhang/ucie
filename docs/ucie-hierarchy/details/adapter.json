@@ -1,0 +1,1322 @@
+{
+  "title": "D2DAdapter · mainband, sideband and stall handshakes",
+  "top": "D2DAdapter",
+  "domains": {
+    "sbClk": {}
+  },
+  "blocks": [
+    {
+      "id": "fdi",
+      "row": 1,
+      "col": 0,
+      "label": "FDI",
+      "external": true,
+      "sublabel": "ProtocolLayer"
+    },
+    {
+      "id": "rdi",
+      "row": 1,
+      "col": 4,
+      "label": "RDI",
+      "external": true,
+      "sublabel": "LogicalPhy"
+    },
+    {
+      "id": "fstall",
+      "row": 0,
+      "col": 1,
+      "label": "FDIStallHandler",
+      "domain": "sbClk",
+      "group": "D2DAdapter"
+    },
+    {
+      "id": "manager",
+      "row": 0,
+      "col": 2,
+      "label": "AdapterSM",
+      "domain": "sbClk",
+      "sublabel": "linkManager",
+      "group": "D2DAdapter"
+    },
+    {
+      "id": "rstall",
+      "row": 0,
+      "col": 3,
+      "label": "RDIStallHandler",
+      "domain": "sbClk",
+      "group": "D2DAdapter"
+    },
+    {
+      "id": "main",
+      "row": 1,
+      "col": 2,
+      "label": "D2DMainbandModule",
+      "domain": "sbClk",
+      "sublabel": "TX/RX buffers + TX stall FSM",
+      "group": "D2DAdapter"
+    },
+    {
+      "id": "sb",
+      "row": 2,
+      "col": 2,
+      "label": "D2DSidebandModule",
+      "domain": "sbClk",
+      "group": "D2DAdapter"
+    },
+    {
+      "id": "wire_7",
+      "label": "D2DMainbandModule · d2dMainband",
+      "sublabel": "io.fdi · Bundle",
+      "row": 4,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_8",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.fdi · Fdi",
+      "row": 4,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_9",
+      "label": "D2DMainbandModule · d2dMainband",
+      "sublabel": "io.rdi · Bundle",
+      "row": 5,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_10",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.rdi · Rdi",
+      "row": 5,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_11",
+      "label": "D2DMainbandModule · d2dMainband",
+      "sublabel": "io.state · D2DMainbandStateIO",
+      "row": 6,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_12",
+      "label": "RDIStallHandler · rdiStallHandler",
+      "sublabel": "io.mainbandStallDone",
+      "row": 6,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_13",
+      "label": "D2DSidebandModule · d2dSideband",
+      "sublabel": "io.fdi · Bundle",
+      "row": 7,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_14",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.fdi · Fdi",
+      "row": 7,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_15",
+      "label": "D2DSidebandModule · d2dSideband",
+      "sublabel": "io.rdi · Bundle",
+      "row": 8,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_16",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.rdi · Rdi",
+      "row": 8,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_17",
+      "label": "D2DSidebandModule · d2dSideband",
+      "sublabel": "io.regs · AdapterSidebandStatusIO",
+      "row": 9,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_18",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.regs · AdapterRegIO",
+      "row": 9,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_19",
+      "label": "D2DSidebandModule · d2dSideband",
+      "sublabel": "io.sb · D2DSidebandModuleIO",
+      "row": 10,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_20",
+      "label": "AdapterSM · linkManager",
+      "sublabel": "io.sb",
+      "row": 10,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_21",
+      "label": "FDIStallHandler · fdiStallHandler",
+      "sublabel": "io.linkStallDone",
+      "row": 11,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_22",
+      "label": "AdapterSM · linkManager",
+      "sublabel": "io.linkmgmt",
+      "row": 11,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_23",
+      "label": "FDIStallHandler · fdiStallHandler",
+      "sublabel": "io.plStallReq",
+      "row": 12,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_24",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.fdi · Fdi",
+      "row": 12,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_25",
+      "label": "D2DMainbandModule · d2dMainband",
+      "sublabel": "io.state · D2DMainbandStateIO",
+      "row": 13,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_26",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.fdi · Fdi",
+      "row": 13,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_27",
+      "label": "FDIStallHandler · fdiStallHandler",
+      "sublabel": "io.lpStallAck",
+      "row": 14,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_28",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.fdi · Fdi",
+      "row": 14,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_29",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.fdi · Fdi",
+      "row": 15,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_30",
+      "label": "AdapterSM · linkManager",
+      "sublabel": "io.fdi",
+      "row": 15,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_31",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.rdi · Rdi",
+      "row": 16,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_32",
+      "label": "AdapterSM · linkManager",
+      "sublabel": "io.rdi",
+      "row": 16,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_33",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.rdi · Rdi",
+      "row": 17,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_34",
+      "label": "RDIStallHandler · rdiStallHandler",
+      "sublabel": "io.plStallReq",
+      "row": 17,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_35",
+      "label": "D2DMainbandModule · d2dMainband",
+      "sublabel": "io.state · D2DMainbandStateIO",
+      "row": 18,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_36",
+      "label": "AdapterSM · linkManager",
+      "sublabel": "io.fdi",
+      "row": 18,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_37",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.regs · AdapterRegIO",
+      "row": 19,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_38",
+      "label": "AdapterSM · linkManager",
+      "sublabel": "io.link",
+      "row": 19,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_39",
+      "label": "FDIStallHandler · fdiStallHandler",
+      "sublabel": "io.linkStallReq",
+      "row": 20,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_40",
+      "label": "AdapterSM · linkManager",
+      "sublabel": "io.linkmgmt",
+      "row": 20,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_41",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.regs · AdapterRegIO",
+      "row": 21,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_42",
+      "label": "AdapterSM · linkManager",
+      "sublabel": "io.param",
+      "row": 21,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_43",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.fdi · Fdi",
+      "row": 22,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_44",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 22,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_45",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.rdi · Rdi",
+      "row": 23,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_46",
+      "label": "Local RTL",
+      "sublabel": "expression / registers / tie-offs",
+      "row": 23,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_47",
+      "label": "D2DAdapter IO · D2DAdapterIO",
+      "sublabel": "io.rdi · Rdi",
+      "row": 24,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_48",
+      "label": "RDIStallHandler · rdiStallHandler",
+      "sublabel": "io.lpStallAck",
+      "row": 24,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_49",
+      "label": "D2DMainbandModule · d2dMainband",
+      "sublabel": "io.state · D2DMainbandStateIO",
+      "row": 25,
+      "col": 0,
+      "w": 422,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    },
+    {
+      "id": "wire_50",
+      "label": "RDIStallHandler · rdiStallHandler",
+      "sublabel": "io.mainbandStallReq",
+      "row": 25,
+      "col": 2,
+      "w": 312,
+      "domain": "sbClk",
+      "group": "wiring_D2DAdapter"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fdi",
+      "to": "main",
+      "kind": "generic",
+      "width": "mainband TX/RX",
+      "route": {
+        "points": [
+          [
+            286,
+            289
+          ],
+          [
+            660,
+            289
+          ]
+        ]
+      }
+    },
+    {
+      "from": "main",
+      "to": "rdi",
+      "kind": "generic",
+      "width": "mainband TX/RX",
+      "route": {
+        "points": [
+          [
+            910,
+            274
+          ],
+          [
+            1284,
+            274
+          ]
+        ]
+      }
+    },
+    {
+      "from": "fstall",
+      "to": "fdi",
+      "kind": "generic",
+      "width": "stall",
+      "route": {
+        "points": [
+          [
+            348,
+            111
+          ],
+          [
+            318,
+            111
+          ],
+          [
+            318,
+            266
+          ],
+          [
+            286,
+            266
+          ]
+        ]
+      }
+    },
+    {
+      "from": "manager",
+      "to": "fstall",
+      "kind": "generic",
+      "width": "stall"
+    },
+    {
+      "from": "rdi",
+      "to": "rstall",
+      "kind": "generic",
+      "width": "stall req/ack"
+    },
+    {
+      "from": "rstall",
+      "to": "main",
+      "kind": "generic",
+      "width": "stall req/done"
+    },
+    {
+      "from": "manager",
+      "to": "main",
+      "kind": "generic",
+      "width": "link state"
+    },
+    {
+      "from": "manager",
+      "to": "sb",
+      "kind": "generic",
+      "width": "SB msg",
+      "route": {
+        "points": [
+          [
+            880,
+            156
+          ],
+          [
+            880,
+            175
+          ],
+          [
+            993,
+            175
+          ],
+          [
+            993,
+            437
+          ],
+          [
+            910,
+            437
+          ]
+        ]
+      }
+    },
+    {
+      "from": "fdi",
+      "to": "sb",
+      "kind": "generic",
+      "width": "cfg/credit"
+    },
+    {
+      "from": "sb",
+      "to": "rdi",
+      "kind": "generic",
+      "width": "cfg/credit",
+      "label": {
+        "segment": 1,
+        "t": 0.5,
+        "dx": 0
+      }
+    },
+    {
+      "from": "wire_7",
+      "to": "wire_8",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            458,
+            803.0
+          ],
+          [
+            660,
+            803.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_8",
+      "to": "wire_7",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            660,
+            843.0
+          ],
+          [
+            458,
+            843.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_9",
+      "to": "wire_10",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            458,
+            981.0
+          ],
+          [
+            660,
+            981.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_10",
+      "to": "wire_9",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            660,
+            1021.0
+          ],
+          [
+            458,
+            1021.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_11",
+      "to": "wire_12",
+      "kind": "generic",
+      "width": "mainbandStallDone",
+      "route": {
+        "points": [
+          [
+            458,
+            1179.0
+          ],
+          [
+            660,
+            1179.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_13",
+      "to": "wire_14",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            458,
+            1337.0
+          ],
+          [
+            660,
+            1337.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_14",
+      "to": "wire_13",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            660,
+            1377.0
+          ],
+          [
+            458,
+            1377.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_15",
+      "to": "wire_16",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            458,
+            1515.0
+          ],
+          [
+            660,
+            1515.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_16",
+      "to": "wire_15",
+      "kind": "generic",
+      "width": "3 signals",
+      "route": {
+        "points": [
+          [
+            660,
+            1555.0
+          ],
+          [
+            458,
+            1555.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_17",
+      "to": "wire_18",
+      "kind": "generic",
+      "width": "8 signals",
+      "route": {
+        "points": [
+          [
+            458,
+            1713.0
+          ],
+          [
+            660,
+            1713.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_19",
+      "to": "wire_20",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            458,
+            1871.0
+          ],
+          [
+            660,
+            1871.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_20",
+      "to": "wire_19",
+      "kind": "generic",
+      "width": "snt",
+      "route": {
+        "points": [
+          [
+            660,
+            1911.0
+          ],
+          [
+            458,
+            1911.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_21",
+      "to": "wire_22",
+      "kind": "generic",
+      "width": "stalldone",
+      "route": {
+        "points": [
+          [
+            458,
+            2069.0
+          ],
+          [
+            660,
+            2069.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_23",
+      "to": "wire_24",
+      "kind": "generic",
+      "width": "plStallReq",
+      "route": {
+        "points": [
+          [
+            458,
+            2247.0
+          ],
+          [
+            660,
+            2247.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_26",
+      "to": "wire_25",
+      "kind": "generic",
+      "width": "rxActiveSts",
+      "route": {
+        "points": [
+          [
+            660,
+            2425.0
+          ],
+          [
+            458,
+            2425.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_28",
+      "to": "wire_27",
+      "kind": "generic",
+      "width": "lpStallAck",
+      "route": {
+        "points": [
+          [
+            660,
+            2603.0
+          ],
+          [
+            458,
+            2603.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_29",
+      "to": "wire_30",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            458,
+            2761.0
+          ],
+          [
+            660,
+            2761.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_30",
+      "to": "wire_29",
+      "kind": "generic",
+      "width": "4 signals",
+      "route": {
+        "points": [
+          [
+            660,
+            2801.0
+          ],
+          [
+            458,
+            2801.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_31",
+      "to": "wire_32",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            458,
+            2939.0
+          ],
+          [
+            660,
+            2939.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_32",
+      "to": "wire_31",
+      "kind": "generic",
+      "width": "req",
+      "route": {
+        "points": [
+          [
+            660,
+            2979.0
+          ],
+          [
+            458,
+            2979.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_33",
+      "to": "wire_34",
+      "kind": "generic",
+      "width": "plStallReq",
+      "route": {
+        "points": [
+          [
+            458,
+            3137.0
+          ],
+          [
+            660,
+            3137.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_36",
+      "to": "wire_35",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            660,
+            3315.0
+          ],
+          [
+            458,
+            3315.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_38",
+      "to": "wire_37",
+      "kind": "generic",
+      "width": "state",
+      "route": {
+        "points": [
+          [
+            660,
+            3493.0
+          ],
+          [
+            458,
+            3493.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_40",
+      "to": "wire_39",
+      "kind": "generic",
+      "width": "linkStallReq",
+      "route": {
+        "points": [
+          [
+            660,
+            3671.0
+          ],
+          [
+            458,
+            3671.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_42",
+      "to": "wire_41",
+      "kind": "generic",
+      "width": "success",
+      "route": {
+        "points": [
+          [
+            660,
+            3849.0
+          ],
+          [
+            458,
+            3849.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_44",
+      "to": "wire_43",
+      "kind": "generic",
+      "width": "plProtocolVld",
+      "route": {
+        "points": [
+          [
+            660,
+            4027.0
+          ],
+          [
+            458,
+            4027.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_46",
+      "to": "wire_45",
+      "kind": "generic",
+      "width": "2 signals",
+      "route": {
+        "points": [
+          [
+            660,
+            4205.0
+          ],
+          [
+            458,
+            4205.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_48",
+      "to": "wire_47",
+      "kind": "generic",
+      "width": "lpStallAck",
+      "route": {
+        "points": [
+          [
+            660,
+            4383.0
+          ],
+          [
+            458,
+            4383.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    },
+    {
+      "from": "wire_50",
+      "to": "wire_49",
+      "kind": "generic",
+      "width": "mainbandStallReq",
+      "route": {
+        "points": [
+          [
+            660,
+            4561.0
+          ],
+          [
+            458,
+            4561.0
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5,
+        "dy": 6
+      }
+    }
+  ],
+  "legend": "compact",
+  "groups": {
+    "D2DAdapter": {},
+    "wiring_D2DAdapter": {
+      "label": "D2DAdapter / RTL IO connections"
+    }
+  },
+  "grid": {
+    "cell_w": 250,
+    "cell_h": 90,
+    "gutter_x": 62,
+    "gutter_y": 88
+  }
+}

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1528" height="744" viewBox="0 0 1528 744" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" style="background:#f8fafc">
+  <defs>
+    <marker id="ah-solid" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1f2937"/></marker>
+    <marker id="ah-thin" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker>
+    <marker id="ah-stream" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5C5C00"/></marker>
+    <marker id="ah-axil" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0D47A1"/></marker>
+    <marker id="ah-tilelink" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#00796B"/></marker>
+    <marker id="ah-cdc" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6A1B9A"/></marker>
+    <marker id="ah-open" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0.5,0.5 L0.5,5.5 L8,3 z" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/></marker>
+  </defs>
+  <rect width="1528" height="744" fill="#f8fafc" id="_canvas_bg"/>
+  <text x="628.0" y="24" text-anchor="middle" font-size="21" font-weight="600" fill="#1f2937" letter-spacing="0.2">ProtocolLayer · mainband TX/RX, FDI control and sideband</text>
+  <rect id="group_ProtocolLayer" x="482" y="50" width="292" height="646" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="496" y="68" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PROTOCOLLAYER</text>
+  <rect id="ctx" x="48" y="78" width="260" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="178" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Chip mainband TX</text>
+  <text x="178" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.mainbandTx · ProtocolRawBeat</text>
+  <rect id="tx" x="498" y="78" width="260" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="628" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx</text>
+  <text x="628" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">ProtocolMainbandTxIO</text>
+  <rect id="ftx" x="948" y="78" width="260" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1078" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Adapter FDI TX</text>
+  <text x="1078" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">Fdi.lpData / lpValid / plTrdy</text>
+  <rect id="crx" x="48" y="254" width="260" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="178" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Chip mainband RX</text>
+  <text x="178" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.mainbandRx · ProtocolRawBeat</text>
+  <rect id="rx" x="498" y="254" width="260" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="628" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx</text>
+  <text x="628" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">ProtocolMainbandRxIO · rxReadyForActive</text>
+  <rect id="frx" x="948" y="254" width="260" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1078" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Adapter FDI RX</text>
+  <text x="1078" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">Fdi.plData / plValid</text>
+  <rect id="ctrlio" x="48" y="430" width="260" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="178" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Register bridge</text>
+  <text x="178" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">ProtocolLayerCtrlIO / StatusIO</text>
+  <rect id="state" x="498" y="430" width="260" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="628" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController</text>
+  <text x="628" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">ProtocolStateControllerIO</text>
+  <rect id="fctrl" x="948" y="430" width="260" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1078" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Adapter FDI control</text>
+  <text x="1078" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">Fdi state / active / stall</text>
+  <rect id="sb" x="498" y="606" width="260" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="628" y="642" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolSidebandChannel</text>
+  <text x="628" y="658" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · cfg / credit</text>
+  <rect id="fsb" x="948" y="606" width="260" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1078" y="642" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Adapter FDI sideband</text>
+  <text x="1078" y="658" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">Fdi.lpCfg / plCfg + credit</text>
+  <mask id="edge-label-clearance" maskUnits="userSpaceOnUse">
+    <rect width="1528" height="744" fill="#ffffff"/>
+    <rect x="345.6" y="91.0" width="114.9" height="19.0" fill="#000000"/>
+    <rect x="803.9" y="91.0" width="98.2" height="19.0" fill="#000000"/>
+    <rect x="803.9" y="267.0" width="98.2" height="19.0" fill="#000000"/>
+    <rect x="345.6" y="267.0" width="114.9" height="19.0" fill="#000000"/>
+    <rect x="352.2" y="443.0" width="101.5" height="19.0" fill="#000000"/>
+    <rect x="800.1" y="443.0" width="105.7" height="19.0" fill="#000000"/>
+    <rect x="802.2" y="619.0" width="101.5" height="19.0" fill="#000000"/>
+    <rect x="792.0" y="206.0" width="39.8" height="19.0" fill="#000000"/>
+    <rect x="656.0" y="375.5" width="66.5" height="19.0" fill="#000000"/>
+    <rect x="462.1" y="372.5" width="106.9" height="19.0" fill="#000000"/>
+  </mask>
+  <path id="edge_ctx_to_tx" d="M 308.0,116.0 L 498.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_tx_to_ftx" d="M 758.0,116.0 L 948.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_frx_to_rx" d="M 948.0,292.0 L 758.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_rx_to_crx" d="M 498.0,292.0 L 308.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_ctrlio_to_state" d="M 308.0,468.0 L 498.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_state_to_fctrl" d="M 758.0,468.0 L 948.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_sb_to_fsb" d="M 758.0,644.0 L 948.0,644.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_tx_to_state" d="M 758.0,138.0 L 786.0,138.0 L 786.0,448.0 L 758.0,448.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_rx_to_state" d="M 650.0,330.0 L 650.0,430.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_state_to_rx" d="M 576.0,430.0 L 576.0,330.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <text x="403.0" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">Decoupled RAW</text>
+  <text x="853.0" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">FDI mainband</text>
+  <text x="853.0" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">FDI mainband</text>
+  <text x="403.0" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">Decoupled RAW</text>
+  <text x="403.0" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">control / status</text>
+  <text x="853.0" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">FDI handshake</text>
+  <text x="853.0" y="633.8" text-anchor="middle" font-size="15" fill="#1f2937">FDI cfg / credit</text>
+  <text x="811.9" y="220.8" text-anchor="middle" font-size="15" fill="#1f2937">txIdle</text>
+  <text x="689.3" y="390.2" text-anchor="middle" font-size="15" fill="#1f2937">RX ready</text>
+  <text x="515.5" y="387.2" text-anchor="middle" font-size="15" fill="#1f2937">rxActive + clear</text>
+  <rect id="legend_card" x="1272" y="46" width="240" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+  <text x="1392" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937" letter-spacing="0.4">Clock domains</text>
+  <rect x="1286" y="86" width="22" height="14" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.2" rx="2"/>
+  <text x="1318" y="98" font-size="13" fill="#1f2937">sbClk</text>
+</svg>

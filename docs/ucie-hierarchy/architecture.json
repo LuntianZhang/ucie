@@ -1,0 +1,251 @@
+{
+  "title": "UCIe · SoC integration and link datapath",
+  "top": "UcieChipletLink",
+  "domains": {
+    "chip clock": {},
+    "sbClk": {},
+    "phyTestClk": {},
+    "PHY lane clocks": {}
+  },
+  "blocks": [
+    {
+      "id": "soc",
+      "row": 0,
+      "col": 0,
+      "label": "SoC TileLink",
+      "external": true,
+      "sublabel": "managerNode / clientNode"
+    },
+    {
+      "id": "tl",
+      "row": 0,
+      "col": 1,
+      "label": "TileLink A/D + credit",
+      "domain": "chip clock",
+      "group": "UcieTL"
+    },
+    {
+      "id": "controller",
+      "row": 0,
+      "col": 2,
+      "label": "UcieController",
+      "domain": "sbClk",
+      "sublabel": "UcieDigitalTop",
+      "group": "UcieTL"
+    },
+    {
+      "id": "phy",
+      "row": 0,
+      "col": 3,
+      "label": "Phy",
+      "domain": "PHY lane clocks",
+      "sublabel": "mainband + sideband pads",
+      "group": "UcieTL"
+    },
+    {
+      "id": "bumps",
+      "row": 0,
+      "col": 4,
+      "label": "UCIe bumps",
+      "external": true
+    },
+    {
+      "id": "mmio",
+      "row": 1,
+      "col": 0,
+      "label": "SoC TileLink MMIO",
+      "external": true,
+      "sublabel": "regNode"
+    },
+    {
+      "id": "xbar",
+      "row": 1,
+      "col": 1,
+      "label": "TLXbar",
+      "domain": "chip clock",
+      "group": "UcieTL"
+    },
+    {
+      "id": "regs",
+      "row": 1,
+      "col": 2,
+      "label": "UcieTLRegs",
+      "domain": "phyTestClk",
+      "group": "UcieTL"
+    },
+    {
+      "id": "test",
+      "row": 1,
+      "col": 3,
+      "label": "PhyTest",
+      "domain": "phyTestClk",
+      "group": "UcieTL"
+    },
+    {
+      "id": "clk",
+      "row": 2,
+      "col": 1,
+      "label": "UcieClkRegs",
+      "domain": "chip clock",
+      "group": "UcieTL"
+    }
+  ],
+  "edges": [
+    {
+      "from": "soc",
+      "to": "tl",
+      "kind": "tilelink",
+      "width": "A/D"
+    },
+    {
+      "from": "tl",
+      "to": "controller",
+      "kind": "cdc",
+      "width": "RAW",
+      "label": {
+        "segment": 0,
+        "t": 0.62,
+        "dy": 6
+      },
+      "route": {
+        "points": [
+          [
+            698,
+            135
+          ],
+          [
+            836,
+            135
+          ]
+        ]
+      }
+    },
+    {
+      "from": "controller",
+      "to": "phy",
+      "kind": "cdc",
+      "width": "AFE TX/RX"
+    },
+    {
+      "from": "phy",
+      "to": "bumps",
+      "kind": "generic",
+      "width": "MB + SB"
+    },
+    {
+      "from": "mmio",
+      "to": "xbar",
+      "kind": "tilelink",
+      "width": "TileLink"
+    },
+    {
+      "from": "xbar",
+      "to": "controller",
+      "kind": "cdc",
+      "width": "MMIO",
+      "route": {
+        "points": [
+          [
+            578,
+            290
+          ],
+          [
+            578,
+            221
+          ],
+          [
+            956,
+            221
+          ],
+          [
+            956,
+            184
+          ]
+        ]
+      }
+    },
+    {
+      "from": "xbar",
+      "to": "regs",
+      "kind": "cdc",
+      "width": "MMIO",
+      "route": {
+        "points": [
+          [
+            698,
+            327
+          ],
+          [
+            836,
+            327
+          ]
+        ]
+      }
+    },
+    {
+      "from": "xbar",
+      "to": "clk",
+      "kind": "tilelink",
+      "width": "MMIO"
+    },
+    {
+      "from": "regs",
+      "to": "test",
+      "kind": "generic",
+      "width": "test control"
+    },
+    {
+      "from": "test",
+      "to": "phy",
+      "kind": "cdc",
+      "width": "test TX/RX"
+    },
+    {
+      "from": "tl",
+      "to": "phy",
+      "kind": "cdc",
+      "width": "direct TileLink",
+      "route": {
+        "points": [
+          [
+            698,
+            111
+          ],
+          [
+            738,
+            111
+          ],
+          [
+            738,
+            70
+          ],
+          [
+            1174,
+            70
+          ],
+          [
+            1174,
+            111
+          ],
+          [
+            1214,
+            111
+          ]
+        ]
+      }
+    }
+  ],
+  "legend": "compact",
+  "groups": {
+    "UcieTL": {
+      "label": "UcieChipletLink / UcieTL"
+    }
+  },
+  "grid": {
+    "cell_w": 240,
+    "cell_h": 74,
+    "gutter_x": 138,
+    "gutter_y": 106,
+    "margin": 80
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "title": "D2DMainbandTxStallState · TX drain before RDI stall ACK",
+  "top": "D2DMainbandModule",
+  "domains": {
+    "sbClk": {}
+  },
+  "blocks": [
+    {
+      "id": "running",
+      "row": 1,
+      "col": 0,
+      "label": "running",
+      "domain": "sbClk",
+      "sublabel": "Reset state · admits FDI beats unless requested",
+      "group": "txStallStateReg"
+    },
+    {
+      "id": "draining",
+      "row": 1,
+      "col": 1,
+      "label": "draining",
+      "domain": "sbClk",
+      "sublabel": "Blocks FDI ingress · sends buffered beat to RDI",
+      "group": "txStallStateReg"
+    },
+    {
+      "id": "stalled",
+      "row": 1,
+      "col": 2,
+      "label": "stalled",
+      "domain": "sbClk",
+      "sublabel": "Blocks FDI and RDI TX · mainbandStallDone = 1",
+      "group": "txStallStateReg"
+    }
+  ],
+  "edges": [
+    {
+      "from": "running",
+      "to": "draining",
+      "kind": "generic",
+      "width": "request",
+      "route": {
+        "points": [
+          [
+            452,
+            269
+          ],
+          [
+            612,
+            269
+          ]
+        ]
+      }
+    },
+    {
+      "from": "draining",
+      "to": "stalled",
+      "kind": "generic",
+      "width": "request + drained",
+      "route": {
+        "points": [
+          [
+            1032,
+            269
+          ],
+          [
+            1192,
+            269
+          ]
+        ]
+      }
+    },
+    {
+      "from": "draining",
+      "to": "running",
+      "kind": "generic",
+      "width": "request deasserted",
+      "route": {
+        "points": [
+          [
+            756,
+            308
+          ],
+          [
+            756,
+            343
+          ],
+          [
+            246,
+            343
+          ],
+          [
+            246,
+            308
+          ]
+        ]
+      }
+    },
+    {
+      "from": "stalled",
+      "to": "running",
+      "kind": "generic",
+      "width": "request deasserted",
+      "route": {
+        "points": [
+          [
+            1336,
+            308
+          ],
+          [
+            1336,
+            394
+          ],
+          [
+            156,
+            394
+          ],
+          [
+            156,
+            308
+          ]
+        ]
+      }
+    }
+  ],
+  "legend": "compact",
+  "groups": {
+    "txStallStateReg": {
+      "label": "D2DMainbandModule / txStallStateReg"
+    }
+  },
+  "grid": {
+    "cell_w": 420,
+    "cell_h": 78,
+    "gutter_x": 160,
+    "gutter_y": 90,
+    "margin": 32
+  }
+}

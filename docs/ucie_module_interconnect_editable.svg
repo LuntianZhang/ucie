@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3400" height="1950" viewBox="0 0 3400 1950" role="img" aria-label="UCIe 数字栈模块互联与信号接口">
+<title>UCIe 数字栈：模块互联与信号接口</title>
+<desc>ProtocolLayer / D2DAdapter / LogicalPhy / UcieTL / PHY 的互联关系与 FDI、RDI、PHY 侧信号接口。</desc>
+<g shape-rendering="geometricPrecision" text-rendering="optimizeLegibility">
+<rect x="0.0" y="0.0" width="3400.0" height="1950.0" fill="#F4F6FA"/>
+<rect x="0.0" y="0.0" width="3400.0" height="150.0" fill="#EDF1F7"/>
+<text x="60.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="48.00" fill="#1B2430" font-weight="700" y="91.0" xml:space="preserve">UCIe 数字栈：模块互联与信号接口</text>
+<text x="62.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="22.00" fill="#4E5C6E" y="128.0" xml:space="preserve">Standard Package · Streaming RAW ｜ FDI / RDI：64 Byte，16 lane × 32 bit ｜ 边带：1 bit ｜ 寄存器：TL-MMIO 64 bit</text>
+<rect x="2140.0" y="46.0" width="1140.0" height="96.0" rx="12" fill="#FFFFFF" stroke="#C7D0DC" stroke-width="1"/>
+<line x1="2160.0" y1="72.0" x2="2206.0" y2="72.0" stroke="#2F6FB0" stroke-width="3"/>
+<text x="2218.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="17.00" fill="#1B2430" y="81.0" xml:space="preserve">主带数据</text>
+<line x1="2160.0" y1="92.0" x2="2206.0" y2="92.0" stroke="#1F9E8F" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="2218.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="17.00" fill="#1B2430" y="101.0" xml:space="preserve">边带 / cfg</text>
+<line x1="2160.0" y1="112.0" x2="2206.0" y2="112.0" stroke="#8264B0" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="2218.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="17.00" fill="#1B2430" y="121.0" xml:space="preserve">寄存器 / 控制</text>
+<line x1="2160.0" y1="132.0" x2="2206.0" y2="132.0" stroke="#71808F" stroke-width="3"/>
+<text x="2218.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="17.00" fill="#1B2430" y="141.0" xml:space="preserve">状态 / 时钟</text>
+<rect x="64.0" y="366.0" width="330.0" height="460.0" rx="14" fill="#E4E8EF"/>
+<rect x="60.0" y="360.0" width="330.0" height="460.0" rx="14" fill="#E9EFF8" stroke="#6F8FB8" stroke-width="2"/>
+<text x="82.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="26.00" fill="#1B2430" font-weight="700" y="408.0" xml:space="preserve">本地 SoC / 互连</text>
+<line x1="80.0" y1="422.0" x2="370.0" y2="422.0" stroke="#A9BDD6" stroke-width="2"/>
+<rect x="82.0" y="452.0" width="7.0" height="7.0" fill="#1B2430"/>
+<text x="100.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#1B2430" y="464.0" xml:space="preserve">TL Master：发起 A → 对端</text>
+<rect x="82.0" y="500.0" width="7.0" height="7.0" fill="#1B2430"/>
+<text x="100.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#1B2430" y="512.0" xml:space="preserve">TL Slave：接收对端 A</text>
+<rect x="82.0" y="548.0" width="7.0" height="7.0" fill="#1B2430"/>
+<text x="100.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#1B2430" y="560.0" xml:space="preserve">控制总线：MMIO</text>
+<rect x="82.0" y="596.0" width="7.0" height="7.0" fill="#1B2430"/>
+<text x="100.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#1B2430" y="608.0" xml:space="preserve">managerRegion 业务窗口</text>
+<text x="82.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="14.00" fill="#4E5C6E" y="671.0" xml:space="preserve">TL-UL ｜ A/D 通道 ｜ data 256 bit</text>
+<text x="82.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="14.00" fill="#4E5C6E" y="761.0" xml:space="preserve">pbus.coupleTo { regNode }</text>
+<rect x="454.0" y="236.0" width="500.0" height="790.0" rx="14" fill="#E4E8EF"/>
+<rect x="450.0" y="230.0" width="500.0" height="790.0" rx="14" fill="#FDF3E3" stroke="#C08A3E" stroke-width="2"/>
+<text x="472.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="24.00" fill="#1B2430" font-weight="700" y="274.0" xml:space="preserve">UcieTL / UcieChipletLink</text>
+<text x="472.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.50" fill="#8A6A34" y="291.0" xml:space="preserve">tilelink/TileLink.scala</text>
+<line x1="470.0" y1="302.0" x2="930.0" y2="302.0" stroke="#DDBA82" stroke-width="2"/>
+<rect x="472.0" y="322.0" width="456.0" height="126.0" rx="10" fill="#FFF9EE" stroke="#D9B273" stroke-width="1"/>
+<text x="486.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#6B4E1F" font-weight="700" y="354.0" xml:space="preserve">TL 成帧与缓冲</text>
+<text x="486.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="15.00" fill="#5A4A2E" y="374.0" xml:space="preserve">UcieTXA / UcieTXD + 1b tag</text>
+<text x="486.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="15.00" fill="#5A4A2E" y="398.0" xml:space="preserve">A/D buffer：63 深</text>
+<rect x="472.0" y="460.0" width="456.0" height="126.0" rx="10" fill="#FFF9EE" stroke="#D9B273" stroke-width="1"/>
+<text x="486.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#6B4E1F" font-weight="700" y="492.0" xml:space="preserve">Credit 流控</text>
+<text x="486.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="15.00" fill="#5A4A2E" y="512.0" xml:space="preserve">CreditCounter × 2</text>
+<text x="486.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="15.00" fill="#5A4A2E" y="536.0" xml:space="preserve">credit_a / credit_d / credit_valid</text>
+<rect x="472.0" y="598.0" width="456.0" height="126.0" rx="10" fill="#FFF9EE" stroke="#D9B273" stroke-width="1"/>
+<text x="486.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#6B4E1F" font-weight="700" y="630.0" xml:space="preserve">RX ValidFramer</text>
+<text x="486.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="15.00" fill="#5A4A2E" y="650.0" xml:space="preserve">16 lane × 32 bit</text>
+<text x="486.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="15.00" fill="#5A4A2E" y="674.0" xml:space="preserve">找 valid 起点 → 512b 对齐</text>
+<rect x="472.0" y="736.0" width="456.0" height="142.0" rx="10" fill="#FFF9EE" stroke="#D9B273" stroke-width="1"/>
+<text x="486.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#6B4E1F" font-weight="700" y="768.0" xml:space="preserve">跨时钟与寄存器</text>
+<text x="486.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="15.00" fill="#5A4A2E" y="788.0" xml:space="preserve">AsyncQueue &lt;-&gt; txDiv / rxDiv / sbClk</text>
+<text x="486.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="15.00" fill="#5A4A2E" y="812.0" xml:space="preserve">UcieTLRegs · UcieClkRegs</text>
+<text x="472.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="14.00" fill="#6B4E1F" y="913.0" xml:space="preserve">UcieController = UcieDigitalTop + TLRegisterNode</text>
+<text x="472.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#8A6A34" y="934.0" xml:space="preserve">regNode → regXbar → UcieTLRegs / UcieClkRegs / UcieController</text>
+<text x="472.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14.50" fill="#4E5C6E" y="959.0" xml:space="preserve">PhyTest / TL 直通路径由 controllerSel 选择</text>
+<rect x="1064.0" y="206.0" width="1430.0" height="900.0" rx="14" fill="#E4E8EF"/>
+<rect x="1060.0" y="200.0" width="1430.0" height="900.0" rx="14" fill="#EEF7F1" stroke="#5E9B74" stroke-width="2"/>
+<text x="1082.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="30.00" fill="#1F5A3C" font-weight="700" y="248.0" xml:space="preserve">UcieDigitalTop</text>
+<text x="1310.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.50" fill="#4C7A60" y="235.0" xml:space="preserve">uciedigital/top/UcieDigitalTop.scala</text>
+<rect x="1104.0" y="316.0" width="390.0" height="530.0" rx="14" fill="#E4E8EF"/>
+<rect x="1100.0" y="310.0" width="390.0" height="530.0" rx="14" fill="#E4F0FB" stroke="#4C84B8" stroke-width="2"/>
+<text x="1118.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="28.00" fill="#1F4E75" font-weight="700" y="354.0" xml:space="preserve">ProtocolLayer</text>
+<text x="1118.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#4E5C6E" y="376.0" xml:space="preserve">protocol/ProtocolLayer.scala</text>
+<line x1="1116.0" y1="388.0" x2="1474.0" y2="388.0" stroke="#4C84B8" stroke-width="1"/>
+<rect x="1118.0" y="412.0" width="7.0" height="7.0" fill="#1F4E75"/>
+<text x="1136.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#1F4E75" y="426.0" xml:space="preserve">ProtocolStateController</text>
+<rect x="1118.0" y="448.0" width="7.0" height="7.0" fill="#1F4E75"/>
+<text x="1136.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#1F4E75" y="462.0" xml:space="preserve">主带 TX / RX FIFO（深度 2）</text>
+<rect x="1118.0" y="484.0" width="7.0" height="7.0" fill="#1F4E75"/>
+<text x="1136.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#1F4E75" y="498.0" xml:space="preserve">ProtocolSidebandChannel</text>
+<rect x="1118.0" y="520.0" width="7.0" height="7.0" fill="#1F4E75"/>
+<text x="1136.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#1F4E75" y="534.0" xml:space="preserve">FDI 状态 / 协商状态</text>
+<text x="1120.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.20" fill="#2F3B4C" y="616.0" xml:space="preserve">io.chipFacingIo: mainbandTx / mainbandRx</text>
+<text x="1120.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.20" fill="#2F3B4C" y="639.0" xml:space="preserve">io.fdi &lt;-&gt; D2DAdapter</text>
+<rect x="1116.0" y="742.0" width="358.0" height="48.0" fill="#DFF2EF"/>
+<text x="1124.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="15.00" fill="#146B60" y="769.0" xml:space="preserve">SB：ProtocolSidebandChannel</text>
+<text x="1118.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13.50" fill="#4E5C6E" y="817.0" xml:space="preserve">上层边带口暂接 0（TODO）</text>
+<rect x="1554.0" y="316.0" width="390.0" height="530.0" rx="14" fill="#E4E8EF"/>
+<rect x="1550.0" y="310.0" width="390.0" height="530.0" rx="14" fill="#FBEAE4" stroke="#C0705A" stroke-width="2"/>
+<text x="1568.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="28.00" fill="#7A382A" font-weight="700" y="354.0" xml:space="preserve">D2DAdapter</text>
+<text x="1568.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#4E5C6E" y="376.0" xml:space="preserve">d2dadapter/D2DAdapter.scala</text>
+<line x1="1566.0" y1="388.0" x2="1924.0" y2="388.0" stroke="#C0705A" stroke-width="1"/>
+<rect x="1568.0" y="412.0" width="7.0" height="7.0" fill="#7A382A"/>
+<text x="1586.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#7A382A" y="426.0" xml:space="preserve">AdapterSM（链路管理）</text>
+<rect x="1568.0" y="448.0" width="7.0" height="7.0" fill="#7A382A"/>
+<text x="1586.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#7A382A" y="462.0" xml:space="preserve">D2DMainbandModule（1 拍）</text>
+<rect x="1568.0" y="484.0" width="7.0" height="7.0" fill="#7A382A"/>
+<text x="1586.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#7A382A" y="498.0" xml:space="preserve">D2DSidebandModule</text>
+<rect x="1568.0" y="520.0" width="7.0" height="7.0" fill="#7A382A"/>
+<text x="1586.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#7A382A" y="534.0" xml:space="preserve">FDI / RDI StallHandler</text>
+<text x="1570.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.20" fill="#2F3B4C" y="616.0" xml:space="preserve">io.fdi &lt;-&gt; ProtocolLayer</text>
+<text x="1570.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.20" fill="#2F3B4C" y="639.0" xml:space="preserve">io.rdi &lt;-&gt; LogicalPhy</text>
+<rect x="1566.0" y="742.0" width="358.0" height="48.0" fill="#DFF2EF"/>
+<text x="1574.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="15.00" fill="#146B60" y="769.0" xml:space="preserve">SB：D2DSidebandChannel &lt;-&gt; AdapterSM</text>
+<text x="1568.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13.50" fill="#4E5C6E" y="817.0" xml:space="preserve">plProtocol 固定 Streaming RAW</text>
+<rect x="2004.0" y="316.0" width="460.0" height="530.0" rx="14" fill="#E4E8EF"/>
+<rect x="2000.0" y="310.0" width="460.0" height="530.0" rx="14" fill="#EEE9FA" stroke="#7A63B8" stroke-width="2"/>
+<text x="2018.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="28.00" fill="#43306F" font-weight="700" y="354.0" xml:space="preserve">LogicalPhy</text>
+<text x="2018.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#4E5C6E" y="376.0" xml:space="preserve">logphy/LogicalPhy.scala</text>
+<line x1="2016.0" y1="388.0" x2="2444.0" y2="388.0" stroke="#7A63B8" stroke-width="1"/>
+<rect x="2018.0" y="412.0" width="7.0" height="7.0" fill="#43306F"/>
+<text x="2036.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#43306F" y="426.0" xml:space="preserve">LinkTrainingSM（LTSM）</text>
+<rect x="2018.0" y="448.0" width="7.0" height="7.0" fill="#43306F"/>
+<text x="2036.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#43306F" y="462.0" xml:space="preserve">RDIController</text>
+<rect x="2018.0" y="484.0" width="7.0" height="7.0" fill="#43306F"/>
+<text x="2036.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#43306F" y="498.0" xml:space="preserve">MainbandLaneController</text>
+<rect x="2018.0" y="520.0" width="7.0" height="7.0" fill="#43306F"/>
+<text x="2036.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#43306F" y="534.0" xml:space="preserve">PatternWriter/Reader + LFSR</text>
+<rect x="2018.0" y="556.0" width="7.0" height="7.0" fill="#43306F"/>
+<text x="2036.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#43306F" y="570.0" xml:space="preserve">LogPhySidebandChannel</text>
+<text x="2020.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.20" fill="#2F3B4C" y="616.0" xml:space="preserve">io.rdi &lt;-&gt; D2DAdapter</text>
+<text x="2020.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.20" fill="#2F3B4C" y="639.0" xml:space="preserve">io.analog &lt;-&gt; PHY</text>
+<rect x="2016.0" y="742.0" width="428.0" height="48.0" fill="#DFF2EF"/>
+<text x="2024.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="15.00" fill="#146B60" y="769.0" xml:space="preserve">SB：LogPhySidebandChannel &lt;-&gt; LTSM / RDI</text>
+<text x="2018.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13.50" fill="#4E5C6E" y="817.0" xml:space="preserve">SBINIT → MBINIT → MBTRAIN → … → ACTIVE</text>
+<line x1="1150.0" y1="890.0" x2="2250.0" y2="890.0" stroke="#8264B0" stroke-width="2" stroke-dasharray="9 6"/>
+<line x1="1150.0" y1="890.0" x2="1150.0" y2="842.0" stroke="#8264B0" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1150.0,842.0 1153.3,849.3 1146.7,849.3" fill="#8264B0"/>
+<line x1="1600.0" y1="890.0" x2="1600.0" y2="842.0" stroke="#8264B0" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1600.0,842.0 1603.3,849.3 1596.7,849.3" fill="#8264B0"/>
+<line x1="2050.0" y1="890.0" x2="2050.0" y2="842.0" stroke="#8264B0" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="2050.0,842.0 2053.3,849.3 2046.7,849.3" fill="#8264B0"/>
+<line x1="1455.0" y1="925.0" x2="1455.0" y2="890.0" stroke="#8264B0" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1455.0,890.0 1458.3,897.3 1451.7,897.3" fill="#8264B0"/>
+<rect x="1244.0" y="931.0" width="430.0" height="135.0" rx="14" fill="#E4E8EF"/>
+<rect x="1240.0" y="925.0" width="430.0" height="135.0" rx="14" fill="#F1F2F5" stroke="#8C93A3" stroke-width="2"/>
+<text x="1256.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="21.00" fill="#3B4250" font-weight="700" y="961.0" xml:space="preserve">UcieRegBridge</text>
+<text x="1256.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="12.00" fill="#4E5C6E" y="973.0" xml:space="preserve">top/UcieRegBridge.scala</text>
+<text x="1256.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="14.00" fill="#3B4250" y="999.0" xml:space="preserve">regsToPhy / regsToLink / regsToAdapter</text>
+<text x="1256.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14.00" fill="#4E5C6E" y="1023.0" xml:space="preserve">status 回读 · 边沿检测 · linkEventIrq / linkErrorIrq</text>
+<text x="1256.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13.00" fill="#4E5C6E" y="1044.0" xml:space="preserve">UcieRegBridgeCtrlIO: linkReset · pwrGood · retryTrainingAmt</text>
+<rect x="1774.0" y="931.0" width="400.0" height="135.0" rx="14" fill="#E4E8EF"/>
+<rect x="1770.0" y="925.0" width="400.0" height="135.0" rx="14" fill="#F1F2F5" stroke="#8C93A3" stroke-width="2"/>
+<text x="1786.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="21.00" fill="#3B4250" font-weight="700" y="961.0" xml:space="preserve">UcieRegTop / regBlockIo</text>
+<text x="1786.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14.50" fill="#3B4250" y="981.0" xml:space="preserve">DVSEC · PHY · Link · Mailbox 寄存器</text>
+<text x="1786.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13.50" fill="#4E5C6E" y="1005.0" xml:space="preserve">includeRegNode=false 时，由 UcieController</text>
+<text x="1786.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13.50" fill="#4E5C6E" y="1023.0" xml:space="preserve">的 TLRegisterNode 拼接同一张寄存器表</text>
+<line x1="1670.0" y1="992.0" x2="1770.0" y2="992.0" stroke="#8264B0" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1770.0,992.0 1762.7,995.3 1762.7,988.7" fill="#8264B0"/>
+<polygon points="1670.0,992.0 1677.3,988.7 1677.3,995.3" fill="#8264B0"/>
+<text x="1700.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#8264B0" text-anchor="middle" y="978.0" xml:space="preserve">regs</text>
+<text x="1080.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="14.00" fill="#8264B0" y="1077.0" xml:space="preserve">regsToPhy / regsToLink / regsToAdapter  ↑      status 回读  ↓</text>
+<line x1="390.0" y1="500.0" x2="450.0" y2="500.0" stroke="#2F6FB0" stroke-width="4"/>
+<polygon points="450.0,500.0 440.0,504.5 440.0,495.5" fill="#2F6FB0"/>
+<polygon points="390.0,500.0 400.0,495.5 400.0,504.5" fill="#2F6FB0"/>
+<line x1="390.0" y1="600.0" x2="450.0" y2="600.0" stroke="#8264B0" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="450.0,600.0 442.7,603.3 442.7,596.7" fill="#8264B0"/>
+<text x="392.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="14.00" fill="#2F6FB0" font-weight="700" y="473.0" xml:space="preserve">TL A/D</text>
+<text x="392.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#8264B0" font-weight="700" y="622.0" xml:space="preserve">MMIO</text>
+<line x1="950.0" y1="470.0" x2="1100.0" y2="470.0" stroke="#2F6FB0" stroke-width="4"/>
+<polygon points="1100.0,470.0 1089.0,474.9 1089.0,465.1" fill="#2F6FB0"/>
+<line x1="1100.0" y1="545.0" x2="950.0" y2="545.0" stroke="#2F6FB0" stroke-width="3"/>
+<polygon points="950.0,545.0 961.0,540.1 961.0,549.9" fill="#2F6FB0"/>
+<text x="966.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#2F6FB0" y="432.0" xml:space="preserve">chipFacingIo</text>
+<text x="966.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#2F6FB0" font-weight="700" y="448.0" xml:space="preserve">mainbandTx</text>
+<text x="966.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="12.00" fill="#4E5C6E" y="463.0" xml:space="preserve">512b</text>
+<text x="966.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#2F6FB0" font-weight="700" y="570.0" xml:space="preserve">mainbandRx</text>
+<text x="966.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="12.00" fill="#4E5C6E" y="585.0" xml:space="preserve">512b</text>
+<line x1="950.0" y1="1000.0" x2="1240.0" y2="1000.0" stroke="#8264B0" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="1240.0,1000.0 1231.8,1003.7 1231.8,996.3" fill="#8264B0"/>
+<text x="958.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#8264B0" y="982.0" xml:space="preserve">regNode / TL-MMIO → regBlockIo</text>
+<line x1="1490.0" y1="455.0" x2="1550.0" y2="455.0" stroke="#2F6FB0" stroke-width="3"/>
+<polygon points="1550.0,455.0 1539.0,459.9 1539.0,450.1" fill="#2F6FB0"/>
+<line x1="1550.0" y1="525.0" x2="1490.0" y2="525.0" stroke="#2F6FB0" stroke-width="3"/>
+<polygon points="1490.0,525.0 1501.0,520.1 1501.0,529.9" fill="#2F6FB0"/>
+<rect x="1494.0" y="398.0" width="52.0" height="26.0" rx="8" fill="#FFF6D6" stroke="#C9A227" stroke-width="2"/>
+<text x="1520.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="14.00" fill="#6B5210" text-anchor="middle" font-weight="700" y="415.5" xml:space="preserve">FDI</text>
+<text x="1494.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#4E5C6E" y="546.0" xml:space="preserve">512b</text>
+<text x="1494.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="12.00" fill="#1F9E8F" y="561.0" xml:space="preserve">cfg 32b</text>
+<line x1="1940.0" y1="455.0" x2="2000.0" y2="455.0" stroke="#2F6FB0" stroke-width="3"/>
+<polygon points="2000.0,455.0 1989.0,459.9 1989.0,450.1" fill="#2F6FB0"/>
+<line x1="2000.0" y1="525.0" x2="1940.0" y2="525.0" stroke="#2F6FB0" stroke-width="3"/>
+<polygon points="1940.0,525.0 1951.0,520.1 1951.0,529.9" fill="#2F6FB0"/>
+<rect x="1944.0" y="398.0" width="52.0" height="26.0" rx="8" fill="#FFF6D6" stroke="#C9A227" stroke-width="2"/>
+<text x="1970.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="14.00" fill="#6B5210" text-anchor="middle" font-weight="700" y="415.5" xml:space="preserve">RDI</text>
+<text x="1944.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#4E5C6E" y="546.0" xml:space="preserve">512b</text>
+<text x="1944.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="12.00" fill="#1F9E8F" y="561.0" xml:space="preserve">cfg 32b</text>
+<line x1="2460.0" y1="470.0" x2="2640.0" y2="470.0" stroke="#2F6FB0" stroke-width="5"/>
+<polygon points="2640.0,470.0 2629.0,474.9 2629.0,465.1" fill="#2F6FB0"/>
+<text x="2496.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="14.00" fill="#2F6FB0" font-weight="700" y="435.0" xml:space="preserve">mainbandLink</text>
+<text x="2496.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#2F6FB0" y="454.0" xml:space="preserve">16 lane × 32b</text>
+<line x1="2460.0" y1="640.0" x2="2640.0" y2="640.0" stroke="#1F9E8F" stroke-width="2" stroke-dasharray="9 6"/>
+<polygon points="2640.0,640.0 2629.0,644.9 2629.0,635.1" fill="#1F9E8F"/>
+<polygon points="2460.0,640.0 2471.0,635.1 2471.0,644.9" fill="#1F9E8F"/>
+<text x="2496.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="14.00" fill="#1F9E8F" font-weight="700" y="609.0" xml:space="preserve">sidebandLink</text>
+<text x="2496.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#1F9E8F" y="627.0" xml:space="preserve">1b + fwClock</text>
+<line x1="2460.0" y1="735.0" x2="2640.0" y2="735.0" stroke="#71808F" stroke-width="2"/>
+<polygon points="2640.0,735.0 2631.8,738.7 2631.8,731.3" fill="#71808F"/>
+<polygon points="2460.0,735.0 2468.2,731.3 2468.2,738.7" fill="#71808F"/>
+<text x="2496.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#71808F" y="755.0" xml:space="preserve">ctrl / status</text>
+<rect x="2644.0" y="316.0" width="480.0" height="530.0" rx="14" fill="#E4E8EF"/>
+<rect x="2640.0" y="310.0" width="480.0" height="530.0" rx="14" fill="#E3F5F3" stroke="#3E9C93" stroke-width="2"/>
+<text x="2660.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="25.00" fill="#155B55" font-weight="700" y="353.0" xml:space="preserve">PHY 模拟 / 混合信号宏</text>
+<text x="2660.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="15.00" fill="#2E6F69" y="374.0" xml:space="preserve">UcieDigitalTopPhyIO 外侧</text>
+<line x1="2658.0" y1="384.0" x2="3102.0" y2="384.0" stroke="#8CC9C2" stroke-width="2"/>
+<rect x="2660.0" y="414.0" width="7.0" height="7.0" fill="#155B55"/>
+<text x="2678.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#155B55" y="426.0" xml:space="preserve">主带 16 lane SerDes</text>
+<rect x="2660.0" y="462.0" width="7.0" height="7.0" fill="#155B55"/>
+<text x="2678.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#155B55" y="474.0" xml:space="preserve">边带 2:1 串化 / 解串</text>
+<rect x="2660.0" y="510.0" width="7.0" height="7.0" fill="#155B55"/>
+<text x="2678.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#155B55" y="522.0" xml:space="preserve">PLL / 时钟门控 / 相位</text>
+<rect x="2660.0" y="558.0" width="7.0" height="7.0" fill="#155B55"/>
+<text x="2678.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.50" fill="#155B55" y="570.0" xml:space="preserve">AFE 控制与状态</text>
+<text x="2662.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.50" fill="#2F5B56" y="617.0" xml:space="preserve">mainband: 16 x 32b = 512b / beat</text>
+<text x="2662.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.50" fill="#2F5B56" y="640.0" xml:space="preserve">sideband: 1b DDR + fwClock</text>
+<text x="2662.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.50" fill="#2F5B56" y="663.0" xml:space="preserve">ctrl/status: see PHY panel</text>
+<rect x="2658.0" y="742.0" width="444.0" height="48.0" fill="#D3EFEA"/>
+<text x="2666.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="15.00" fill="#146B60" y="769.0" xml:space="preserve">SB：边带 bump（1 bit DDR）</text>
+<text x="2660.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14.00" fill="#4E5C6E" y="817.0" xml:space="preserve">mainbandLink · sidebandLink · ctrl / status</text>
+<line x1="3120.0" y1="500.0" x2="3172.0" y2="500.0" stroke="#2F6FB0" stroke-width="4"/>
+<polygon points="3172.0,500.0 3161.0,504.9 3161.0,495.1" fill="#2F6FB0"/>
+<rect x="3182.0" y="452.0" width="150.0" height="108.0" rx="12" fill="#E4E8EF"/>
+<rect x="3178.0" y="446.0" width="150.0" height="108.0" rx="12" fill="#E8ECF3" stroke="#8A97A8" stroke-width="2"/>
+<text x="3253.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="20.00" fill="#33404F" text-anchor="middle" font-weight="700" y="484.0" xml:space="preserve">对端芯粒</text>
+<text x="3253.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#4E5C6E" text-anchor="middle" y="509.0" xml:space="preserve">Bump / PHY</text>
+<text x="3253.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="13.00" fill="#4E5C6E" text-anchor="middle" y="531.0" xml:space="preserve">tx / rx</text>
+<rect x="64.0" y="1194.0" width="800.0" height="700.0" rx="14" fill="#E4E8EF"/>
+<rect x="60.0" y="1188.0" width="800.0" height="700.0" rx="14" fill="#FFFFFF" stroke="#C9D2DF" stroke-width="1"/>
+<rect x="60.0" y="1188.0" width="6.0" height="700.0" fill="#8899AE"/>
+<text x="82.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="24.00" fill="#1B2430" font-weight="700" y="1228.0" xml:space="preserve">FDI — Flit-Aware Die-to-Die</text>
+<text x="82.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14.00" fill="#4E5C6E" y="1251.0" xml:space="preserve">interfaces/FDIInterfaceBundle.scala · 方向相对 ProtocolLayer</text>
+<text x="82.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14.00" fill="#4E5C6E" y="1269.0" xml:space="preserve">lp = Protocol→Adapter，pl = Adapter→Protocol</text>
+<line x1="80.0" y1="1276.0" x2="840.0" y2="1276.0" stroke="#DCE2EA" stroke-width="1"/>
+<text x="82.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#2F6FB0" font-weight="700" y="1308.0" xml:space="preserve">主带数据 / 流控</text>
+<text x="84.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1331.0" xml:space="preserve">lpIrdy · lpValid · lpData[511:0]   →</text>
+<text x="84.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1358.0" xml:space="preserve">plTrdy · plValid · plData[511:0]   ←</text>
+<text x="82.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#B4543E" font-weight="700" y="1400.0" xml:space="preserve">链路状态 / 错误</text>
+<text x="84.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1423.0" xml:space="preserve">lpStateReq → · plStateSts ← · lpLinkError →</text>
+<text x="84.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1450.0" xml:space="preserve">plError · plCError · plNfError · plTrainError · plPhyInRecenter ←</text>
+<text x="82.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#8A6D2F" font-weight="700" y="1492.0" xml:space="preserve">初始化 / 协商</text>
+<text x="84.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1515.0" xml:space="preserve">plInbandPres · plProtocol · plProtocolFlitFmt · plProtocolVld ←</text>
+<text x="84.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="18.50" fill="#1B2430" y="1541.0" xml:space="preserve">plSpeedmode · plMaxSpeedmode · plLnkCfg · plRxActiveReq ← · lpRxActiveSts →</text>
+<text x="82.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#71808F" font-weight="700" y="1584.0" xml:space="preserve">时钟 / 唤醒 / Stall</text>
+<text x="84.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1607.0" xml:space="preserve">lclk · plClkReq ← · lpClkAck → · lpWakeReq → · plWakeAck ←</text>
+<text x="84.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1634.0" xml:space="preserve">plStallReq ← · lpStallAck →</text>
+<text x="82.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#1F9E8F" font-weight="700" y="1676.0" xml:space="preserve">边带配置 (cfg)</text>
+<text x="84.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1699.0" xml:space="preserve">plCfg[31:0] · plCfgVld · plCfgCrd  ←</text>
+<text x="84.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1726.0" xml:space="preserve">lpCfg[31:0] · lpCfgVld · lpCfgCrd  →</text>
+<text x="82.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#5B6B7E" font-weight="700" y="1768.0" xml:space="preserve">握手 / 使用约束</text>
+<text x="84.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1798.0" xml:space="preserve">lpIrdy &amp; lpValid → plTrdy：单拍 flit 握手</text>
+<text x="84.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1825.0" xml:space="preserve">plStateSts=ACTIVE 才放行业务；plStallReq 排空 TX</text>
+<rect x="904.0" y="1194.0" width="800.0" height="700.0" rx="14" fill="#E4E8EF"/>
+<rect x="900.0" y="1188.0" width="800.0" height="700.0" rx="14" fill="#FFFFFF" stroke="#C9D2DF" stroke-width="1"/>
+<rect x="900.0" y="1188.0" width="6.0" height="700.0" fill="#8899AE"/>
+<text x="922.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="24.00" fill="#1B2430" font-weight="700" y="1228.0" xml:space="preserve">RDI — Raw Die-to-Die</text>
+<text x="922.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14.00" fill="#4E5C6E" y="1251.0" xml:space="preserve">interfaces/RDIInterfaceBundle.scala · 方向相对 LogicalPhy</text>
+<text x="922.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14.00" fill="#4E5C6E" y="1269.0" xml:space="preserve">pl = PHY→Adapter，lp = Adapter→PHY</text>
+<line x1="920.0" y1="1276.0" x2="1680.0" y2="1276.0" stroke="#DCE2EA" stroke-width="1"/>
+<text x="922.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#2F6FB0" font-weight="700" y="1308.0" xml:space="preserve">主带数据 / 流控</text>
+<text x="924.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1331.0" xml:space="preserve">lpIrdy · lpValid · lpData[511:0]   (Adapter → PHY)</text>
+<text x="924.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1358.0" xml:space="preserve">plTrdy · plValid · plData[511:0]   (PHY → Adapter)</text>
+<text x="922.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#B4543E" font-weight="700" y="1400.0" xml:space="preserve">链路状态 / 错误</text>
+<text x="924.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1423.0" xml:space="preserve">lpStateReq → · plStateSts ← · plInbandPres ← · lpLinkError →</text>
+<text x="924.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1450.0" xml:space="preserve">plError · plCError · plNfError · plTrainError · plPhyInRecenter ←</text>
+<text x="922.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#8A6D2F" font-weight="700" y="1492.0" xml:space="preserve">速率 / 宽度 / Stall</text>
+<text x="924.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1515.0" xml:space="preserve">plSpeedmode · plMaxSpeedmode · plLnkCfg ←</text>
+<text x="924.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1549.0" xml:space="preserve">plStallReq ← · lpStallAck →；无 plProtocol / plRxActiveReq</text>
+<text x="922.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#71808F" font-weight="700" y="1584.0" xml:space="preserve">时钟 / 唤醒</text>
+<text x="924.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1607.0" xml:space="preserve">lclk · plClkReq ← · lpClkAck → · lpWakeReq → · plWakeAck ←</text>
+<text x="922.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#1F9E8F" font-weight="700" y="1649.0" xml:space="preserve">边带配置 (cfg)</text>
+<text x="924.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1672.0" xml:space="preserve">plCfg[31:0] · plCfgVld · plCfgCrd   (PHY → Adapter)</text>
+<text x="924.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1699.0" xml:space="preserve">lpCfg[31:0] · lpCfgVld · lpCfgCrd   (Adapter → PHY)</text>
+<text x="922.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#5B6B7E" font-weight="700" y="1741.0" xml:space="preserve">RDI 状态</text>
+<text x="924.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1771.0" xml:space="preserve">plStateSts：RESET / ACTIVE / RETRAIN / L1 / L2</text>
+<text x="924.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1798.0" xml:space="preserve">lpStateReq 发起；低功耗入口尚未实现</text>
+<rect x="1744.0" y="1194.0" width="800.0" height="700.0" rx="14" fill="#E4E8EF"/>
+<rect x="1740.0" y="1188.0" width="800.0" height="700.0" rx="14" fill="#FFFFFF" stroke="#C9D2DF" stroke-width="1"/>
+<rect x="1740.0" y="1188.0" width="6.0" height="700.0" fill="#8899AE"/>
+<text x="1762.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="24.00" fill="#1B2430" font-weight="700" y="1228.0" xml:space="preserve">芯片侧 / 寄存器 / TileLink</text>
+<text x="1762.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14.00" fill="#4E5C6E" y="1251.0" xml:space="preserve">UcieDigitalTopChipIO · UcieDigitalTopIO · UcieChipletLink</text>
+<line x1="1760.0" y1="1276.0" x2="2520.0" y2="1276.0" stroke="#DCE2EA" stroke-width="1"/>
+<text x="1762.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#2F6FB0" font-weight="700" y="1308.0" xml:space="preserve">芯片侧主带</text>
+<text x="1764.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1331.0" xml:space="preserve">mainbandTx / mainbandRx : Decoupled[ProtocolRawBeat]</text>
+<text x="1764.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1358.0" xml:space="preserve">ProtocolRawBeat.data = UInt(8 × nBytes) = 512 bit</text>
+<text x="1762.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#8264B0" font-weight="700" y="1400.0" xml:space="preserve">寄存器 / 控制</text>
+<text x="1764.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1423.0" xml:space="preserve">regNode: TL-MMIO (64 bit)   intNode: linkEventIrq / linkErrorIrq</text>
+<text x="1764.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1450.0" xml:space="preserve">ctrl: linkReset · pwrGood · retryTrainingAmt[retryW-1:0]</text>
+<text x="1762.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#A06A2C" font-weight="700" y="1492.0" xml:space="preserve">TileLink 端口</text>
+<text x="1764.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1515.0" xml:space="preserve">managerNode: A → / D ← (local init, managerRegion)</text>
+<text x="1764.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1542.0" xml:space="preserve">clientNode: A ← / D → (peer init)   regNode: MMIO</text>
+<text x="1762.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#B4543E" font-weight="700" y="1584.0" xml:space="preserve">中断 / Mailbox</text>
+<text x="1764.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1614.0" xml:space="preserve">linkEventIrq / linkErrorIrq（UcieRegTop 输出）</text>
+<text x="1764.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1641.0" xml:space="preserve">Mailbox 有寄存器接口，当前触发返回 Unsupported Request</text>
+<text x="1762.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#71808F" font-weight="700" y="1676.0" xml:space="preserve">时钟域</text>
+<text x="1764.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1706.0" xml:space="preserve">childClock: TL 成帧 / regXbar / UcieClkRegs</text>
+<text x="1764.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1726.0" xml:space="preserve">sbClk: UcieController + UcieDigitalTop</text>
+<text x="1764.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1760.0" xml:space="preserve">phyTestClk: PhyTest   txDivClk / rxDivClk: 主带收发</text>
+<text x="1764.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1787.0" xml:space="preserve">跨域：AsyncQueue（默认 32 深）</text>
+<rect x="2584.0" y="1194.0" width="800.0" height="700.0" rx="14" fill="#E4E8EF"/>
+<rect x="2580.0" y="1188.0" width="800.0" height="700.0" rx="14" fill="#FFFFFF" stroke="#C9D2DF" stroke-width="1"/>
+<rect x="2580.0" y="1188.0" width="6.0" height="700.0" fill="#8899AE"/>
+<text x="2602.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="24.00" fill="#1B2430" font-weight="700" y="1228.0" xml:space="preserve">PHY 侧接口 (UcieDigitalTopPhyIO)</text>
+<text x="2602.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14.00" fill="#4E5C6E" y="1251.0" xml:space="preserve">logphy/utils/Bundles.scala · 16 lane，SerdesRatio = 32</text>
+<line x1="2600.0" y1="1276.0" x2="3360.0" y2="1276.0" stroke="#DCE2EA" stroke-width="1"/>
+<text x="2602.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#2F6FB0" font-weight="700" y="1308.0" xml:space="preserve">主带 mainbandLink</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1331.0" xml:space="preserve">tx / rx : Decoupled[MainbandLanes]  16 lane × 32 bit</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1358.0" xml:space="preserve">data[16][31:0] · valid[31:0] · clkP[31:0]</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1385.0" xml:space="preserve">clkN[31:0] · trk[31:0]</text>
+<text x="2602.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#1F9E8F" font-weight="700" y="1427.0" xml:space="preserve">边带 sidebandLink</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1450.0" xml:space="preserve">in: bits[0:0] · fwClock</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1477.0" xml:space="preserve">out: clk · d0[0:0] · d1[0:0] · fwClockD0/D1</text>
+<text x="2602.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#71808F" font-weight="700" y="1519.0" xml:space="preserve">控制 ctrl（→ PHY）</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1542.0" xml:space="preserve">mbTxDataEn[15:0] · mbTxClkEn · mbTxValidEn · mbTxTrackEn</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1569.0" xml:space="preserve">mbRxDataEn[15:0] · mbRxClkEn · mbRxValidEn · mbRxTrackEn</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1596.0" xml:space="preserve">sbTx/RxDataEn · sbTx/RxClkEn · freqSel</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1623.0" xml:space="preserve">clockPhaseSelect[4:0] · doElectricalIdleTx/Rx</text>
+<text x="2602.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#B4543E" font-weight="700" y="1665.0" xml:space="preserve">状态 status（← PHY）</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1688.0" xml:space="preserve">pllLock · clocksUngatedAndStable · txSelfCalDone</text>
+<text x="2602.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#A06A2C" font-weight="700" y="1730.0" xml:space="preserve">Bump (UcieBumpsIO)</text>
+<text x="2604.0" font-family="'Consolas','Cascadia Mono','DejaVu Sans Mono',monospace" font-size="19.50" fill="#1B2430" y="1753.0" xml:space="preserve">phy.txData / txValid / txTrack / txClkP / txClkN</text>
+<text x="2604.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1787.0" xml:space="preserve">phy.sbTxData / sbTxClk  → 对端芯粒</text>
+<text x="2602.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="18.00" fill="#5B6B7E" font-weight="700" y="1822.0" xml:space="preserve">时序 / 宽度</text>
+<text x="2604.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1852.0" xml:space="preserve">FDI/RDI 一拍 512 bit；主带 16 × 32 bit 同宽</text>
+<text x="2604.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="19.50" fill="#1B2430" y="1879.0" xml:space="preserve">PHY 侧 Decoupled 单拍；每 lane 32 bit 串行</text>
+<text x="60.0" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" font-size="16.00" fill="#4E5C6E" y="1919.0" xml:space="preserve">实现范围：Standard Package / Streaming RAW。Adapter 将 plProtocol 固定为 streamingNoManagementTransport、plProtocolFlitFmt 固定为 rawFormat；ProtocolLayer 的上层边带口暂接 0；RDI 低功耗入口、Mailbox 触发等仍有实现缺口。</text>
+</g>
+</svg>

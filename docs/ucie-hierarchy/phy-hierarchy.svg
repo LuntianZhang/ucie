@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1813" height="730" viewBox="0 0 1813 730" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" style="background:#f8fafc">
+  <defs>
+    <marker id="ah-solid" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1f2937"/></marker>
+    <marker id="ah-thin" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker>
+    <marker id="ah-stream" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5C5C00"/></marker>
+    <marker id="ah-axil" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0D47A1"/></marker>
+    <marker id="ah-tilelink" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#00796B"/></marker>
+    <marker id="ah-cdc" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6A1B9A"/></marker>
+    <marker id="ah-open" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0.5,0.5 L0.5,5.5 L8,3 z" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/></marker>
+  </defs>
+  <rect width="1813" height="730" fill="#f8fafc" id="_canvas_bg"/>
+  <text x="770.5" y="24" text-anchor="middle" font-size="21" font-weight="600" fill="#1f2937" letter-spacing="0.2">Phy · mainband serialization and sideband pad IO</text>
+  <rect id="group_Phy TX" x="432" y="50" width="677" height="118" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="446" y="68" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PHY TX</text>
+  <rect id="group_Phy RX" x="432" y="226" width="677" height="118" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="446" y="244" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PHY RX</text>
+  <rect id="group_Phy sideband" x="432" y="402" width="277" height="118" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="446" y="420" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PHY SIDEBAND</text>
+  <rect id="tx" x="48" y="78" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="170" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">UcieTL mainband TX</text>
+  <text x="170" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">Phy.io.tx / txNeg · TxIO</text>
+  <rect id="txsh" x="448" y="78" width="245" height="76" fill="#BBF7D0" stroke="#15803D" stroke-width="1.4" rx="8"/>
+  <text x="570" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Shuffler</text>
+  <text x="570" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">txShuffler · per-lane bit remap</text>
+  <rect id="txlane" x="848" y="78" width="245" height="76" fill="#BBF7D0" stroke="#15803D" stroke-width="1.4" rx="8"/>
+  <text x="970" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">TxLane</text>
+  <text x="970" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.din / io.dout</text>
+  <rect id="txb" x="1248" y="78" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1370" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">TX bumps</text>
+  <text x="1370" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">PhyBumpsIO.txData / Valid / Track</text>
+  <rect id="rxb" x="48" y="254" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="170" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RX bumps</text>
+  <text x="170" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">PhyBumpsIO.rxData / Valid / Track</text>
+  <rect id="rxlane" x="448" y="254" width="245" height="76" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.4" rx="8"/>
+  <text x="570" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RxDataLane</text>
+  <text x="570" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.din / io.dout</text>
+  <rect id="rxsh" x="848" y="254" width="245" height="76" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.4" rx="8"/>
+  <text x="970" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Shuffler</text>
+  <text x="970" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">rxShuffler · per-lane bit remap</text>
+  <rect id="rx" x="1248" y="254" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1370" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">UcieTL mainband RX</text>
+  <text x="1370" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">Phy.io.rx / rxNeg · RxIO</text>
+  <rect id="sbtx" x="48" y="430" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="170" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">UcieTL sideband TX</text>
+  <text x="170" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">Phy.io.sb · SbIO</text>
+  <rect id="sbd" x="448" y="430" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="570" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SbDriver pair</text>
+  <text x="570" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">sbTxClk / sbTxData</text>
+  <rect id="sbb" x="848" y="430" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="970" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Sideband TX bumps</text>
+  <text x="970" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">PhyBumpsIO.sbTxClk / sbTxData</text>
+  <rect id="sbrxb" x="48" y="606" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="170" y="642" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Sideband RX bumps</text>
+  <text x="170" y="658" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">PhyBumpsIO.sbRxClk / sbRxData</text>
+  <rect id="sbrx" x="448" y="606" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="570" y="642" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">UcieTL sideband RX</text>
+  <text x="570" y="658" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">Phy.io.sb · SbIO</text>
+  <mask id="edge-label-clearance" maskUnits="userSpaceOnUse">
+    <rect width="1813" height="730" fill="#ffffff"/>
+    <rect x="306.0" y="91.0" width="129.0" height="19.0" fill="#000000"/>
+    <rect x="723.9" y="91.0" width="93.2" height="19.0" fill="#000000"/>
+    <rect x="1134.3" y="91.0" width="72.4" height="19.0" fill="#000000"/>
+    <rect x="334.3" y="267.0" width="72.4" height="19.0" fill="#000000"/>
+    <rect x="710.1" y="267.0" width="120.7" height="19.0" fill="#000000"/>
+    <rect x="1107.6" y="267.0" width="125.7" height="19.0" fill="#000000"/>
+    <rect x="337.7" y="443.0" width="65.7" height="19.0" fill="#000000"/>
+    <rect x="704.7" y="443.0" width="131.5" height="19.0" fill="#000000"/>
+    <rect x="308.1" y="619.0" width="124.9" height="19.0" fill="#000000"/>
+  </mask>
+  <path id="edge_tx_to_txsh" d="M 293.0,116.0 L 448.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_txsh_to_txlane" d="M 693.0,116.0 L 848.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_txlane_to_txb" d="M 1093.0,116.0 L 1248.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_rxb_to_rxlane" d="M 293.0,292.0 L 448.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_rxlane_to_rxsh" d="M 693.0,292.0 L 848.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_rxsh_to_rx" d="M 1093.0,292.0 L 1248.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_sbtx_to_sbd" d="M 293.0,468.0 L 448.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_sbd_to_sbb" d="M 693.0,468.0 L 848.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_sbrxb_to_sbrx" d="M 293.0,644.0 L 448.0,644.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <text x="370.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">parallel lane words</text>
+  <text x="770.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">shuffled word</text>
+  <text x="1170.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">serial lane</text>
+  <text x="370.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">serial lane</text>
+  <text x="770.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">deserialized word</text>
+  <text x="1170.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">shuffled RX words</text>
+  <text x="370.5" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">DDR pair</text>
+  <text x="770.5" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">serialized clk / data</text>
+  <text x="370.5" y="633.8" text-anchor="middle" font-size="15" fill="#1f2937">received clk / data</text>
+  <rect id="legend_card" x="1557" y="46" width="240" height="116" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+  <text x="1677" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937" letter-spacing="0.4">Clock domains</text>
+  <rect x="1571" y="86" width="22" height="14" fill="#BBF7D0" stroke="#15803D" stroke-width="1.2" rx="2"/>
+  <text x="1603" y="98" font-size="13" fill="#1f2937">TX lane</text>
+  <rect x="1571" y="108" width="22" height="14" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.2" rx="2"/>
+  <text x="1603" y="120" font-size="13" fill="#1f2937">RX lane</text>
+  <rect x="1571" y="130" width="22" height="14" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.2" rx="2"/>
+  <text x="1603" y="142" font-size="13" fill="#1f2937">sbClk</text>
+</svg>

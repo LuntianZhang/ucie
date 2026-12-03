@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2062" height="7026" viewBox="0 0 2062 7026" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" style="background:#f8fafc">
+  <defs>
+    <marker id="ah-solid" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1f2937"/></marker>
+    <marker id="ah-thin" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker>
+    <marker id="ah-stream" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5C5C00"/></marker>
+    <marker id="ah-axil" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0D47A1"/></marker>
+    <marker id="ah-tilelink" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#00796B"/></marker>
+    <marker id="ah-cdc" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6A1B9A"/></marker>
+    <marker id="ah-open" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0.5,0.5 L0.5,5.5 L8,3 z" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/></marker>
+  </defs>
+  <rect width="2062" height="7026" fill="#f8fafc" id="_canvas_bg"/>
+  <text x="1031.0" y="24" text-anchor="middle" font-size="21" font-weight="600" fill="#1f2937" letter-spacing="0.2">ProtocolLayer · source hierarchy and state registers</text>
+  <rect id="group_ProtocolLayer" x="20" y="38" width="1492" height="226" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="34" y="56" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PROTOCOLLAYER</text>
+  <rect id="group_ProtocolStateController" x="20" y="392" width="1492" height="108" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="34" y="410" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PROTOCOLSTATECONTROLLER</text>
+  <rect id="group_wiring_ProtocolLayer" x="20" y="628" width="1622" height="1878" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="34" y="646" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PROTOCOLLAYER / RTL IO CONNECTIONS</text>
+  <rect id="group_wiring_ProtocolStateController" x="20" y="2634" width="1622" height="1052" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="34" y="2652" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PROTOCOLSTATECONTROLLER / RTL IO CONNECTIONS</text>
+  <rect id="group_wiring_ProtocolMainbandTx" x="20" y="3814" width="1622" height="1052" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="34" y="3832" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PROTOCOLMAINBANDTX / RTL IO CONNECTIONS</text>
+  <rect id="group_wiring_ProtocolMainbandRx" x="20" y="4994" width="1622" height="698" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="34" y="5012" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PROTOCOLMAINBANDRX / RTL IO CONNECTIONS</text>
+  <rect id="group_wiring_ProtocolSidebandChannel" x="20" y="5820" width="1622" height="1170" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="34" y="5838" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PROTOCOLSIDEBANDCHANNEL / RTL IO CONNECTIONS</text>
+  <rect id="n0" x="36" y="66" width="400" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="236" y="97" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController</text>
+  <text x="236" y="113" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">stateController</text>
+  <rect id="n1" x="566" y="66" width="400" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="766" y="97" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx</text>
+  <text x="766" y="113" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">mainbandTx</text>
+  <rect id="n2" x="36" y="184" width="400" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="236" y="215" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx</text>
+  <text x="236" y="231" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">mainbandRx</text>
+  <rect id="n3" x="1096" y="184" width="400" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1296" y="215" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolSidebandChannel</text>
+  <text x="1296" y="231" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">sidebandChannel</text>
+  <rect id="n4" x="36" y="420" width="400" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="236" y="451" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">FDIProtocol</text>
+  <text x="236" y="467" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">negotiatedProtocolReg · init pcieNoManagementTransport</text>
+  <rect id="n5" x="566" y="420" width="400" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="766" y="451" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">FDIFlitFormat</text>
+  <text x="766" y="467" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">negotiatedFlitFormatReg · init rawFormat</text>
+  <rect id="n6" x="1096" y="420" width="400" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1296" y="451" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RxActiveState</text>
+  <text x="1296" y="467" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">rxActiveStateReg · init sIdle</text>
+  <rect id="fdi_boundary" x="1626" y="184" width="400" height="66" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1826" y="215" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayerIO</text>
+  <text x="1826" y="231" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_8" x="36" y="656" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="687" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayer IO · ProtocolLayerIO</text>
+  <text x="356" y="703" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.ctrl · ProtocolLayerCtrlIO</text>
+  <rect id="wire_9" x="1096" y="656" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="687" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController · stateController</text>
+  <text x="1361" y="703" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.ctrl · ProtocolLayerCtrlIO</text>
+  <rect id="wire_10" x="36" y="774" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="805" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayer IO · ProtocolLayerIO</text>
+  <text x="356" y="821" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_11" x="1096" y="774" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="805" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx · mainbandRx</text>
+  <text x="1361" y="821" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_12" x="36" y="892" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="923" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayer IO · ProtocolLayerIO</text>
+  <text x="356" y="939" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_13" x="1096" y="892" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="923" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx · mainbandTx</text>
+  <text x="1361" y="939" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_14" x="36" y="1010" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="1041" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayer IO · ProtocolLayerIO</text>
+  <text x="356" y="1057" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_15" x="1096" y="1010" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="1041" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx · mainbandTx</text>
+  <text x="1361" y="1057" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.stallRequested</text>
+  <rect id="wire_16" x="36" y="1128" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="1159" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayer IO · ProtocolLayerIO</text>
+  <text x="356" y="1175" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_17" x="1096" y="1128" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="1159" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolSidebandChannel · sidebandChannel</text>
+  <text x="1361" y="1175" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_18" x="36" y="1246" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="1277" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayer IO · ProtocolLayerIO</text>
+  <text x="356" y="1293" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Fdi</text>
+  <rect id="wire_19" x="1096" y="1246" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="1277" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController · stateController</text>
+  <text x="1361" y="1293" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_20" x="36" y="1364" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="1395" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayer IO · ProtocolLayerIO</text>
+  <text x="356" y="1411" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.mainbandRx · DecoupledIO[ProtocolRawBeat]</text>
+  <rect id="wire_21" x="1096" y="1364" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="1395" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx · mainbandRx</text>
+  <text x="1361" y="1411" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.chip · DecoupledIO[ProtocolRawBeat]</text>
+  <rect id="wire_22" x="36" y="1482" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="1513" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayer IO · ProtocolLayerIO</text>
+  <text x="356" y="1529" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.mainbandTx · DecoupledIO[ProtocolRawBeat]</text>
+  <rect id="wire_23" x="1096" y="1482" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="1513" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx · mainbandTx</text>
+  <text x="1361" y="1529" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.chip · DecoupledIO[ProtocolRawBeat]</text>
+  <rect id="wire_24" x="36" y="1600" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="1631" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="356" y="1647" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_25" x="1096" y="1600" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="1631" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx · mainbandRx</text>
+  <text x="1361" y="1647" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.active</text>
+  <rect id="wire_26" x="36" y="1718" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="1749" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="356" y="1765" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_27" x="1096" y="1718" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="1749" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx · mainbandTx</text>
+  <text x="1361" y="1765" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.active</text>
+  <rect id="wire_28" x="36" y="1836" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="1867" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayer IO · ProtocolLayerIO</text>
+  <text x="356" y="1883" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.status · ProtocolLayerStatusIO</text>
+  <rect id="wire_29" x="1096" y="1836" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="1867" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx · mainbandRx</text>
+  <text x="1361" y="1883" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxOverflow</text>
+  <rect id="wire_30" x="36" y="1954" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="1985" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx · mainbandRx</text>
+  <text x="356" y="2001" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxReadyForActive</text>
+  <rect id="wire_31" x="1096" y="1954" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="1985" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController · stateController</text>
+  <text x="1361" y="2001" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxReadyForActive</text>
+  <rect id="wire_32" x="36" y="2072" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="2103" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx · mainbandTx</text>
+  <text x="356" y="2119" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.txIdle</text>
+  <rect id="wire_33" x="1096" y="2072" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="2103" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController · stateController</text>
+  <text x="1361" y="2119" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.txIdle</text>
+  <rect id="wire_34" x="36" y="2190" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="2221" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx · mainbandRx</text>
+  <text x="356" y="2237" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.clear</text>
+  <rect id="wire_35" x="1096" y="2190" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="2221" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController · stateController</text>
+  <text x="1361" y="2237" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.clearRuntimeState</text>
+  <rect id="wire_36" x="36" y="2308" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="2339" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx · mainbandRx</text>
+  <text x="356" y="2355" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxPathActive</text>
+  <rect id="wire_37" x="1096" y="2308" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="2339" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController · stateController</text>
+  <text x="1361" y="2355" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_38" x="36" y="2426" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="2457" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolLayer IO · ProtocolLayerIO</text>
+  <text x="356" y="2473" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.status · ProtocolLayerStatusIO</text>
+  <rect id="wire_39" x="1096" y="2426" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="2457" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController · stateController</text>
+  <text x="1361" y="2473" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.status · ProtocolLayerStatusIO</text>
+  <rect id="wire_40" x="36" y="2662" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="2693" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="356" y="2709" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.ctrl · ProtocolLayerCtrlIO</text>
+  <rect id="wire_41" x="1096" y="2662" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="2693" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="1361" y="2709" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_42" x="36" y="2780" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="2811" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="356" y="2827" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.ctrl · ProtocolLayerCtrlIO</text>
+  <rect id="wire_43" x="1096" y="2780" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="2811" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="2827" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_44" x="36" y="2898" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="2929" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="356" y="2945" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.clearRuntimeState</text>
+  <rect id="wire_45" x="1096" y="2898" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="2929" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="1361" y="2945" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_46" x="36" y="3016" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="3047" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="356" y="3063" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_47" x="1096" y="3016" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="3047" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="1361" y="3063" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.status · ProtocolLayerStatusIO</text>
+  <rect id="wire_48" x="36" y="3134" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="3165" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="356" y="3181" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_49" x="1096" y="3134" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="3165" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="3181" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_50" x="36" y="3252" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="3283" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="356" y="3299" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxReadyForActive</text>
+  <rect id="wire_51" x="1096" y="3252" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="3283" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="3299" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_52" x="36" y="3370" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="3401" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="356" y="3417" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.txIdle</text>
+  <rect id="wire_53" x="1096" y="3370" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="3401" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="3417" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_54" x="36" y="3488" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="3519" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="356" y="3535" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.clearRuntimeState</text>
+  <rect id="wire_55" x="1096" y="3488" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="3519" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="3535" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_56" x="36" y="3606" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="3637" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolStateController IO · ProtocolStateControlle…</text>
+  <text x="356" y="3653" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.status · ProtocolLayerStatusIO</text>
+  <rect id="wire_57" x="1096" y="3606" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="3637" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="3653" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_58" x="36" y="3842" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="3873" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx IO · ProtocolMainbandTxIO</text>
+  <text x="356" y="3889" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.chip · DecoupledIO[ProtocolRawBeat]</text>
+  <rect id="wire_59" x="1096" y="3842" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="3873" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue2_ProtocolRawBeat · queue</text>
+  <text x="1361" y="3889" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.enq</text>
+  <rect id="wire_60" x="36" y="3960" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="3991" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx IO · ProtocolMainbandTxIO</text>
+  <text x="356" y="4007" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_61" x="1096" y="3960" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="3991" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue2_ProtocolRawBeat · queue</text>
+  <text x="1361" y="4007" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.deq</text>
+  <rect id="wire_62" x="36" y="4078" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="4109" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx IO · ProtocolMainbandTxIO</text>
+  <text x="356" y="4125" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.stallRequested</text>
+  <rect id="wire_63" x="1096" y="4078" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="4109" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx IO · ProtocolMainbandTxIO</text>
+  <text x="1361" y="4125" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.txIdle</text>
+  <rect id="wire_64" x="36" y="4196" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="4227" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx IO · ProtocolMainbandTxIO</text>
+  <text x="356" y="4243" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.chip · DecoupledIO[ProtocolRawBeat]</text>
+  <rect id="wire_65" x="1096" y="4196" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="4227" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="4243" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_66" x="36" y="4314" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="4345" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx IO · ProtocolMainbandTxIO</text>
+  <text x="356" y="4361" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_67" x="1096" y="4314" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="4345" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="4361" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_68" x="36" y="4432" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="4463" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx IO · ProtocolMainbandTxIO</text>
+  <text x="356" y="4479" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.txIdle</text>
+  <rect id="wire_69" x="1096" y="4432" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="4463" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="4479" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_70" x="36" y="4550" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="4581" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="356" y="4597" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_71" x="1096" y="4550" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="4581" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue2_ProtocolRawBeat · queue</text>
+  <text x="1361" y="4597" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.deq</text>
+  <rect id="wire_72" x="36" y="4668" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="4699" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="356" y="4715" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_73" x="1096" y="4668" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="4699" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue2_ProtocolRawBeat · queue</text>
+  <text x="1361" y="4715" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.enq</text>
+  <rect id="wire_74" x="36" y="4786" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="4817" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandTx IO · ProtocolMainbandTxIO</text>
+  <text x="356" y="4833" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.txIdle</text>
+  <rect id="wire_75" x="1096" y="4786" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="4817" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue2_ProtocolRawBeat · queue</text>
+  <text x="1361" y="4833" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.deq</text>
+  <rect id="wire_76" x="36" y="5022" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="5053" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx IO · ProtocolMainbandRxIO</text>
+  <text x="356" y="5069" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.chip · DecoupledIO[ProtocolRawBeat]</text>
+  <rect id="wire_77" x="1096" y="5022" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="5053" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue2_ProtocolRawBeat · queue</text>
+  <text x="1361" y="5069" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.deq</text>
+  <rect id="wire_78" x="36" y="5140" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="5171" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx IO · ProtocolMainbandRxIO</text>
+  <text x="356" y="5187" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_79" x="1096" y="5140" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="5171" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue2_ProtocolRawBeat · queue</text>
+  <text x="1361" y="5187" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.enq</text>
+  <rect id="wire_80" x="36" y="5258" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="5289" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx IO · ProtocolMainbandRxIO</text>
+  <text x="356" y="5305" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxOverflow</text>
+  <rect id="wire_81" x="1096" y="5258" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="5289" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="5305" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_82" x="36" y="5376" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="5407" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx IO · ProtocolMainbandRxIO</text>
+  <text x="356" y="5423" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxReadyForActive</text>
+  <rect id="wire_83" x="1096" y="5376" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="5407" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="5423" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_84" x="36" y="5494" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="5525" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="356" y="5541" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_85" x="1096" y="5494" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="5525" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue2_ProtocolRawBeat · queue</text>
+  <text x="1361" y="5541" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.enq</text>
+  <rect id="wire_86" x="36" y="5612" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="5643" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolMainbandRx IO · ProtocolMainbandRxIO</text>
+  <text x="356" y="5659" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxReadyForActive</text>
+  <rect id="wire_87" x="1096" y="5612" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="5643" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue2_ProtocolRawBeat · queue</text>
+  <text x="1361" y="5659" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.enq</text>
+  <rect id="wire_88" x="36" y="5848" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="5879" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandInterfaceNode · fdiIntfNode</text>
+  <text x="356" y="5895" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxCreditReturn</text>
+  <rect id="wire_89" x="1096" y="5848" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="5879" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolSidebandChannel IO · Bundle</text>
+  <text x="1361" y="5895" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_90" x="36" y="5966" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="5997" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandInterfaceNode · fdiIntfNode</text>
+  <text x="356" y="6013" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxOut</text>
+  <rect id="wire_91" x="1096" y="5966" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="5997" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandSwitch · switch</text>
+  <text x="1361" y="6013" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.lowerLayer · Bundle</text>
+  <rect id="wire_92" x="36" y="6084" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="6115" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandInterfaceNode · fdiIntfNode</text>
+  <text x="356" y="6131" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.txIn</text>
+  <rect id="wire_93" x="1096" y="6084" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="6115" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandSwitch · switch</text>
+  <text x="1361" y="6131" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.lowerLayer · Bundle</text>
+  <rect id="wire_94" x="36" y="6202" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="6233" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandInterfaceNode · fdiIntfNode</text>
+  <text x="356" y="6249" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.txOut</text>
+  <rect id="wire_95" x="1096" y="6202" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="6233" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolSidebandChannel IO · Bundle</text>
+  <text x="1361" y="6249" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_96" x="36" y="6320" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="6351" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandInterfaceNode · fdiIntfNode</text>
+  <text x="356" y="6367" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rxIn</text>
+  <rect id="wire_97" x="1096" y="6320" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="6351" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolSidebandChannel IO · Bundle</text>
+  <text x="1361" y="6367" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_98" x="36" y="6438" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="6469" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandInterfaceNode · fdiIntfNode</text>
+  <text x="356" y="6485" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.txCreditReturn</text>
+  <rect id="wire_99" x="1096" y="6438" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="6469" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">ProtocolSidebandChannel IO · Bundle</text>
+  <text x="1361" y="6485" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · Bundle</text>
+  <rect id="wire_100" x="36" y="6556" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="6587" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SkidBuffer · layerInBuffer</text>
+  <text x="356" y="6603" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.out</text>
+  <rect id="wire_101" x="1096" y="6556" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="6587" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandSwitch · switch</text>
+  <text x="1361" y="6603" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.currLayer · Bundle</text>
+  <rect id="wire_102" x="36" y="6674" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="6705" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SkidBuffer · layerOutBuffer</text>
+  <text x="356" y="6721" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.in</text>
+  <rect id="wire_103" x="1096" y="6674" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="6705" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandSwitch · switch</text>
+  <text x="1361" y="6721" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.currLayer · Bundle</text>
+  <rect id="wire_104" x="36" y="6792" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="6823" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SkidBuffer · layerInBuffer</text>
+  <text x="356" y="6839" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.in</text>
+  <rect id="wire_105" x="1096" y="6792" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="6823" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="6839" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <rect id="wire_106" x="36" y="6910" width="640" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="356" y="6941" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SkidBuffer · layerOutBuffer</text>
+  <text x="356" y="6957" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.out</text>
+  <rect id="wire_107" x="1096" y="6910" width="530" height="66" fill="#42A5F5" stroke="#0D47A1" stroke-width="1.4" rx="8"/>
+  <text x="1361" y="6941" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Local RTL</text>
+  <text x="1361" y="6957" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">expression / registers / tie-offs</text>
+  <mask id="edge-label-clearance" maskUnits="userSpaceOnUse">
+    <rect width="2062" height="7026" fill="#ffffff"/>
+    <rect x="481.1" y="74.0" width="39.8" height="19.0" fill="#000000"/>
+    <rect x="283.0" y="148.5" width="123.2" height="19.0" fill="#000000"/>
+    <rect x="163.0" y="151.5" width="106.9" height="19.0" fill="#000000"/>
+    <rect x="1522.1" y="192.0" width="77.8" height="19.0" fill="#000000"/>
+    <rect x="834.8" y="670.0" width="102.4" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="788.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="863.2" y="886.0" width="45.7" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="926.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="834.4" y="1024.0" width="103.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="1122.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="1162.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="1240.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="1280.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="1358.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="1398.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="1476.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="1516.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="864.4" y="1614.0" width="43.2" height="19.0" fill="#000000"/>
+    <rect x="864.4" y="1732.0" width="43.2" height="19.0" fill="#000000"/>
+    <rect x="848.2" y="1850.0" width="75.7" height="19.0" fill="#000000"/>
+    <rect x="824.4" y="1968.0" width="123.2" height="19.0" fill="#000000"/>
+    <rect x="866.1" y="2086.0" width="39.8" height="19.0" fill="#000000"/>
+    <rect x="867.7" y="2204.0" width="36.5" height="19.0" fill="#000000"/>
+    <rect x="841.9" y="2322.0" width="88.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="2440.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="846.9" y="2676.0" width="78.2" height="19.0" fill="#000000"/>
+    <rect x="834.8" y="2794.0" width="102.4" height="19.0" fill="#000000"/>
+    <rect x="822.3" y="2912.0" width="127.4" height="19.0" fill="#000000"/>
+    <rect x="855.2" y="3030.0" width="61.5" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="3128.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="3168.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="824.4" y="3266.0" width="123.2" height="19.0" fill="#000000"/>
+    <rect x="866.1" y="3384.0" width="39.8" height="19.0" fill="#000000"/>
+    <rect x="822.3" y="3502.0" width="127.4" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="3620.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="3836.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="3876.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="3954.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="869.4" y="3994.0" width="33.2" height="19.0" fill="#000000"/>
+    <rect x="866.1" y="4092.0" width="39.8" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="4210.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="4328.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="866.1" y="4446.0" width="39.8" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="4564.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="868.6" y="4682.0" width="34.8" height="19.0" fill="#000000"/>
+    <rect x="866.1" y="4800.0" width="39.8" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="5016.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="5056.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="869.4" y="5154.0" width="33.2" height="19.0" fill="#000000"/>
+    <rect x="848.2" y="5272.0" width="75.7" height="19.0" fill="#000000"/>
+    <rect x="824.4" y="5390.0" width="123.2" height="19.0" fill="#000000"/>
+    <rect x="868.6" y="5508.0" width="34.8" height="19.0" fill="#000000"/>
+    <rect x="824.4" y="5626.0" width="123.2" height="19.0" fill="#000000"/>
+    <rect x="835.2" y="5862.0" width="101.5" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="5960.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="6000.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="6078.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="6118.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="6216.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="6334.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="835.7" y="6452.0" width="100.7" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="6550.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="6590.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="6668.0" width="41.5" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="6708.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="854.4" y="6806.0" width="63.2" height="19.0" fill="#000000"/>
+    <rect x="865.2" y="6924.0" width="41.5" height="19.0" fill="#000000"/>
+  </mask>
+  <path id="edge_n1_to_n0" d="M 566.0,99.0 L 436.0,99.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_n2_to_n0" d="M 277.0,184.0 L 277.0,132.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_n0_to_n2" d="M 158.0,132.0 L 158.0,184.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_n3_to_fdi_boundary" d="M 1496.0,217.0 L 1626.0,217.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_8_to_wire_9" d="M 676.0,689.0 L 1096.0,689.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_10_to_wire_11" d="M 676.0,807.0 L 1096.0,807.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_12_to_wire_13" d="M 676.0,905.0 L 1096.0,905.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_13_to_wire_12" d="M 1096.0,945.0 L 676.0,945.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_14_to_wire_15" d="M 676.0,1043.0 L 1096.0,1043.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_16_to_wire_17" d="M 676.0,1141.0 L 1096.0,1141.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_17_to_wire_16" d="M 1096.0,1181.0 L 676.0,1181.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_18_to_wire_19" d="M 676.0,1259.0 L 1096.0,1259.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_19_to_wire_18" d="M 1096.0,1299.0 L 676.0,1299.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_20_to_wire_21" d="M 676.0,1377.0 L 1096.0,1377.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_21_to_wire_20" d="M 1096.0,1417.0 L 676.0,1417.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_22_to_wire_23" d="M 676.0,1495.0 L 1096.0,1495.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_23_to_wire_22" d="M 1096.0,1535.0 L 676.0,1535.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_24_to_wire_25" d="M 676.0,1633.0 L 1096.0,1633.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_26_to_wire_27" d="M 676.0,1751.0 L 1096.0,1751.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_29_to_wire_28" d="M 1096.0,1869.0 L 676.0,1869.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_30_to_wire_31" d="M 676.0,1987.0 L 1096.0,1987.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_32_to_wire_33" d="M 676.0,2105.0 L 1096.0,2105.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_35_to_wire_34" d="M 1096.0,2223.0 L 676.0,2223.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_37_to_wire_36" d="M 1096.0,2341.0 L 676.0,2341.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_39_to_wire_38" d="M 1096.0,2459.0 L 676.0,2459.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_40_to_wire_41" d="M 676.0,2695.0 L 1096.0,2695.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_42_to_wire_43" d="M 676.0,2813.0 L 1096.0,2813.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_45_to_wire_44" d="M 1096.0,2931.0 L 676.0,2931.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_46_to_wire_47" d="M 676.0,3049.0 L 1096.0,3049.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_48_to_wire_49" d="M 676.0,3147.0 L 1096.0,3147.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_49_to_wire_48" d="M 1096.0,3187.0 L 676.0,3187.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_50_to_wire_51" d="M 676.0,3285.0 L 1096.0,3285.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_52_to_wire_53" d="M 676.0,3403.0 L 1096.0,3403.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_55_to_wire_54" d="M 1096.0,3521.0 L 676.0,3521.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_57_to_wire_56" d="M 1096.0,3639.0 L 676.0,3639.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_58_to_wire_59" d="M 676.0,3855.0 L 1096.0,3855.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_59_to_wire_58" d="M 1096.0,3895.0 L 676.0,3895.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_60_to_wire_61" d="M 676.0,3973.0 L 1096.0,3973.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_61_to_wire_60" d="M 1096.0,4013.0 L 676.0,4013.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_62_to_wire_63" d="M 676.0,4111.0 L 1096.0,4111.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_65_to_wire_64" d="M 1096.0,4229.0 L 676.0,4229.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_67_to_wire_66" d="M 1096.0,4347.0 L 676.0,4347.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_69_to_wire_68" d="M 1096.0,4465.0 L 676.0,4465.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_70_to_wire_71" d="M 676.0,4583.0 L 1096.0,4583.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_72_to_wire_73" d="M 676.0,4701.0 L 1096.0,4701.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_75_to_wire_74" d="M 1096.0,4819.0 L 676.0,4819.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_76_to_wire_77" d="M 676.0,5035.0 L 1096.0,5035.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_77_to_wire_76" d="M 1096.0,5075.0 L 676.0,5075.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_78_to_wire_79" d="M 676.0,5173.0 L 1096.0,5173.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_81_to_wire_80" d="M 1096.0,5291.0 L 676.0,5291.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_83_to_wire_82" d="M 1096.0,5409.0 L 676.0,5409.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_84_to_wire_85" d="M 676.0,5527.0 L 1096.0,5527.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_87_to_wire_86" d="M 1096.0,5645.0 L 676.0,5645.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_88_to_wire_89" d="M 676.0,5881.0 L 1096.0,5881.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_90_to_wire_91" d="M 676.0,5979.0 L 1096.0,5979.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_91_to_wire_90" d="M 1096.0,6019.0 L 676.0,6019.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_92_to_wire_93" d="M 676.0,6097.0 L 1096.0,6097.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_93_to_wire_92" d="M 1096.0,6137.0 L 676.0,6137.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_94_to_wire_95" d="M 676.0,6235.0 L 1096.0,6235.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_97_to_wire_96" d="M 1096.0,6353.0 L 676.0,6353.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_99_to_wire_98" d="M 1096.0,6471.0 L 676.0,6471.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_100_to_wire_101" d="M 676.0,6569.0 L 1096.0,6569.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_101_to_wire_100" d="M 1096.0,6609.0 L 676.0,6609.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_102_to_wire_103" d="M 676.0,6687.0 L 1096.0,6687.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_103_to_wire_102" d="M 1096.0,6727.0 L 676.0,6727.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_105_to_wire_104" d="M 1096.0,6825.0 L 676.0,6825.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_wire_107_to_wire_106" d="M 1096.0,6943.0 L 676.0,6943.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <text x="501.0" y="88.8" text-anchor="middle" font-size="15" fill="#1f2937">txIdle</text>
+  <text x="344.6" y="163.2" text-anchor="middle" font-size="15" fill="#1f2937">rxReadyForActive</text>
+  <text x="216.5" y="166.2" text-anchor="middle" font-size="15" fill="#1f2937">rxActive + clear</text>
+  <text x="1561.0" y="206.8" text-anchor="middle" font-size="15" fill="#1f2937">cfg + credit</text>
+  <text x="886.0" y="684.8" text-anchor="middle" font-size="15" fill="#1f2937">requestRetrain</text>
+  <text x="886.0" y="802.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="900.8" text-anchor="middle" font-size="15" fill="#1f2937">plTrdy</text>
+  <text x="886.0" y="940.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="886.0" y="1038.8" text-anchor="middle" font-size="15" fill="#1f2937">stallRequested</text>
+  <text x="886.0" y="1136.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="886.0" y="1176.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="886.0" y="1254.8" text-anchor="middle" font-size="15" fill="#1f2937">5 signals</text>
+  <text x="886.0" y="1294.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="886.0" y="1372.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="1412.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="1490.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="1530.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="1628.8" text-anchor="middle" font-size="15" fill="#1f2937">active</text>
+  <text x="886.0" y="1746.8" text-anchor="middle" font-size="15" fill="#1f2937">active</text>
+  <text x="886.0" y="1864.8" text-anchor="middle" font-size="15" fill="#1f2937">rxOverflow</text>
+  <text x="886.0" y="1982.8" text-anchor="middle" font-size="15" fill="#1f2937">rxReadyForActive</text>
+  <text x="886.0" y="2100.8" text-anchor="middle" font-size="15" fill="#1f2937">txIdle</text>
+  <text x="886.0" y="2218.8" text-anchor="middle" font-size="15" fill="#1f2937">clear</text>
+  <text x="886.0" y="2336.8" text-anchor="middle" font-size="15" fill="#1f2937">rxPathActive</text>
+  <text x="886.0" y="2454.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="886.0" y="2690.8" text-anchor="middle" font-size="15" fill="#1f2937">lpStateReq</text>
+  <text x="886.0" y="2808.8" text-anchor="middle" font-size="15" fill="#1f2937">requestRetrain</text>
+  <text x="886.0" y="2926.8" text-anchor="middle" font-size="15" fill="#1f2937">clearRuntimeState</text>
+  <text x="886.0" y="3044.8" text-anchor="middle" font-size="15" fill="#1f2937">linkState</text>
+  <text x="886.0" y="3142.8" text-anchor="middle" font-size="15" fill="#1f2937">5 signals</text>
+  <text x="886.0" y="3182.8" text-anchor="middle" font-size="15" fill="#1f2937">3 signals</text>
+  <text x="886.0" y="3280.8" text-anchor="middle" font-size="15" fill="#1f2937">rxReadyForActive</text>
+  <text x="886.0" y="3398.8" text-anchor="middle" font-size="15" fill="#1f2937">txIdle</text>
+  <text x="886.0" y="3516.8" text-anchor="middle" font-size="15" fill="#1f2937">clearRuntimeState</text>
+  <text x="886.0" y="3634.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="3850.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="3890.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="3968.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="4008.8" text-anchor="middle" font-size="15" fill="#1f2937">data</text>
+  <text x="886.0" y="4106.8" text-anchor="middle" font-size="15" fill="#1f2937">txIdle</text>
+  <text x="886.0" y="4224.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="4342.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="4460.8" text-anchor="middle" font-size="15" fill="#1f2937">txIdle</text>
+  <text x="886.0" y="4578.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="4696.8" text-anchor="middle" font-size="15" fill="#1f2937">valid</text>
+  <text x="886.0" y="4814.8" text-anchor="middle" font-size="15" fill="#1f2937">txIdle</text>
+  <text x="886.0" y="5030.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="5070.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="5168.8" text-anchor="middle" font-size="15" fill="#1f2937">data</text>
+  <text x="886.0" y="5286.8" text-anchor="middle" font-size="15" fill="#1f2937">rxOverflow</text>
+  <text x="886.0" y="5404.8" text-anchor="middle" font-size="15" fill="#1f2937">rxReadyForActive</text>
+  <text x="886.0" y="5522.8" text-anchor="middle" font-size="15" fill="#1f2937">valid</text>
+  <text x="886.0" y="5640.8" text-anchor="middle" font-size="15" fill="#1f2937">rxReadyForActive</text>
+  <text x="886.0" y="5876.8" text-anchor="middle" font-size="15" fill="#1f2937">rxCreditReturn</text>
+  <text x="886.0" y="5974.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="6014.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="6092.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="6132.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="6230.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="6348.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="6466.8" text-anchor="middle" font-size="15" fill="#1f2937">txCreditReturn</text>
+  <text x="886.0" y="6564.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="6604.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="6682.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+  <text x="886.0" y="6722.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="6820.8" text-anchor="middle" font-size="15" fill="#1f2937">2 signals</text>
+  <text x="886.0" y="6938.8" text-anchor="middle" font-size="15" fill="#1f2937">ready</text>
+</svg>

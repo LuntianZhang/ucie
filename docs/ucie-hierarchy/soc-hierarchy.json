@@ -1,0 +1,349 @@
+{
+  "title": "UcieChipletLink / UcieTL · data path and MMIO",
+  "top": "UcieChipletLink",
+  "legend": "compact",
+  "domains": {
+    "chip": {
+      "color": "#DDD6FE",
+      "border": "#6D28D9"
+    },
+    "sbClk": {
+      "color": "#BFDBFE",
+      "border": "#1D4ED8"
+    },
+    "PHY lane clocks": {
+      "color": "#BBF7D0",
+      "border": "#15803D"
+    },
+    "phyTestClk": {
+      "color": "#FDE68A",
+      "border": "#B45309"
+    }
+  },
+  "groups": {
+    "UcieTL": {
+      "label": "UcieTL"
+    }
+  },
+  "blocks": [
+    {
+      "id": "soc",
+      "label": "SoC TileLink",
+      "row": 0,
+      "col": 0,
+      "sublabel": "managerNode / clientNode",
+      "external": true
+    },
+    {
+      "id": "tl",
+      "label": "TileLink A/D + credit",
+      "row": 0,
+      "col": 1,
+      "sublabel": "UcieTL framing and selection",
+      "group": "UcieTL",
+      "domain": "chip"
+    },
+    {
+      "id": "raw",
+      "label": "AsyncQueue pair",
+      "row": 0,
+      "col": 2,
+      "sublabel": "txAQ / rxAQ · ProtocolRawBeat",
+      "group": "UcieTL",
+      "domain": "sbClk"
+    },
+    {
+      "id": "ctrl",
+      "label": "UcieController",
+      "row": 0,
+      "col": 3,
+      "sublabel": "UcieDigitalTopIO · chip / PHY",
+      "group": "UcieTL",
+      "domain": "sbClk"
+    },
+    {
+      "id": "phy",
+      "label": "Phy",
+      "row": 0,
+      "col": 4,
+      "sublabel": "PhyIO · TxIO / RxIO / SbIO",
+      "group": "UcieTL",
+      "domain": "PHY lane clocks"
+    },
+    {
+      "id": "bumps",
+      "label": "Chiplet bumps",
+      "row": 0,
+      "col": 5,
+      "sublabel": "UcieBumpsIO / PhyBumpsIO",
+      "external": true
+    },
+    {
+      "id": "mmio",
+      "label": "SoC MMIO",
+      "row": 1,
+      "col": 0,
+      "sublabel": "regNode",
+      "external": true
+    },
+    {
+      "id": "xbar",
+      "label": "TLXbar",
+      "row": 1,
+      "col": 1,
+      "sublabel": "regXbar · TileLink A/D",
+      "group": "UcieTL",
+      "domain": "chip"
+    },
+    {
+      "id": "testregs",
+      "label": "UcieTLRegs",
+      "row": 1,
+      "col": 2,
+      "sublabel": "PhyRegsIO / PhyTestIO",
+      "group": "UcieTL",
+      "domain": "phyTestClk"
+    },
+    {
+      "id": "test",
+      "label": "PhyTest",
+      "row": 1,
+      "col": 4,
+      "sublabel": "TxIO / RxIO · test path",
+      "group": "UcieTL",
+      "domain": "phyTestClk"
+    },
+    {
+      "id": "clkregs",
+      "label": "UcieClkRegs",
+      "row": 2,
+      "col": 1,
+      "sublabel": "clock configuration MMIO",
+      "group": "UcieTL",
+      "domain": "chip"
+    }
+  ],
+  "edges": [
+    {
+      "from": "soc",
+      "to": "tl",
+      "width": "TileLink A/D",
+      "kind": "tilelink",
+      "route": {
+        "points": [
+          [
+            293,
+            116
+          ],
+          [
+            448,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "tl",
+      "to": "raw",
+      "width": "RAW framing",
+      "kind": "cdc",
+      "route": {
+        "points": [
+          [
+            693,
+            116
+          ],
+          [
+            848,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "raw",
+      "to": "ctrl",
+      "width": "Decoupled RAW",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1093,
+            116
+          ],
+          [
+            1248,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "ctrl",
+      "to": "phy",
+      "width": "AFE MB / SB",
+      "kind": "cdc",
+      "route": {
+        "points": [
+          [
+            1493,
+            116
+          ],
+          [
+            1648,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "phy",
+      "to": "bumps",
+      "width": "mainband + sideband",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1893,
+            116
+          ],
+          [
+            2048,
+            116
+          ]
+        ]
+      }
+    },
+    {
+      "from": "mmio",
+      "to": "xbar",
+      "width": "TileLink A/D",
+      "kind": "tilelink",
+      "route": {
+        "points": [
+          [
+            293,
+            292
+          ],
+          [
+            448,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "xbar",
+      "to": "testregs",
+      "width": "MMIO",
+      "kind": "cdc",
+      "route": {
+        "points": [
+          [
+            693,
+            292
+          ],
+          [
+            848,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "testregs",
+      "to": "test",
+      "width": "test control",
+      "kind": "generic",
+      "route": {
+        "points": [
+          [
+            1093,
+            292
+          ],
+          [
+            1648,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "from": "xbar",
+      "to": "clkregs",
+      "width": "MMIO",
+      "kind": "tilelink",
+      "route": {
+        "points": [
+          [
+            570.5,
+            330
+          ],
+          [
+            570.5,
+            430
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5
+      }
+    },
+    {
+      "from": "test",
+      "to": "phy",
+      "width": "test TX/RX",
+      "kind": "cdc",
+      "route": {
+        "points": [
+          [
+            1770.5,
+            254
+          ],
+          [
+            1770.5,
+            154
+          ]
+        ]
+      },
+      "label": {
+        "segment": 0,
+        "t": 0.5
+      }
+    },
+    {
+      "from": "xbar",
+      "to": "ctrl",
+      "width": "controller MMIO",
+      "kind": "cdc",
+      "route": {
+        "points": [
+          [
+            570.5,
+            254
+          ],
+          [
+            570.5,
+            200
+          ],
+          [
+            1370.5,
+            200
+          ],
+          [
+            1370.5,
+            154
+          ]
+        ]
+      }
+    }
+  ],
+  "grid": {
+    "cell_w": 245,
+    "cell_h": 76,
+    "gutter_x": 155,
+    "gutter_y": 100,
+    "margin": 48
+  }
+}

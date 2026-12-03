@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2238" height="744" viewBox="0 0 2238 744" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" style="background:#f8fafc">
+  <defs>
+    <marker id="ah-solid" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1f2937"/></marker>
+    <marker id="ah-thin" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker>
+    <marker id="ah-stream" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5C5C00"/></marker>
+    <marker id="ah-axil" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0D47A1"/></marker>
+    <marker id="ah-tilelink" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#00796B"/></marker>
+    <marker id="ah-cdc" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6A1B9A"/></marker>
+    <marker id="ah-open" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0.5,0.5 L0.5,5.5 L8,3 z" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/></marker>
+  </defs>
+  <rect width="2238" height="744" fill="#f8fafc" id="_canvas_bg"/>
+  <text x="983.0" y="24" text-anchor="middle" font-size="21" font-weight="600" fill="#1f2937" letter-spacing="0.2">LogicalPhy · RDI, training and AFE paths</text>
+  <rect id="group_LogicalPhy" x="32" y="50" width="1497" height="646" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="46" y="68" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">LOGICALPHY</text>
+  <rect id="rdi" x="48" y="78" width="250" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="173" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Adapter RDI</text>
+  <text x="173" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">LogicalPhy.io.rdi · Rdi</text>
+  <rect id="mb" x="453" y="78" width="250" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="578" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">MainbandLaneController</text>
+  <text x="578" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi / io.mbLanes</text>
+  <rect id="gating" x="858" y="78" width="250" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="983" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Logical PHY top logic</text>
+  <text x="983" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">lane XOR and TX pattern mux</text>
+  <rect id="afe" x="1668" y="78" width="250" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1793" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Mainband AFE</text>
+  <text x="1793" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.analog.mainband · MainbandLaneIO</text>
+  <rect id="csr" x="48" y="254" width="250" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="173" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Register bridge</text>
+  <text x="173" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">LogicalPhyCtrlIO / LogicalPhyStatusIO</text>
+  <rect id="ltsm" x="453" y="254" width="250" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="578" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">LinkTrainingSM</text>
+  <text x="578" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">ltsm · state and lane masks</text>
+  <rect id="trainer" x="858" y="254" width="250" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="983" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">PhyLaneTrainer</text>
+  <text x="983" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.phyTrainIo · PhyTrainIO</text>
+  <rect id="rctrl" x="48" y="430" width="250" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="173" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RDIController</text>
+  <text x="173" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi / io.sbLaneIo</text>
+  <rect id="arb" x="453" y="430" width="250" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="578" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RRArbiter</text>
+  <text x="578" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">sidebandTxArbiter · TX select</text>
+  <rect id="txq" x="858" y="430" width="250" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="983" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue</text>
+  <text x="983" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">sidebandTxQueue · one entry</text>
+  <rect id="sb" x="1263" y="430" width="250" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="1388" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">LogPhySidebandChannel</text>
+  <text x="1388" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.layer / io.rdi / io.link</text>
+  <rect id="sbafe" x="1668" y="430" width="250" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1793" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Sideband AFE</text>
+  <text x="1793" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.analog.sidebandLink</text>
+  <rect id="rxq" x="858" y="606" width="250" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="983" y="642" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Queue</text>
+  <text x="983" y="658" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">sidebandRxQueue · one entry</text>
+  <mask id="edge-label-clearance" maskUnits="userSpaceOnUse">
+    <rect width="2238" height="744" fill="#ffffff"/>
+    <rect x="325.6" y="91.0" width="99.9" height="19.0" fill="#000000"/>
+    <rect x="742.2" y="91.0" width="76.5" height="19.0" fill="#000000"/>
+    <rect x="1347.2" y="91.0" width="81.5" height="19.0" fill="#000000"/>
+    <rect x="324.7" y="267.0" width="101.5" height="19.0" fill="#000000"/>
+    <rect x="743.1" y="267.0" width="74.9" height="19.0" fill="#000000"/>
+    <rect x="327.6" y="443.0" width="95.7" height="19.0" fill="#000000"/>
+    <rect x="738.9" y="443.0" width="83.2" height="19.0" fill="#000000"/>
+    <rect x="1159.3" y="443.0" width="52.3" height="19.0" fill="#000000"/>
+    <rect x="1522.2" y="443.0" width="136.6" height="19.0" fill="#000000"/>
+    <rect x="584.0" y="194.5" width="79.9" height="19.0" fill="#000000"/>
+    <rect x="584.0" y="370.5" width="100.7" height="19.0" fill="#000000"/>
+    <rect x="1154.7" y="523.0" width="61.5" height="19.0" fill="#000000"/>
+    <rect x="466.8" y="619.0" width="97.4" height="19.0" fill="#000000"/>
+  </mask>
+  <path id="edge_rdi_to_mb" d="M 298.0,116.0 L 453.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_mb_to_gating" d="M 703.0,116.0 L 858.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_gating_to_afe" d="M 1108.0,116.0 L 1668.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_csr_to_ltsm" d="M 298.0,292.0 L 453.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_ltsm_to_trainer" d="M 703.0,292.0 L 858.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_rctrl_to_arb" d="M 298.0,468.0 L 453.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_arb_to_txq" d="M 703.0,468.0 L 858.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_txq_to_sb" d="M 1108.0,468.0 L 1263.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_sb_to_sbafe" d="M 1513.0,468.0 L 1668.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_ltsm_to_mb" d="M 578.0,254.0 L 578.0,154.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_ltsm_to_arb" d="M 578.0,330.0 L 578.0,430.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_sb_to_rxq" d="M 1388.0,506.0 L 1388.0,548.0 L 983.0,548.0 L 983.0,606.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_rxq_to_rctrl" d="M 858.0,644.0 L 173.0,644.0 L 173.0,506.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <text x="375.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">RDI mainband</text>
+  <text x="780.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">lane words</text>
+  <text x="1388.0" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">AFE TX/RX</text>
+  <text x="375.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">control / status</text>
+  <text x="780.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">phyTrainIo</text>
+  <text x="375.5" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">SB packet TX</text>
+  <text x="780.5" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">TX selected</text>
+  <text x="1185.5" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">layer in</text>
+  <text x="1590.5" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">SidebandPhyLinkIO</text>
+  <text x="623.9" y="209.2" text-anchor="middle" font-size="15" fill="#1f2937">lane masks</text>
+  <text x="634.4" y="385.2" text-anchor="middle" font-size="15" fill="#1f2937">training SB TX</text>
+  <text x="1185.5" y="537.8" text-anchor="middle" font-size="15" fill="#1f2937">layer out</text>
+  <text x="515.5" y="633.8" text-anchor="middle" font-size="15" fill="#1f2937">SB packet RX</text>
+  <rect id="legend_card" x="1982" y="46" width="240" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+  <text x="2102" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937" letter-spacing="0.4">Clock domains</text>
+  <rect x="1996" y="86" width="22" height="14" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.2" rx="2"/>
+  <text x="2028" y="98" font-size="13" fill="#1f2937">sbClk</text>
+</svg>

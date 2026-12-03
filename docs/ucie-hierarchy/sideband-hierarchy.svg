@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2213" height="568" viewBox="0 0 2213 568" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" style="background:#f8fafc">
+  <defs>
+    <marker id="ah-solid" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1f2937"/></marker>
+    <marker id="ah-thin" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker>
+    <marker id="ah-stream" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5C5C00"/></marker>
+    <marker id="ah-axil" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0D47A1"/></marker>
+    <marker id="ah-tilelink" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#00796B"/></marker>
+    <marker id="ah-cdc" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#6A1B9A"/></marker>
+    <marker id="ah-open" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0.5,0.5 L0.5,5.5 L8,3 z" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/></marker>
+  </defs>
+  <rect width="2213" height="568" fill="#f8fafc" id="_canvas_bg"/>
+  <text x="970.5" y="24" text-anchor="middle" font-size="21" font-weight="600" fill="#1f2937" letter-spacing="0.2">Sideband channels · config endpoints, switches and link IO</text>
+  <rect id="group_ProtocolSidebandChannel" x="432" y="50" width="1077" height="118" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="446" y="68" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">PROTOCOLSIDEBANDCHANNEL</text>
+  <rect id="group_D2DSidebandChannel" x="432" y="226" width="1077" height="118" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="446" y="244" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">D2DSIDEBANDCHANNEL</text>
+  <rect id="group_LogPhySidebandChannel" x="432" y="402" width="1077" height="118" fill="none" stroke="#374151" stroke-width="1.2" stroke-dasharray="6,4" rx="10"/>
+  <text x="446" y="420" font-size="14" font-weight="700" letter-spacing="1.2" fill="#374151">LOGPHYSIDEBANDCHANNEL</text>
+  <rect id="s0l" x="48" y="78" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="170" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">FDI</text>
+  <text x="170" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · cfg / credit</text>
+  <rect id="s0n" x="448" y="78" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="570" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandInterfaceNode</text>
+  <text x="570" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">fdiIntfNode</text>
+  <rect id="s0s" x="848" y="78" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="970" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandSwitch</text>
+  <text x="970" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">lowerLayer / currLayer</text>
+  <rect id="s0r" x="1248" y="78" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="1370" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SkidBuffer pair</text>
+  <text x="1370" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">layerInBuffer / layerOutBuffer</text>
+  <rect id="s0e" x="1648" y="78" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1770" y="114" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Protocol local layer</text>
+  <text x="1770" y="130" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.layer · Decoupled in/out</text>
+  <rect id="s1l" x="48" y="254" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="170" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">FDI</text>
+  <text x="170" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.fdi · cfg / credit</text>
+  <rect id="s1n" x="448" y="254" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="570" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandInterfaceNode</text>
+  <text x="570" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">fdiIntfNode</text>
+  <rect id="s1s" x="848" y="254" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="970" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandSwitch</text>
+  <text x="970" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">upperLayer / lowerLayer</text>
+  <rect id="s1r" x="1248" y="254" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="1370" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandInterfaceNode</text>
+  <text x="1370" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">rdiIntfNode</text>
+  <rect id="s1e" x="1648" y="254" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1770" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RDI</text>
+  <text x="1770" y="306" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi · cfg / credit</text>
+  <rect id="s2l" x="48" y="430" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="170" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">RDI</text>
+  <text x="170" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.rdi · cfg / credit</text>
+  <rect id="s2n" x="448" y="430" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="570" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandInterfaceNode</text>
+  <text x="570" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">rdiIntfNode</text>
+  <rect id="s2s" x="848" y="430" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="970" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandSwitch</text>
+  <text x="970" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">upperLayer / lowerLayer</text>
+  <rect id="s2r" x="1248" y="430" width="245" height="76" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.4" rx="8"/>
+  <text x="1370" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">SidebandLinkNode</text>
+  <text x="1370" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">linkNode · io.txIn / io.rxOut</text>
+  <rect id="s2e" x="1648" y="430" width="245" height="76" fill="#E0E0E0" stroke="#424242" stroke-width="1.4" rx="8"/>
+  <text x="1770" y="466" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">PHY sideband</text>
+  <text x="1770" y="482" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2937" opacity="0.85">io.link · SidebandPhyLinkIO</text>
+  <mask id="edge-label-clearance" maskUnits="userSpaceOnUse">
+    <rect width="2213" height="568" fill="#ffffff"/>
+    <rect x="333.9" y="91.0" width="73.2" height="19.0" fill="#000000"/>
+    <rect x="721.0" y="91.0" width="99.0" height="19.0" fill="#000000"/>
+    <rect x="1121.0" y="91.0" width="99.0" height="19.0" fill="#000000"/>
+    <rect x="1531.8" y="91.0" width="77.4" height="19.0" fill="#000000"/>
+    <rect x="333.9" y="267.0" width="73.2" height="19.0" fill="#000000"/>
+    <rect x="721.0" y="267.0" width="99.0" height="19.0" fill="#000000"/>
+    <rect x="1121.0" y="267.0" width="99.0" height="19.0" fill="#000000"/>
+    <rect x="1533.9" y="267.0" width="73.2" height="19.0" fill="#000000"/>
+    <rect x="333.9" y="443.0" width="73.2" height="19.0" fill="#000000"/>
+    <rect x="721.0" y="443.0" width="99.0" height="19.0" fill="#000000"/>
+    <rect x="1121.0" y="443.0" width="99.0" height="19.0" fill="#000000"/>
+    <rect x="1526.4" y="443.0" width="88.2" height="19.0" fill="#000000"/>
+  </mask>
+  <path id="edge_s0l_to_s0n" d="M 293.0,116.0 L 448.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s0n_to_s0s" d="M 693.0,116.0 L 848.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s0s_to_s0r" d="M 1093.0,116.0 L 1248.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s0r_to_s0e" d="M 1493.0,116.0 L 1648.0,116.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s1l_to_s1n" d="M 293.0,292.0 L 448.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s1n_to_s1s" d="M 693.0,292.0 L 848.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s1s_to_s1r" d="M 1093.0,292.0 L 1248.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s1r_to_s1e" d="M 1493.0,292.0 L 1648.0,292.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s2l_to_s2n" d="M 293.0,468.0 L 448.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s2n_to_s2s" d="M 693.0,468.0 L 848.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s2s_to_s2r" d="M 1093.0,468.0 L 1248.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <path id="edge_s2r_to_s2e" d="M 1493.0,468.0 L 1648.0,468.0" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#ah-thin)" mask="url(#edge-label-clearance)"/>
+  <text x="370.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">cfg / credit</text>
+  <text x="770.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">packet to/from</text>
+  <text x="1170.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">packet to/from</text>
+  <text x="1570.5" y="105.8" text-anchor="middle" font-size="15" fill="#1f2937">layer in/out</text>
+  <text x="370.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">cfg / credit</text>
+  <text x="770.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">packet to/from</text>
+  <text x="1170.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">packet to/from</text>
+  <text x="1570.5" y="281.8" text-anchor="middle" font-size="15" fill="#1f2937">cfg / credit</text>
+  <text x="370.5" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">cfg / credit</text>
+  <text x="770.5" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">packet to/from</text>
+  <text x="1170.5" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">packet to/from</text>
+  <text x="1570.5" y="457.8" text-anchor="middle" font-size="15" fill="#1f2937">serial TX/RX</text>
+  <rect id="legend_card" x="1957" y="46" width="240" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+  <text x="2077" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937" letter-spacing="0.4">Clock domains</text>
+  <rect x="1971" y="86" width="22" height="14" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.2" rx="2"/>
+  <text x="2003" y="98" font-size="13" fill="#1f2937">sbClk</text>
+</svg>
