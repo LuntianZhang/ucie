@@ -85,3 +85,7 @@ generatedVerilog/
 
 # Windows download metadata
 *:Zone.Identifier
+
+# Local workspace and source archive
+/ucie.code-workspace
+/scala/src/uciedigital/d2dadapter.zip

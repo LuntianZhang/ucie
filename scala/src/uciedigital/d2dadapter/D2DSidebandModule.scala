@@ -5,19 +5,20 @@ import edu.berkeley.cs.uciedigital.sideband._
 import edu.berkeley.cs.uciedigital.interfaces._
 
 object D2DSidebandConstant {
+  // 本地能力通告固定置位 RAW 模式（位 0）、Streaming（位 4）和启用 Stack 0（位 7）。
   val ADV_CAP_MESSAGE_DATA =
-    "b0000000000000000000000000000000000000000000000000000000010010001".U // Raw mod [0], streaming [4], Stack0_Enable [7]
+    "b0000000000000000000000000000000000000000000000000000000010010001".U
 }
 
 class D2DSidebandModuleIO() extends Bundle {
-  // interface to link management controller
+  // 与 AdapterSM 交换 6 位链路管理操作码。
   val rcv = Output(
     UInt(D2DAdapterSignalSize.SIDEBAND_MESSAGE_OP_WIDTH)
-  ) // sideband requested signals
+  ) // 接收到的对端操作码，送往 AdapterSM。
   val snt = Input(
     UInt(D2DAdapterSignalSize.SIDEBAND_MESSAGE_OP_WIDTH)
-  ) // tell sideband module to send request of state change
-  val rdy = Output(Bool()) // sideband can consume the op in sideband_snt.
+  ) // AdapterSM 请求发送的操作码。
+  val rdy = Output(Bool()) // 当前操作码对应的消息本拍已被边带通道接收。
 }
 
 class D2DSidebandModule(val fdiParams: FdiParams, val sbParams: SidebandParams)
@@ -25,6 +26,7 @@ class D2DSidebandModule(val fdiParams: FdiParams, val sbParams: SidebandParams)
   val io = IO(new Bundle {
     val sb = new D2DSidebandModuleIO()
     val regs = new AdapterSidebandStatusIO()
+    // RDI 边带口接 LogicalPhy。Cfg 携带数据，CfgVld 标记有效，CfgCrd 反向归还发送额度。
     val rdi = new Bundle {
       val plCfg = Input(UInt(fdiParams.ncWidth.W))
       val plCfgVld = Input(Bool())
@@ -33,6 +35,7 @@ class D2DSidebandModule(val fdiParams: FdiParams, val sbParams: SidebandParams)
       val lpCfgVld = Output(Bool())
       val lpCfgCrd = Output(Bool())
     }
+    // FDI 边带口接 ProtocolLayer，配置数据和额度的方向与 RDI 侧相反。
     val fdi = new Bundle {
       val plCfg = Output(UInt(fdiParams.ncWidth.W))
       val plCfgVld = Output(Bool())
@@ -43,9 +46,8 @@ class D2DSidebandModule(val fdiParams: FdiParams, val sbParams: SidebandParams)
     }
   })
 
-  // This channel already contains the FDI-side node, RDI-side node, and the
-  // D2D-layer switch. The local sideband bridge should connect through the
-  // channel's layer port rather than instantiating extra nodes or switches.
+  // 通道内部已有 FDI 节点、RDI 节点和 D2D 层交换模块。
+  // Adapter 自己的链路管理消息统一从通道的 layer 端口收发。
   val sidebandChannel = Module(
     new D2DSidebandChannel(
       sbMsgWidth = sbParams.sbNodeMsgWidth,
@@ -56,7 +58,7 @@ class D2DSidebandModule(val fdiParams: FdiParams, val sbParams: SidebandParams)
     )
   )
 
-  // FDI Sideband
+  // FDI 边带接线：协议层发来的 lpCfg 进入通道，通道通过 plCfg 把消息送回协议层。
   sidebandChannel.io.fdi.in.bits := io.fdi.lpCfg
   sidebandChannel.io.fdi.in.valid := io.fdi.lpCfgVld
   io.fdi.lpCfgCrd := sidebandChannel.io.fdi.rxCreditReturn
@@ -65,7 +67,7 @@ class D2DSidebandModule(val fdiParams: FdiParams, val sbParams: SidebandParams)
   io.fdi.plCfgVld := sidebandChannel.io.fdi.out.valid
   sidebandChannel.io.fdi.txCreditReturn := io.fdi.plCfgCrd
 
-  // RDI Sideband
+  // RDI 边带接线：LogicalPhy 发来的 plCfg 进入通道，通道通过 lpCfg 给 LogicalPhy 送消息。
   sidebandChannel.io.rdi.in.bits := io.rdi.plCfg
   sidebandChannel.io.rdi.in.valid := io.rdi.plCfgVld
   io.rdi.lpCfgCrd := sidebandChannel.io.rdi.rxCreditReturn
@@ -74,6 +76,7 @@ class D2DSidebandModule(val fdiParams: FdiParams, val sbParams: SidebandParams)
   io.rdi.lpCfgVld := sidebandChannel.io.rdi.out.valid
   sidebandChannel.io.rdi.txCreditReturn := io.rdi.plCfgCrd
 
+  // 默认没有有效的本地发送消息，实际报文由下面的操作码分支填入。
   val sbTxMsg = WireDefault(
     SBMsgCreate(
       base = SBM.NOP_CRD,
@@ -84,21 +87,23 @@ class D2DSidebandModule(val fdiParams: FdiParams, val sbParams: SidebandParams)
   )
   val sbTxValid = WireDefault(false.B)
 
-  // D2D/link-management -> sideband channel
+  // AdapterSM -> 边带通道。valid 和 ready 同时为高时，状态机才记下这条消息已交给通道。
   sidebandChannel.io.layer.in.bits := sbTxMsg
   sidebandChannel.io.layer.in.valid := sbTxValid
   io.sb.rdy := sbTxValid && sidebandChannel.io.layer.in.ready
 
+  // 汇总到寄存器接口。路由错误来自 FDI、Adapter 本层和 RDI 三个入口。
   io.regs.parityErr := sidebandChannel.io.layer.status.sbParityErr
   io.regs.rxQueuesFull := sidebandChannel.io.layer.status.rxPriorityQueuesFull
   io.regs.invalidRoute := sidebandChannel.io.layer.status.invalidRouteUpper ||
     sidebandChannel.io.layer.status.invalidRouteCurr ||
     sidebandChannel.io.layer.status.invalidRouteLower
 
-  // sideband channel -> D2D/link-management
+  // 边带通道 -> AdapterSM。本地接收口始终就绪，默认操作码为 NOP。
   sidebandChannel.io.layer.out.ready := true.B
   io.sb.rcv := SideBandMessage.NOP
 
+  // 收到匹配的消息才置位状态。能力数据取消息高 64 位，寄存器侧只在 valid 时采样。
   io.regs.errMsgFatal := false.B
   io.regs.errMsgNonFatal := false.B
   io.regs.errMsgCorrectable := false.B
@@ -123,6 +128,7 @@ class D2DSidebandModule(val fdiParams: FdiParams, val sbParams: SidebandParams)
       SBM.ADVCAP_ADAPTER
     )
 
+    // 链路管理消息在这里转换为内部操作码，供 AdapterSM 判断对端请求或响应。
     when(
       SBMsgCompare(
         sidebandChannel.io.layer.out.bits,
@@ -207,6 +213,7 @@ class D2DSidebandModule(val fdiParams: FdiParams, val sbParams: SidebandParams)
     }
   }
 
+  // 将内部操作码打包成发往对端 D2D 的消息。能力通告额外携带固定的能力数据。
   when(io.sb.snt =/= SideBandMessage.NOP) {
     when(io.sb.snt === SideBandMessage.REQ_ACTIVE) {
       sbTxMsg := SBMsgCreate(

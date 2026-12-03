@@ -85,6 +85,7 @@ $RECYCLE.BIN/
 # End of https://www.toptal.com/developers/gitignore/api/scala,macos,linux,windows
 .metals/
 .bsp/
+.bloop/
 build/
 target/
 project/metals.sbt
