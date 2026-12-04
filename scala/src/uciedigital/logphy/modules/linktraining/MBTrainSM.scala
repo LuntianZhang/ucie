@@ -36,6 +36,7 @@ object MBTrainSubstate extends ChiselEnum {
 // ============================================================================
 // Modules
 // ============================================================================
+// 用同一 die 的 Requester 和 Responder 各自的 ready 同步主训练阶段。
 class MBTrainSM(afeParams: AfeParams, sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     // IN
@@ -144,6 +145,7 @@ class MBTrainSM(afeParams: AfeParams, sbParams: SidebandParams) extends Module {
   io.trainingCtrl.remoteRxSweepResults := responder.io.remoteRxSweepResults
 }
 
+// Requester 选择本端测试、速率和退出路径，并与对端交换旁带请求。
 class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
     extends Module {
   val io = IO(new Bundle {
@@ -322,6 +324,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
   // MBTrain.SPEEDIDLE registers/wires
   val fromDataVref = RegInit(false.B)
   val fromLinkspeed = RegInit(false.B)
+  // 保存最近请求的速率，等切换到该速率且 PLL 锁定后才记为完成。
   val currFreqSel = RegInit(SpeedMode.speed4)
   val speedChanged = RegInit(false.B)
   val isCurrFreqGreaterThan32 = Wire(Bool())
@@ -390,6 +393,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
   val widthDegradeFromAllToLower = Wire(Bool())
   val widthDegradeFromAllToUpper = Wire(Bool())
   val laneRepairDegradeCondSel = Wire(UInt(5.W))
+  // LINKSPEED 的点测给出逐 lane 通过位。故障分组决定能否缩窄链路。
   val linkOpsResults = RegInit(VecInit(Seq.fill(afeParams.mbLanes)(0.U(1.W))))
   val linkOpsResultsValid = RegInit(false.B)
 
@@ -534,6 +538,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
 
   // State Machine
   switch(currentState) {
+    // 进入 valid 参考电压训练阶段，可选点测或扫宽由训练控制接口提出。
     is(MBTrainState.sVALVREF) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -640,6 +645,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 进入 data 参考电压训练阶段，结束后准备换速。
     is(MBTrainState.sDATAVREF) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -734,6 +740,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 初训设置协商速率，降速路径请求下一级速率并等待 PLL 确认。
     is(MBTrainState.sSPEEDIDLE) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -791,6 +798,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 等 TX 自校准完成，补齐双方的 Done 交换后继续。
     is(MBTrainState.sTXSELFCAL) {
       // MB transmitters remain tristated and MB receivers are permitted to be disabled (default)
       // Tx Self Calibration is done by the PhyLaneTrainer module
@@ -811,6 +819,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         mbTrainTxSelfCalDoneReg := false.B // Reset for possible next iteration
       }
     }
+    // 通知对端发送校准图样。高于 32 GT/s 的专用校准分支报告错误。
     is(MBTrainState.sRXCLKCAL) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -868,6 +877,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 进入 valid 采样时序的训练阶段，开放 TX 发起的测试接口。
     is(MBTrainState.sVALTRAINCENTER) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -960,6 +970,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 进入 valid 参考电压阶段，开放 RX 发起的测试接口。
     is(MBTrainState.sVALTRAINVREF) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -1052,6 +1063,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 进入第一轮 data 采样时序训练，由 TX 发起测试。
     is(MBTrainState.sDATATRAINCENTER1) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -1144,6 +1156,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 进入 data 参考电压训练，由 RX 发起测试。
     is(MBTrainState.sDATATRAINVREF) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -1241,6 +1254,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 进入接收 deskew 阶段，包含高于 32 GT/s 的专用分支和 RX 测试接口。
     is(MBTrainState.sRXDESKEW) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -1343,6 +1357,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 进入第二轮 data 时序训练，完成后交给 LINKSPEED 做验收。
     is(MBTrainState.sDATATRAINCENTER2) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -1435,6 +1450,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 主动运行 LFSR 点测。结果和对端消息共同决定成功退出、降宽、降速或再次重训。
     is(MBTrainState.sLINKSPEED) {
       io.mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
       io.mbLaneCtrlIo.txClkEn := true.B
@@ -1660,6 +1676,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 交换可继续使用的 lane 组，更新功能编码后重新进入 TXSELFCAL。
     is(MBTrainState.sREPAIR) {
       switch(substateReg) {
         is(MBTrainSubstate.s0) { // INIT
@@ -1753,6 +1770,7 @@ class MBTrainRequester(afeParams: AfeParams, sbParams: SidebandParams)
   }
 }
 
+// Responder 回复对端各阶段消息，在 RXCLKCAL 期间控制本端发送校准图样。
 class MBTrainResponder(afeParams: AfeParams, sbParams: SidebandParams)
     extends Module {
   val io = IO(new Bundle {
@@ -1870,6 +1888,7 @@ class MBTrainResponder(afeParams: AfeParams, sbParams: SidebandParams)
   io.rxEyeSweepRespIntfIo.patternType := PatternSelect.LFSR
 
   // MBTrain.RXCLKCAL registers/wires
+  // 对端进入 RXCLKCAL 后，本端发送前向时钟和 track 图样供它采样。
   val rxClkCalSendFwClkPattern = RegInit(false.B)
   val rxClkCalSendTrkPattern = RegInit(false.B)
 

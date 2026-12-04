@@ -25,6 +25,7 @@ object RDIStateMachineHelpers {
   }
 }
 
+// 保存 Adapter 看到的 RDI 状态，Requester 和 Responder 分别处理本端请求和远端请求。
 class RDIStateMachine(sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     val rdi = new Bundle {
@@ -41,6 +42,7 @@ class RDIStateMachine(sbParams: SidebandParams) extends Module {
   import RDIStateMachineHelpers._
 
   val currentState = RegInit(RDIState.reset)
+  // RDI 处于 Reset 时记录是否看到过 NOP，作为从 Reset 请求 Active 的前置条件。
   val resetReqObserved = RegInit(false.B)
 
   when(currentState === RDIState.reset) {
@@ -71,6 +73,7 @@ class RDIStateMachine(sbParams: SidebandParams) extends Module {
     currentState := RDIState.active
   }
 
+  // 两端交换可以同时完成。若同拍提交，断言检查双方选择了相同的目标状态。
   when(responder.io.transitionDone && requester.io.transitionDone) {
     assert(
       responder.io.targetState === requester.io.targetState,
@@ -92,6 +95,7 @@ class RDIStateMachine(sbParams: SidebandParams) extends Module {
   io.sidebandBusy := requester.io.busy || responder.io.busy
 }
 
+// 根据当前状态、本端状态请求或训练超时选择 LinkMgmt 请求和目标状态。
 class RDIStateMachineRequester(sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     val currentState = Input(RDIState())
@@ -138,6 +142,7 @@ class RDIStateMachineRequester(sbParams: SidebandParams) extends Module {
   val startTransition = WireDefault(false.B)
 
   switch(io.currentState) {
+    // 从 Reset 启动 Active 交换要先看到 NOP，并满足控制器给出的唤醒和时钟条件。
     is(RDIState.reset) {
       when(io.trainingTimeout) {
         startTransition := true.B
@@ -309,6 +314,7 @@ class RDIStateMachineRequester(sbParams: SidebandParams) extends Module {
         substateReg := Substate.sExchange
       }
     }
+    // 保持当前正在进行的交换，收到匹配响应后才向外层提交目标状态。
     is(Substate.sExchange) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := txPattern
@@ -325,6 +331,7 @@ class RDIStateMachineRequester(sbParams: SidebandParams) extends Module {
   }
 }
 
+// 解码对端 LinkMgmt 请求，先保存目标，等响应送出再向外层提交状态。
 class RDIStateMachineResponder(sbParams: SidebandParams) extends Module {
   import RDIStateMachineHelpers._
 
@@ -384,6 +391,7 @@ class RDIStateMachineResponder(sbParams: SidebandParams) extends Module {
   val rxIsReqDisabled =
     SBMsgCompare(io.sbLaneIo.rx.bits.data, SBM.LINKMGMT_RDI_REQ_DISABLE)
 
+  // Reset 下可先接住对端 Active 请求，等本端启动条件满足才向对端确认。
   val canAcceptActiveFromReset =
     (io.currentState === RDIState.reset) &&
       io.resetReqObserved &&
@@ -490,6 +498,7 @@ class RDIStateMachineResponder(sbParams: SidebandParams) extends Module {
         }
       }
     }
+    // 发送侧 msgSent 表示响应已经被旁带接口接收，此时可以提交状态。
     is(Substate.sRespond) {
       sbMsgExchanger.io.req.valid := canSendResponse
       sbMsgExchanger.io.req.bits := rspPattern

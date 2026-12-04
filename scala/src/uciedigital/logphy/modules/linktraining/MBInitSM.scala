@@ -35,6 +35,7 @@ object MBInitSubstate extends ChiselEnum {
 // ============================================================================
 // Modules
 // ============================================================================
+// Requester 发起本端测试，Responder 回复对端测试。两个方向都做完才上报 MBINIT 完成。
 class MBInitSM(afeParams: AfeParams, sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     // IN
@@ -105,6 +106,7 @@ class MBInitSM(afeParams: AfeParams, sbParams: SidebandParams) extends Module {
   val localNegotiatedMaxDataRate = RegInit(0.U(4.W))
   val localNegotiatedParamsValid = RegInit(false.B)
 
+  // 根据对端的参数请求计算本端回复。功能位和速率字段按当前 RTL 的按位与逻辑求交。
   when(remoteSettingsValid) {
     localNegotiatedTxAdjRuntime := remoteTxAdjRuntime & io.localPhySettings.bits.txAdjRuntime
     localNegotiatedSbFeatExt := remoteSbFeatExt & io.localPhySettings.bits.sbFeatExt
@@ -132,6 +134,7 @@ class MBInitSM(afeParams: AfeParams, sbParams: SidebandParams) extends Module {
     remoteNegotiatedMaxDataRate := requester.io.phyParams.remotePhySettings.bits.maxDataRate
     remoteNegotiatedParamsValid := true.B
   }
+  // 将本端计算值和对端的回复比较。两份结果均有效时，才据此宣布参数通过或报错。
   val interoperableParamsComparison = Wire(Bool())
   val interoperableParamsFound = Wire(Bool())
   val interoperableParamsErrorFlag = Wire(Bool())
@@ -148,6 +151,7 @@ class MBInitSM(afeParams: AfeParams, sbParams: SidebandParams) extends Module {
   interoperableParamsErrorFlag := !interoperableParamsComparison &&
     remoteNegotiatedParamsValid && localNegotiatedParamsValid
 
+  // 任一端有效地声明 x8 后，后续宽度选择按 8 lane 分组解释。
   val interpretBy8Lane = Wire(Bool())
   interpretBy8Lane := (io.localPhySettings.bits.ucieSx8 & io.localPhySettings.valid) |
     (remoteUcieSx8 & remoteSettingsValid)
@@ -212,6 +216,7 @@ class MBInitSM(afeParams: AfeParams, sbParams: SidebandParams) extends Module {
   io.negotiatedPhySettings.bits.moduleId := remoteModuleId
 }
 
+// Requester 先交换配置，再主导 Valid、lane 方向和 Data 测试。
 class MBInitRequester(afeParams: AfeParams, sbParams: SidebandParams)
     extends Module {
   val io = IO(new Bundle {
@@ -387,6 +392,7 @@ class MBInitRequester(afeParams: AfeParams, sbParams: SidebandParams)
   io.applyLaneReversal := applyReversalMbTxReg
 
   // MBINIT.RepairMB registers/wires
+  // 记录本端发送侧可以保留的 lane 组，降宽时将对应编码通知对端。
   val localTxFunctionalLanesReg = RegInit(
     "b011".U(3.W)
   ) // Default code all lanes are functional
@@ -530,6 +536,7 @@ class MBInitRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 等本端 mbInitCalDone 后发 CAL Done。当前完成交换后直接去 REPAIRVAL。
     is(MBInitState.sCAL) {
       // mb transmitters remain tristated, and mb receivers are permitted to be disabled (default)
 
@@ -550,6 +557,7 @@ class MBInitRequester(afeParams: AfeParams, sbParams: SidebandParams)
         nextState := MBInitState.sREPAIRVAL
       }
     }
+    // 保留时钟和 track 图样检测的分支。当前 CAL 的正常出口跳过这一状态。
     is(MBInitState.sREPAIRCLK) {
       io.mbLaneCtrlIo.txClkEn := true.B
       io.mbLaneCtrlIo.txValidEn := true.B
@@ -619,6 +627,7 @@ class MBInitRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 发送 valid 训练图样，向对端查询检测结果。
     is(MBInitState.sREPAIRVAL) {
       // TODO:
       //  -- center the clock phase at the center of data UI; info from the calibration
@@ -693,6 +702,7 @@ class MBInitRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 发送逐 lane ID 图样，根据远端返回值判断 data lane 是否需要翻转。
     is(MBInitState.sREVERSALMB) {
       // TODO:
       //  -- center the clock phase at the center of data UI; info from the calibration
@@ -789,6 +799,7 @@ class MBInitRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 用点测定位可用 lane 组，必要时缩窄链路，再交换完成确认。
     is(MBInitState.sREPAIRMB) {
       // TODO:
       //  -- center the clock phase at the center of data UI; info from the calibration
@@ -923,6 +934,7 @@ class MBInitRequester(afeParams: AfeParams, sbParams: SidebandParams)
   }
 }
 
+// Responder 等待对端的旁带请求，调用 reader 检查对端发来的图样并回传结果。
 class MBInitResponder(afeParams: AfeParams, sbParams: SidebandParams)
     extends Module {
   val io = IO(new Bundle {
@@ -1067,6 +1079,7 @@ class MBInitResponder(afeParams: AfeParams, sbParams: SidebandParams)
   )
 
   // MBINIT.ReversalMb wires
+  // 把逐 lane 通过位装入报文数据域，让对端判断其发送方向。
   val mbReversalMbResult = Wire(UInt(64.W))
   mbReversalMbResult := Cat(
     0.U((64 - afeParams.mbLanes).W),
@@ -1074,6 +1087,7 @@ class MBInitResponder(afeParams: AfeParams, sbParams: SidebandParams)
   )
 
   // MBINIT.RepairMB registers/wires
+  // 对端选择的 TX 组决定本端 RX 的 lane map，通过 rxWidthChanged 输出。
   val currRemoteTxFunctionalLanes = RegInit(
     "b011".U(3.W)
   ) // Default code all lanes are functional

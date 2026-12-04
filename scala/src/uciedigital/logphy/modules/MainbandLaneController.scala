@@ -28,6 +28,7 @@ import edu.berkeley.cs.uciedigital.interfaces._
 import chisel3._
 import chisel3.util._
 
+// 把一个宽 RDI 字拆成 PHY 的多拍 lane 字，或把多拍 lane 字拼回一个 RDI 字。
 class MainbandLaneController(afeParams: AfeParams, rdiParams: RdiParams)
     extends Module {
   val io = IO(new Bundle {
@@ -110,6 +111,7 @@ class MainbandLaneController(afeParams: AfeParams, rdiParams: RdiParams)
     )
 
   // Lane maps and beat counts
+  // TX 用本端发送 lane 编码，RX 用对端发送 lane 编码。两个方向独立计算有效 lane 数和拍数。
   val txLaneMap = decodeLaneMap(io.ctrl.localTxFunctionalLanes)
   val rxLaneMap = decodeLaneMap(io.ctrl.localRxFunctionalLanes)
   val numTxActive = activeLanesForCode(io.ctrl.localTxFunctionalLanes)
@@ -135,6 +137,7 @@ class MainbandLaneController(afeParams: AfeParams, rdiParams: RdiParams)
   val txLastBeat = txBeatCtr === (numTxBeats - 1.U)
 
   // Accept a new RDI word only when idle and the PHY FIFO has space
+  // 空闲时，Adapter 同时给出 lpIrdy 和 lpValid，且 PHY ready，才接收新字并发送首拍。
   val txStart =
     !txBusy && io.rdi.tx.lpValid && io.rdi.tx.lpIrdy && io.mbLanes.tx.ready
 
@@ -155,6 +158,7 @@ class MainbandLaneController(afeParams: AfeParams, rdiParams: RdiParams)
   }
 
   // Use the incoming data on lpData, so that there's no latency by using the latched data
+  // 首拍直接取 lpData，后续拍读同一个 RDI 字的缓存。
   val txEffectiveData = Mux(txBusy, txDataReg, io.rdi.tx.lpData)
   val txDataBytes = VecInit(
     Seq.tabulate(nBytes)(i => txEffectiveData(i * 8 + 7, i * 8))
@@ -189,6 +193,7 @@ class MainbandLaneController(afeParams: AfeParams, rdiParams: RdiParams)
 
     // Mapping byte to the lane
     // Each `slot` carries the RDI byte at: txByteOffset  +  activePos  +  slot * numTxActive
+    // 先按有效 lane 的逻辑顺序填第一个字节槽，再填第二个。连续槽之间相隔一整组有效 lane。
     val slotBytes = Wire(Vec(bytesPerLane, UInt(8.W)))
     for (slot <- 0 until bytesPerLane) {
       val byteIdx = txByteOffset +& activePos +& (slot.U * numTxActive)
@@ -212,6 +217,7 @@ class MainbandLaneController(afeParams: AfeParams, rdiParams: RdiParams)
   val rxLastBeat = rxBeatCtr === (numRxBeats - 1.U)
   val rxFramed = io.mbLanes.rx.bits.valid === validFrame
   val rxIdle = io.mbLanes.rx.bits.valid === 0.U
+  // valid lane 完整匹配标准帧模式时，当前 PHY 字才计入业务接收。
   val rxAccepting = io.mbLanes.rx.valid && io.mbLanes.rx.ready && rxFramed
 
   when(rxAccepting) {
@@ -224,6 +230,7 @@ class MainbandLaneController(afeParams: AfeParams, rdiParams: RdiParams)
   val maxBytesPerBeat = nLanes * bytesPerLane
 
   // RX: unpack lanes into accumulator
+  // 最后一拍也填入组合输出，因此 plValid 拉高时包括当前拍和此前积累的字节。
   val currentRxData = WireDefault(rxDataAccum)
   val rxPosW = log2Ceil(nLanes + 1)
 
@@ -264,6 +271,7 @@ class MainbandLaneController(afeParams: AfeParams, rdiParams: RdiParams)
   io.ctrl.rxWordAccepted := rxAccepting
 
   // Valid-framing error detection
+  // 全零 valid 字是空闲。其余不符合标准帧的有效 PHY 字会置位帧错误，stickyError 保留到复位。
   val currentFramingError = io.mbLanes.rx.valid && !rxFramed && !rxIdle
   val stickyError = RegInit(false.B)
   when(currentFramingError) {

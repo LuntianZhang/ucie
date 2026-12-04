@@ -20,6 +20,7 @@ class RDIClkHsRequesterCtrlIO extends Bundle {
 }
 
 // Module
+// LogPHY 用 plClkReq 请求时钟，Adapter 用 lpClkAck 确认。
 class RDIClockHandshakeRequester() extends Module {
   val io = IO(new Bundle {
     val ctrl = new RDIClkHsRequesterCtrlIO()
@@ -47,6 +48,7 @@ class RDIClockHandshakeRequester() extends Module {
   // Treat the clock request as level-sensitive after the initial 4-phase handshake:
   // keep pl_clk_req asserted while clocks are still needed, then allow de-assertion
   // either when the caller explicitly releases or when the request level drops.
+  // 外层撤销时钟需求，或明确拉高 releaseReq，都可以结束保持。
   val releaseCondition = io.ctrl.releaseReq || !io.ctrl.startHandshake
 
   switch(currentState) {
@@ -55,6 +57,7 @@ class RDIClockHandshakeRequester() extends Module {
         nextState := State.sWAIT_ACK_ASSERT
       }
     }
+    // 请求拉高后等待 Adapter 确认。确认前需求消失时，可回到空闲。
     is(State.sWAIT_ACK_ASSERT) {
       io.rdi.plClkReq := true.B
       when(io.rdi.lpClkAck) {
@@ -63,6 +66,7 @@ class RDIClockHandshakeRequester() extends Module {
         nextState := State.sIDLE
       }
     }
+    // 确认到位后保持请求，同时通知外层当前时钟握手已满足。
     is(State.sACTIVE_HOLD) {
       assert(
         io.rdi.lpClkAck === true.B,
@@ -78,6 +82,7 @@ class RDIClockHandshakeRequester() extends Module {
         nextState := State.sWAIT_ACK_DEASSERT
       }
     }
+    // 先撤销请求，再等 Adapter 撤销确认，从而完成整个四阶段握手。
     is(State.sWAIT_ACK_DEASSERT) {
       // TODO: If D2D has a bug and lpClkAck just stays asserted then this will get stuck
       // Either make sure D2D implementation is watertight, or insert a timeout here.

@@ -11,6 +11,7 @@ package edu.berkeley.cs.uciedigital.logphy
 import edu.berkeley.cs.uciedigital.utils._
 import chisel3._
 
+// 给每根主带 lane 生成与序列化字等宽的伪随机序列，顶层把它用作扰码掩码或训练图样。
 class UcieLFSR(afeParams: AfeParams) extends Module {
   val io = IO(new Bundle {
     val increment = Input(Vec(afeParams.mbLanes, Bool()))
@@ -31,6 +32,7 @@ class UcieLFSR(afeParams: AfeParams) extends Module {
     0x1bb807
   )
 
+  // 种子按物理 lane 编号轮用 8 项列表。发送和接收是两个独立实例。
   val seeds =
     (for (i <- 0 until afeParams.mbLanes) yield laneSeeds(i % 8)).toList
 
@@ -44,6 +46,7 @@ class UcieLFSR(afeParams: AfeParams) extends Module {
       )
     )
   )
+  // 对每根 lane 各自连复位、推进和输出。什么时候推进由 LogicalPhy 决定。
   for (i <- 0 until lfsr.length) {
     lfsr(i).io.resetLfsr := io.resetLfsr(i)
     lfsr(i).io.increment := io.increment(i)

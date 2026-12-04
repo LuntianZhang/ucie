@@ -3,6 +3,7 @@ package edu.berkeley.cs.uciedigital.logphy
 import edu.berkeley.cs.uciedigital.sideband._
 import circt.stage.ChiselStage
 
+// 训练错误 Requester 和 Responder 都可单独展开，用来查旁带请求与响应。
 object MainTrainErrorRequester extends App {
   ChiselStage.emitSystemVerilogFile(
     new TrainErrorRequester(new SidebandParams()),
@@ -29,6 +30,7 @@ object MainTrainErrorResponder extends App {
   )
 }
 
+// 可展开完整重训握手，也可展开其中的 Requester 或 Responder。
 object MainPhyRetrainSidebandHandshake extends App {
   ChiselStage.emitSystemVerilogFile(
     new PhyRetrainSidebandHandshake(new SidebandParams()),
@@ -68,6 +70,7 @@ object MainPhyRetrainResponder extends App {
   )
 }
 
+// 点测的两个方向各有独立的 Requester 和 Responder 生成入口。
 object MainTxD2CPointTestRequester extends App {
   ChiselStage.emitSystemVerilogFile(
     new TxD2CPointTestRequester(new AfeParams, new SidebandParams),
@@ -120,6 +123,7 @@ object MainRxD2CPointTestResponder extends App {
   )
 }
 
+// 每种眼扫发起方向都有独立的 Requester 和 Responder RTL 入口。
 object MainTxD2CEyeWidthSweepRequester extends App {
   ChiselStage.emitSystemVerilogFile(
     new TxD2CEyeWidthSweepRequester(new AfeParams, new SidebandParams),
@@ -172,6 +176,7 @@ object MainRxD2CEyeWidthSweepResponder extends App {
   )
 }
 
+// 主带初始化可展开双向包装模块，也可独立展开本端请求侧和对端响应侧。
 object MainMBInitSM extends App {
   ChiselStage.emitSystemVerilogFile(
     new MBInitSM(new AfeParams(), new SidebandParams()),
@@ -211,6 +216,7 @@ object MainMBInitResponder extends App {
   )
 }
 
+// 展开完整训练状态机，使用默认主带与旁带参数以及 10 位重试字段。
 object MainLinkTrainingSM extends App {
   ChiselStage.emitSystemVerilogFile(
     new LinkTrainingSM(new SidebandParams(), new AfeParams(), retryW = 10),
@@ -224,6 +230,7 @@ object MainLinkTrainingSM extends App {
   )
 }
 
+// 可独立查看旁带初始化包装及两侧状态机。
 object MainSBInit extends App {
   ChiselStage.emitSystemVerilogFile(
     new SBInitSM(new SidebandParams, 8000000),
@@ -263,6 +270,7 @@ object MainSBInitResponder extends App {
   )
 }
 
+// 可独立查看主带训练包装及两侧状态机。
 object MainMBTrainSM extends App {
   ChiselStage.emitSystemVerilogFile(
     new MBTrainSM(new AfeParams(), new SidebandParams()),

@@ -12,6 +12,7 @@ import chisel3.layer.{Layer, LayerConfig, block}
 import chisel3.layers.Verification
 import chisel3.util._
 
+// 统筹物理链路从 RESET 到 ACTIVE 的过程。训练子模块负责各阶段的报文和图样操作。
 class LinkTrainingSM(
     sbParams: SidebandParams,
     afeParams: AfeParams,
@@ -118,6 +119,7 @@ class LinkTrainingSM(
   // ==============================================================================================
   // If operating frequency is 800 MHz and timeout at 8ms, timeout cycles is 6,400,000
   // log2ceil(6,400,000) == 23
+  // 同一个计数器用于 RESET 最短等待、训练超时和等待 TrainError 响应。状态切换或子阶段切换会重新计数。
   val timeoutCycles = (operatingFreq * timeoutMs).toInt
   val timeoutWidth = log2Ceil(timeoutCycles)
   val timeoutCounter = RegInit(0.U(timeoutWidth.W))
@@ -185,6 +187,7 @@ class LinkTrainingSM(
   // Training Retrigger Logic
   // ==============================================================================================
   val prevTrigger = RegInit(false.B)
+  // 记录本轮训练已经消耗的尝试次数。启动时锁存软件配置的上限，成功进入 ACTIVE 时结束本轮。
   val trainingRetryCounter = RegInit(0.U(retryAmtW.W))
   val autoRetrain = Wire(Bool())
   val retryCounterEn = Wire(Bool())
@@ -239,6 +242,7 @@ class LinkTrainingSM(
   remoteTriggerTraining := sbInitPatternCounter === 2.U
 
   // RDI triggered training
+  // RDI Reset 时观察 Adapter 把请求从 NOP 切到 Active。它与软件、对端图样触发共用启动入口。
   val rdiTriggerTrainingWire = Wire(Bool())
   val rdiTriggerTraining = RegInit(false.B)
   val prevRdiStateReq = RegInit(RDIStateReq.nop)
@@ -722,6 +726,7 @@ class LinkTrainingSM(
   // ==============================================================================================
   // Lane Repair Registers
   // ==============================================================================================
+  // 两个 lane 编码分别跟踪本端和对端的 TX。对端 TX 可用范围就是本端 RX 应接收的范围。
   val localTxFunctionalLanes = RegInit(
     "b011".U(3.W)
   ) // Which local TX data lanes to disable
@@ -733,6 +738,7 @@ class LinkTrainingSM(
   // Pattern Writer/Reader Arbitration
   // ==============================================================================================
   // Setup
+  // 初始化和各类链路测试共用 writer 与 reader。每种资源同一时间由一个使用者驱动请求。
   val patternWriterClients = Seq(
     (mbInitSM.io.usingPatternWriter, mbInitSM.io.patternWriterIo),
     (
@@ -990,6 +996,7 @@ class LinkTrainingSM(
     outOfSpareTxLanes && outOfSpareRxLanes
   )
 
+  // 根据运行时配置产生本端的三位重训编码，再与对端编码求出双方共同的出口。
   val localEncoding = WireInit(
     RetrainEncoding.TXSELFCAL
   ) // Default for Busy = 0b
@@ -1166,6 +1173,7 @@ class LinkTrainingSM(
     trainErrorResponder.io.remoteRequestingTrainError &&
     !trainErrorResponder.io.done
 
+  // 本端请求得到响应或等待超时后进入 TRAINERROR。收到对端请求也能触发进入。
   val transitionToTrainError = Wire(Bool())
   transitionToTrainError := (waitTrainErrorResp &&
     (trainErrorRequester.io.done || trainErrorHandshakeTimedout)) ||
@@ -1182,6 +1190,7 @@ class LinkTrainingSM(
   val succeededThisCycle = Wire(Bool())
   succeededThisCycle := (currentState === LTState.sLINKINIT) && (nextState === LTState.sACTIVE)
 
+  // 一次 TRAINERROR 返回 RESET 时消耗当前训练会话的一次尝试机会。
   retryCounterEn := (currentState === LTState.sTRAINERROR) &&
     (nextState === LTState.sRESET) &&
     trainingEpisodeActive
@@ -1283,6 +1292,7 @@ class LinkTrainingSM(
   io.sbLaneIo.rx.ready := sidebandClients.map(_.rx.ready).reduce(_ || _)
 
   // TX Arbitration
+  // 当前阶段的 requester、responder 和 TrainError 客户端共享旁带。接收时，各客户端用 ready 认领报文。
   val txArbiter = Module(
     new RRArbiter(chiselTypeOf(io.sbLaneIo.tx.bits), sidebandClients.length)
   )
@@ -1297,6 +1307,7 @@ class LinkTrainingSM(
   // State Machine
   // ==============================================================================================
   switch(currentState) {
+    // RESET 监听 RAW 图样，等电源、PLL 和最短等待条件满足后才允许启动。
     is(LTState.sRESET) {
       /*
       Default signals:
@@ -1332,6 +1343,7 @@ class LinkTrainingSM(
         nextState := LTState.sRESET
       }
     }
+    // 让旁带子状态机交换启动图样与完成报文，再进入主带初始化。
     is(LTState.sSBINIT) {
       // SBInit doesn't use mainband ctrl IO, so defaults are kept
       currentStateSpecific := LTSMState.sSBINIT
@@ -1346,6 +1358,7 @@ class LinkTrainingSM(
         nextState := LTState.sMBINIT
       }
     }
+    // 接通初始化所需的点测、lane 控制和旁带，把变更的 lane 编码更新到顶层寄存器。
     is(LTState.sMBINIT) {
       mbInitSM.io.fsmCtrl.start := !trainingTimedout && !mbInitSM.io.fsmCtrl.done
 
@@ -1395,6 +1408,7 @@ class LinkTrainingSM(
         nextState := LTState.sMBTRAIN
       }
     }
+    // 接通四类点测和眼扫接口。LINKSPEED 的出口决定前往 LINKINIT 或 PHYRETRAIN。
     is(LTState.sMBTRAIN) {
       mbTrainSM.io.fsmCtrl.start := !trainingTimedout && !mbTrainSM.io.fsmCtrl.done
 
@@ -1480,6 +1494,7 @@ class LinkTrainingSM(
         io.scramblerReset := true.B // Reset scrambler upon entering LinkInit
       }
     }
+    // 通知 RDI 控制器开始 Active 交换，收到 RDI Active 后开放业务主带。
     is(LTState.sLINKINIT) {
       // Mainband Track, Data, and Valid Transmitters are held low (defaults)
 
@@ -1492,6 +1507,7 @@ class LinkTrainingSM(
         nextState := LTState.sACTIVE
       }
     }
+    // 打开业务主带。RDI 重训状态或软件请求可转入 PHYRETRAIN。
     is(LTState.sACTIVE) {
       currentStateSpecific := LTSMState.sACTIVE
       mbLaneCtrlIo.txDataEn.foreach(_ := true.B)
@@ -1512,6 +1528,7 @@ class LinkTrainingSM(
       //   nextState := LTState.sL1_L2
       // }
     }
+    // 交换重训入口编码。双方的请求都应答后，将共同入口交给 MBTRAIN。
     is(LTState.sPHYRETRAIN) {
       // Mainband Track, Data, and Valid Transmitters are held low (defaults)
       currentStateSpecific := LTSMState.sPHYRETRAIN
@@ -1534,6 +1551,7 @@ class LinkTrainingSM(
         nextState := LTState.sTRAINERROR
       }
     }
+    // 需要回包时允许发送。随后冻结新包，等旁带排空后回 RESET。
     is(LTState.sTRAINERROR) {
       /*
       Default signals:
@@ -1557,6 +1575,7 @@ class LinkTrainingSM(
     }
   }
 
+  // 配置覆盖使能时，把外部参数交给四类测试 requester。图样长度仍由 PatternWriter 自己决定。
   when(io.linkOpParamOverride) {
     txPtReqIntf.linkTrainingParameters := io.linkTrainingParameters
     txEwReqIntf.linkTrainingParameters := io.linkTrainingParameters

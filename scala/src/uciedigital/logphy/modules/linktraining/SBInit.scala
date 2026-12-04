@@ -9,6 +9,7 @@ import edu.berkeley.cs.uciedigital.sideband._
 import chisel3._
 import chisel3.util._
 
+// 用 Requester 建立旁带传输，再让 Responder 响应对端的完成请求。两者都结束后才进入 MBINIT。
 class SBInitSM(sbParams: SidebandParams, timeoutMaxCycles: Int) extends Module {
   val io = IO(new Bundle {
     val fsmCtrl = new SubFsmControlIO()
@@ -45,6 +46,7 @@ class SBInitRequester(sbParams: SidebandParams, timeoutMaxCycles: Int)
     val outOfReset = Output(Bool())
   })
 
+  // 收到重复交替位序列后，再通过发送计数决定何时从 RAW 切换到 PACKET。
   val sbInitClkPattern =
     BigInt("5555555555555555", 16).U(64.W) // 0b0101_0101...0101
 
@@ -125,6 +127,7 @@ class SBInitRequester(sbParams: SidebandParams, timeoutMaxCycles: Int)
         }
       }
     }
+    // 在包模式交换 Out of Reset，确认对端已进入同一阶段。
     is(SBInitStateRequester.sOUT_OF_RESET) {
       // detect {SBINIT Out of Reset}
       io.sbLaneIo.rx.ready := true.B
@@ -150,6 +153,7 @@ class SBInitRequester(sbParams: SidebandParams, timeoutMaxCycles: Int)
         nextState := SBInitStateRequester.sSBINIT_DONE_MSG
       }
     }
+    // 发一条本端 Done Req，并等对应的 Done Resp。
     is(SBInitStateRequester.sSBINIT_DONE_MSG) {
       // send {SBINIT done req} once
       io.sbLaneIo.tx.valid := !msgSent
@@ -175,6 +179,7 @@ class SBInitRequester(sbParams: SidebandParams, timeoutMaxCycles: Int)
   }
 }
 
+// 接住启动阶段残留的 Out of Reset，收到对端 Done Req 后向对端确认。
 class SBInitResponder(sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     val start = Input(Bool())

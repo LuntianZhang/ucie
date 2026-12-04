@@ -26,6 +26,7 @@ class PatternWriterIO extends Bundle {
   }
 }
 
+// 接收一次图样请求，按 PHY 的序列化比把连续图样切成并行字，逐拍送给发送路径。
 class PatternWriter(afeParams: AfeParams) extends Module {
   val io = IO(new Bundle {
     val interfaceIo = new PatternWriterIO
@@ -157,6 +158,7 @@ class PatternWriter(afeParams: AfeParams) extends Module {
   // the 8-bit valid and forwarded-clock patterns). For all fields to stay
   // aligned off one shared counter, that counter must wrap at the LCM of the
   // fields' phase counts.
+  // data、valid 和时钟的图样周期可能不同。公共相位计数在所有图样都对齐的位置回绕。
   val clkRepairPhases = patternNumPhases(clkPatternWidth)
   val fwClkAndValidPhases =
     lcm(patternNumPhases(valTrainWidth), patternNumPhases(fwClkPatternWidth))
@@ -211,6 +213,7 @@ class PatternWriter(afeParams: AfeParams) extends Module {
       )
     )
 
+  // 一次只执行一个请求。PHY 实际接收后才推进相位和拍数，反压期间保持当前训练字。
   io.interfaceIo.req.ready := !inProgress
 
   // Accepting a request
@@ -246,6 +249,7 @@ class PatternWriter(afeParams: AfeParams) extends Module {
   io.mbTxLaneIo.bits := 0.U.asTypeOf(chiselTypeOf(io.mbTxLaneIo.bits))
   io.mbTxLaneIo.valid := inProgress
 
+  // 最后一个并行字握手的当拍报告 complete。LFSR 图样在新请求时复位，正常发送时按握手推进。
   io.interfaceIo.resp.complete := io.mbTxLaneIo.fire && (cycleCount === maxCycleCount)
 
   io.txLfsrCtrl.valid := inProgress && (patternTypeReg === PatternSelect.LFSR)
@@ -255,6 +259,7 @@ class PatternWriter(afeParams: AfeParams) extends Module {
     inProgress && (patternTypeReg === PatternSelect.LFSR) && io.mbTxLaneIo.fire &&
       (cycleCount =/= maxCycleCount)
 
+  // 不同测试写入不同 lane 字段。CLKREPAIR 用 clock 和 track，其余在 valid 上给出固定图样。
   switch(patternTypeReg) {
     is(PatternSelect.CLKREPAIR) {
       io.mbTxLaneIo.bits.clkP := clkRepairWord

@@ -28,6 +28,7 @@ class TxInitEyeWidthSweepRequesterInterfaceIO(afeParams: AfeParams)
   val patternType = Output(PatternSelect())
 }
 
+// 本端 TX 发图样，远端 RX 比较。每轮得到比较结果后，等待训练控制决定继续扫还是结束。
 class TxD2CEyeWidthSweepRequester(
     afeParams: AfeParams,
     sbParams: SidebandParams
@@ -133,6 +134,7 @@ class TxD2CEyeWidthSweepRequester(
   // State machine
   currentState := nextState
   switch(currentState) {
+    // 发送眼宽扫描开始请求，等对端回复后占用 writer。
     is(0.U) {
       resultValid := false.B
       when(io.start) {
@@ -159,6 +161,7 @@ class TxD2CEyeWidthSweepRequester(
         }
       }
     }
+    // 清除对端比较状态，然后发送当前测点的训练图样。
     is(1.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -177,6 +180,7 @@ class TxD2CEyeWidthSweepRequester(
         nextState := 2.U
       }
     }
+    // 取回远端比较结果。step 回到发图样状态，doneStepping 进入结束交换。
     is(2.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -204,6 +208,7 @@ class TxD2CEyeWidthSweepRequester(
         }
       }
     }
+    // Requester 发送眼宽扫描的 END 请求并等待回复。
     is(3.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -234,6 +239,7 @@ class TxInitEyeWidthSweepResponderInterfaceIO extends Bundle {
   val patternType = Output(PatternSelect())
 }
 
+// 远端发起时由本端 reader 比较图样，并经旁带回传当前测点结果。
 class TxD2CEyeWidthSweepResponder(
     afeParams: AfeParams,
     sbParams: SidebandParams
@@ -319,6 +325,7 @@ class TxD2CEyeWidthSweepResponder(
 
   currentState := nextState
   switch(currentState) {
+    // 接收扫描起始请求，并保存对端的比较设置。
     is(0.U) {
       when(io.start) {
         patternTypeReg := io.patternType
@@ -346,6 +353,7 @@ class TxD2CEyeWidthSweepResponder(
         }
       }
     }
+    // 让 reader 准备好再回清计数响应。
     is(1.U) {
       when(!gotLFSRClearReq) {
         sbMsgExchanger.io.rxRefBitPattern.valid := true.B
@@ -370,6 +378,7 @@ class TxD2CEyeWidthSweepResponder(
         nextState := 2.U
       }
     }
+    // 停止当前测点，将 reader 的比较结果发给对端。
     is(2.U) {
       assert(
         io.patternReaderIo.req.ready === false.B,
@@ -397,6 +406,7 @@ class TxD2CEyeWidthSweepResponder(
         nextState := 3.U
       }
     }
+    // 下一轮可从清计数继续。当前分支匹配的是点测的 END 请求编码。
     is(3.U) {
       when(io.sbLaneIo.rx.valid) {
         when(SBMsgCompare(io.sbLaneIo.rx.bits.data, SBM.LFSR_CLEAR_ERROR_REQ)) {
@@ -414,6 +424,7 @@ class TxD2CEyeWidthSweepResponder(
         }
       }
     }
+    // 当前结束应答使用点测的 END RESP 编码。
     is(4.U) {
       assert(
         io.patternReaderIo.req.ready === true.B,

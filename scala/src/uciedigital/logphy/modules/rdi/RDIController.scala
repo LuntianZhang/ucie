@@ -7,6 +7,7 @@ import chisel3.layer.{Layer, LayerConfig, block}
 import chisel3.layers.Verification
 import chisel3.util._
 
+// 把 LTSM 的训练状态、Adapter 的 RDI 请求和三类握手汇合起来，输出上层看到的 RDI 状态。
 class RDIController(sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     val rdi = new Bundle {
@@ -32,6 +33,7 @@ class RDIController(sbParams: SidebandParams) extends Module {
     val ungateClocks = Output(Bool())
   })
 
+  // Adapter 主动发唤醒请求，等 PHY 报告时钟稳定后再返回唤醒确认。
   val wakeResponder = Module(new RDIWakeHandshakeResponder())
   wakeResponder.io.rdi.lpWakeReq := io.rdi.lpWakeReq
   wakeResponder.io.ctrl.clocksUngatedAndStable := io.clocksUngatedAndStable
@@ -40,6 +42,7 @@ class RDIController(sbParams: SidebandParams) extends Module {
 
   val rdiStateMachine = Module(new RDIStateMachine(sbParams))
   val currentState = rdiStateMachine.io.rdi.plStateSts
+  // 物理训练到 LINKINIT 时，在 RDI 仍为 Reset 的情况下替换为 Active 请求。
   val shouldForceBringupActive = (currentState === RDIState.reset) &&
     (io.doRdiBringup || (io.ltsmState === LTState.sLINKINIT))
   val effectiveLpStateReq =
@@ -52,6 +55,7 @@ class RDIController(sbParams: SidebandParams) extends Module {
     currentStateIsResetOrPm && localStateTransitionRequested
   val activeLifetimeClockNeed =
     (io.ltsmState === LTState.sACTIVE) && rdiStateMachine.io.sidebandBusy
+  // 启动、训练重定心和旁带事务等条件会保持时钟请求，避免交互中途停钟。
   val keepClockRequested =
     io.doRdiBringup ||
       (io.ltsmState === LTState.sLINKINIT) ||
@@ -72,10 +76,12 @@ class RDIController(sbParams: SidebandParams) extends Module {
   val framingErrorInActive =
     (io.ltsmState === LTState.sACTIVE) && io.validFramingError
 
+  // 向 RDI 状态机提供进入 Active 所需的唤醒和时钟准备条件。
   val activeBringupReady =
     (wakeResponder.io.rdi.plWakeAck || !io.rdi.lpWakeReq) &&
       (clockRequester.io.ctrl.doneHandshake || io.rdi.lpClkAck || !keepClockRequested)
 
+  // ACTIVE 帧错误或部分 RDI 状态请求产生暂停需求，暂停握手单独维护。
   val holdUpperLayerStall =
     framingErrorInActive ||
       ((currentState === RDIState.active) &&
@@ -178,6 +184,7 @@ class RDIController(sbParams: SidebandParams) extends Module {
 
   io.sbLaneIo.rx.ready := requesterSbLane.rx.ready || responderSbLane.rx.ready
 
+  // Requester 和 Responder 都可发链路管理消息，用轮询仲裁共享一条 TX 路。
   val txArbiter = Module(new RRArbiter(chiselTypeOf(io.sbLaneIo.tx.bits), 2))
   txArbiter.io.in(0) <> requesterSbLane.tx
   txArbiter.io.in(1) <> responderSbLane.tx
@@ -186,6 +193,7 @@ class RDIController(sbParams: SidebandParams) extends Module {
   when(
     (io.ltsmState === LTState.sRESET) || (io.ltsmState === LTState.sTRAINERROR)
   ) {
+    // 物理 RESET 或 TRAINERROR 清掉主带存在标志，LINKINIT 或 ACTIVE 将其置位。
     inbandPresent := false.B
   }.elsewhen(
     (io.ltsmState === LTState.sLINKINIT) || (io.ltsmState === LTState.sACTIVE)

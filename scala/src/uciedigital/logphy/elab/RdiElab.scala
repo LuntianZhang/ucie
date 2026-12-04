@@ -3,6 +3,7 @@ package edu.berkeley.cs.uciedigital.logphy
 import edu.berkeley.cs.uciedigital.sideband._
 import circt.stage.ChiselStage
 
+// 单独展开 Adapter 唤醒应答模块。
 object MainRDIWakeHandshakeResponder extends App {
   ChiselStage.emitSystemVerilogFile(
     new RDIWakeHandshakeResponder(),
@@ -16,6 +17,7 @@ object MainRDIWakeHandshakeResponder extends App {
   )
 }
 
+// 单独展开 PHY 发起的 RDI 时钟握手。
 object MainRDIClockHandshakeRequester extends App {
   ChiselStage.emitSystemVerilogFile(
     new RDIClockHandshakeRequester(),
@@ -29,6 +31,7 @@ object MainRDIClockHandshakeRequester extends App {
   )
 }
 
+// 展开完整 RDI 控制器，包含状态机和各类握手。
 object MainRDIController extends App {
   ChiselStage.emitSystemVerilogFile(
     new RDIController(new SidebandParams()),
@@ -42,6 +45,7 @@ object MainRDIController extends App {
   )
 }
 
+// 单独展开 RDI 暂停握手。
 object MainRDIStallRequester extends App {
   ChiselStage.emitSystemVerilogFile(
     new RDIStallRequester(),
@@ -55,6 +59,7 @@ object MainRDIStallRequester extends App {
   )
 }
 
+// 可展开共享状态、Requester 和 Responder，也可单独生成后两者。
 object MainRDIStateMachine extends App {
   ChiselStage.emitSystemVerilogFile(
     new RDIStateMachine(new SidebandParams()),

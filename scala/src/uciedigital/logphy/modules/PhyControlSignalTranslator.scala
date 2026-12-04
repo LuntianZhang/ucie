@@ -35,6 +35,7 @@ import chisel3.util._
 //   val speed64 = Value(0x7.U(4.W))
 // }
 // ================================================================================================
+// 把数字侧按主带与旁带分组的控制信号，接到 PHY 侧的统一控制 Bundle。
 class PhyControlSignalTranslator(afeParams: AfeParams) extends Module {
   val io = IO(new Bundle {
     val fromDigital = new Bundle {
@@ -65,6 +66,7 @@ class PhyControlSignalTranslator(afeParams: AfeParams) extends Module {
     val toPhy = Output(new PhyControlToPhyIO(afeParams))
   })
 
+  // PLL 锁定、时钟稳定和 TX 自校准完成直接返回数字逻辑。
   io.toDigital := io.fromPhy
 
   io.toPhy.mbTxDataEn := io.fromDigital.mbCtrlIo.txDataEn
@@ -81,6 +83,7 @@ class PhyControlSignalTranslator(afeParams: AfeParams) extends Module {
   io.toPhy.sbRxDataEn := io.fromDigital.sbCtrlIo.rxDataEn
   io.toPhy.sbRxClkEn := io.fromDigital.sbCtrlIo.rxClkEn
 
+  // 速率、时钟相位和电气空闲与 lane 使能一起直接送往 PHY。
   io.toPhy.freqSel := io.fromDigital.freqSel
   io.toPhy.clockPhaseSelect := io.fromDigital.clockPhaseSelect
   io.toPhy.doElectricalIdleTx := io.fromDigital.doElectricalIdleTx

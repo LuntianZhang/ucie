@@ -13,6 +13,7 @@ object PhyRetrainState extends ChiselEnum {
   val sPHYRETRAIN_MSG, sDONE = Value
 }
 
+// 本端和对端都可能提出重训入口。Requester 和 Responder 同时处理两条方向相反的交换。
 class PhyRetrainSidebandHandshake(sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     // IN
@@ -54,6 +55,7 @@ class PhyRetrainSidebandHandshake(sbParams: SidebandParams) extends Module {
   io.done := requester.io.requesterRdy && responder.io.responderRdy
 }
 
+// 发出本端初始重训编码，收到对端响应后锁存它给出的结果。
 class PhyRetrainRequester(sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     // IN
@@ -140,6 +142,7 @@ class PhyRetrainRequester(sbParams: SidebandParams) extends Module {
   }
 }
 
+// 先收对端的初始编码，等 LTSM 给出有效解析结果后，才把共同入口填入回复。
 class PhyRetrainResponder(sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     // IN

@@ -65,6 +65,7 @@ class LogicalPhyAnalogIO(afeParams: AfeParams, sbParams: SidebandParams)
 // ============================================================================================
 // Module
 // ============================================================================================
+// LogPHY 位于 D2D Adapter 与 PHY 之间。RDI 给上层传数据和状态，analog 接 PHY 的主带、旁带和控制信号。
 class LogicalPhy(
     afeParams: AfeParams = new AfeParams(),
     sbParams: SidebandParams = new SidebandParams(),
@@ -82,6 +83,7 @@ class LogicalPhy(
     val analog = new LogicalPhyAnalogIO(afeParams, sbParams)
   })
 
+  // LTSM 决定训练阶段，RDI 控制器协调 Adapter 状态，主带控制器负责业务数据的拆拍和拼接。
   val ltsm = Module(
     new LinkTrainingSM(sbParams, afeParams, retryW)(sim)
   )
@@ -112,6 +114,7 @@ class LogicalPhy(
   // ============================================================================================
   // Control/status wiring
   // ============================================================================================
+  // 寄存器侧提供训练条件和软件请求，状态侧回报训练阶段、协商结果及两个方向的可用 lane。
   ltsm.io.pwrGood := io.ctrl.pwrGood
   ltsm.io.retryTrainingAmt := io.ctrl.retryTrainingAmt
   ltsm.io.localPhyParamSettings <> io.ctrl.localPhyParamSettings
@@ -141,6 +144,7 @@ class LogicalPhy(
   // ============================================================================================
   // RDI control and sideband cfg path
   // ============================================================================================
+  // 训练或重训期间向 Adapter 报告 PHY 正在调整。LINKINIT 单独通过 doRdiBringup 启动 RDI 状态交换。
   val phyInRecenter =
     (ltsm.io.ltState === LTState.sSBINIT) ||
       (ltsm.io.ltState === LTState.sMBINIT) ||
@@ -162,6 +166,7 @@ class LogicalPhy(
   ltsm.io.rdi.plStateSts := rdiController.io.rdi.plStateSts
   ltsm.io.rdi.lpStateReq := io.rdi.lpStateReq
 
+  // RDI 配置片段与 valid 同向传输，credit 沿反方向归还。本层训练报文走 layer 端口。
   logPhySidebandChannel.io.rdi.in.valid := io.rdi.lpCfgVld
   logPhySidebandChannel.io.rdi.in.bits := io.rdi.lpCfg
   logPhySidebandChannel.io.rdi.txCreditReturn := io.rdi.lpCfgCrd
@@ -173,6 +178,7 @@ class LogicalPhy(
   // ============================================================================================
   // Sideband packet arbitration
   // ============================================================================================
+  // 本层报文先经过一级队列，再由训练状态机和 RDI 控制器各自匹配。两边都不接收时，仍出队并记下错误。
   val sidebandRxQueue = Module(
     new Queue(UInt(sbParams.sbNodeMsgWidth.W), 1, pipe = true, flow = false)
   )
@@ -245,6 +251,7 @@ class LogicalPhy(
 
   sidebandRxQueue.io.deq.ready := sidebandRxReadyLtsm || sidebandRxReadyRdi || sidebandRxUnhandled
 
+  // 训练报文和 RDI 链路管理报文轮询仲裁，进入一级队列后再交给旁带通道。
   val sidebandTxArbiter = Module(
     new RRArbiter(UInt(sbParams.sbNodeMsgWidth.W), 2)
   )
@@ -262,6 +269,7 @@ class LogicalPhy(
   sidebandTxQueue.io.enq <> sidebandTxArbiter.io.out
   logPhySidebandChannel.io.layer.in <> sidebandTxQueue.io.deq
 
+  // 首次故障只锁存一次。未处理的 RX 报文和本层 TX 路由错误可以提供报文头。
   val firstFaultSeen = WireDefault(
     sidebandRxUnhandled ||
       logPhySidebandChannel.io.layer.status.invalidRouteCurr ||
@@ -313,6 +321,7 @@ class LogicalPhy(
   // ============================================================================================
   // PHY control translation
   // ============================================================================================
+  // 把 lane 使能、速率、电气空闲和软件相位设置接到 PHY，再把 PHY 状态送回数字侧。
   phyControlTranslator.io.fromDigital.mbCtrlIo.txDataEn := ltsm.io.mbCtrlIo.txDataEn
   phyControlTranslator.io.fromDigital.mbCtrlIo.txClkEn := ltsm.io.mbCtrlIo.txClkEn
   phyControlTranslator.io.fromDigital.mbCtrlIo.txValidEn := ltsm.io.mbCtrlIo.txValidEn
@@ -344,6 +353,7 @@ class LogicalPhy(
   patternWriter.io.txLfsrCtrl.pattern := scrambler.io.lfsrOutput
   patternReader.io.rxLfsrCtrl.pattern := descrambler.io.lfsrOutput
 
+  // 训练时由 pattern 模块控制 LFSR。业务阶段只在实际发送或接收有效 lane 字时推进，空闲拍跳过。
   val isActive = ltsm.io.ltState === LTState.sACTIVE
   val txTrainingLfsrActive = patternWriter.io.txLfsrCtrl.valid
   val txRuntimeIncrement =
@@ -385,6 +395,7 @@ class LogicalPhy(
   patternWriter.io.interfaceIo <> ltsm.io.patternWriterIo
   patternReader.io.interfaceIo <> ltsm.io.patternReaderIo
 
+  // 训练 reader 直接观察 PHY 的原始 lane 字，业务接收单独做解扰和 RDI 字节拼接。
   val rawRxLaneBits = Wire(
     new MainbandLanes(afeParams.mbLanes, afeParams.mbSerializerRatio)
   )
@@ -415,6 +426,7 @@ class LogicalPhy(
     afeParams.mbLanes
   )
 
+  // 逐 lane 对业务数据做异或扰码，屏蔽不可用 lane。时钟、valid 和 track 字段沿用主带控制器的值。
   val scrambledTxBits = Wire(
     chiselTypeOf(mainbandLaneController.io.mbLanes.tx.bits)
   )
@@ -453,6 +465,7 @@ class LogicalPhy(
 
   // In Streaming RAW mode, framing corruption in ACTIVE triggers pl_error and
   // the data path is stalled until retrain completes and LTSM returns to ACTIVE.
+  // ACTIVE 中的错误帧会触发 RDI 错误并锁住 plValid。主带的 validFramingError 自带粘滞状态。
   val plErrorPulse =
     isActive && mainbandLaneController.io.ctrl.validFramingError
   val suppressPlValidAfterError = RegInit(false.B)
@@ -476,6 +489,7 @@ class LogicalPhy(
     Seq.tabulate(afeParams.mbSerializerRatio)(i => fwClkNPattern(i % 8))
   ).asUInt
 
+  // RX 时钟校准的常量模式优先于 PatternWriter。只有 PatternWriter 接管发送时才把 PHY 的 ready 返给它。
   val rxClkCalOverride =
     ltsm.io.rxClkCalSendFwClkPattern && ltsm.io.rxClkCalSendTrkPattern
   val patternWriterSelectedForTx =
@@ -498,6 +512,7 @@ class LogicalPhy(
     new MainbandLanes(afeParams.mbLanes, afeParams.mbSerializerRatio)
   )
   selectedTxBits := 0.U.asTypeOf(chiselTypeOf(selectedTxBits))
+  // 先选出本拍要发送的模式或业务数据，再按训练结果翻转发送 data lane 的顺序。
   val reversedSelectedTxBits = Wire(chiselTypeOf(selectedTxBits))
   reversedSelectedTxBits := selectedTxBits
   for (lane <- 0 until afeParams.mbLanes) {
@@ -523,6 +538,7 @@ class LogicalPhy(
   idleTxBits.clkN := fwClkNBits
   idleTxBits.trk := fwClkPBits
 
+  // ACTIVE 空闲拍继续供时。训练拍由校准常量或 PatternWriter 驱动。
   when(isActive) {
     // Keep the lanes up between beats
     selectedTxBits := Mux(
@@ -555,6 +571,7 @@ class LogicalPhy(
   // ============================================================================================
   // RDI outputs
   // ============================================================================================
+  // 上报宽度由本端 TX lane map 决定。全宽编码结合协商得到的 x8 标志解释。
   val negotiatedBy8 =
     ltsm.io.negotiatedPhyParamSettings.valid &&
       ltsm.io.negotiatedPhyParamSettings.bits.ucieSx8.asBool
@@ -574,6 +591,7 @@ class LogicalPhy(
 
   // TODO: Allow plTrdy during the LinkError pl_stallreq/lp_stallack handshake
   // after checking the exact condition in the RDI handshake and signals section.
+  // 发送就绪由 RDI Active 门控，接收有效由 LTSM ACTIVE 和错误抑制门控。调试时要同时观察两套状态。
   io.rdi.plTrdy := Mux(
     rdiStateSts === RDIState.active,
     mainbandLaneController.io.rdi.tx.plTrdy,

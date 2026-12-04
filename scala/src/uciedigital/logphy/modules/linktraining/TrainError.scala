@@ -15,6 +15,7 @@ object TrainErrorState extends ChiselEnum {
   val sTRAINERROR_ENTRY_MSG, sDONE = Value
 }
 
+// 本端要求进入训练错误恢复时发 Entry Req，并等待对端的 Entry Resp。
 class TrainErrorRequester(sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     // IN
@@ -56,6 +57,7 @@ class TrainErrorRequester(sbParams: SidebandParams) extends Module {
   io.done := sbMsgExchanger.io.exchDone
 }
 
+// 侦听对端 Entry Req，先报告错误请求，再等本端允许发送 Entry Resp。
 class TrainErrorResponder(sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     // IN
@@ -92,6 +94,7 @@ class TrainErrorResponder(sbParams: SidebandParams) extends Module {
   sbMsgExchanger.io.clear := reset.asBool
   sbMsgExchanger.io.sbLaneIo <> io.sbLaneIo
 
+  // 收到请求的记录用来触发本端进入 TRAINERROR，回应时机由 sendResp 单独控制。
   io.remoteRequestingTrainError := sbMsgExchanger.io.msgReceived
 
   // Message exchange

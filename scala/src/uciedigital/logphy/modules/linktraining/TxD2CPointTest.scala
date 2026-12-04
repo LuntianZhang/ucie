@@ -24,6 +24,7 @@ class TxInitPtTestRequesterInterfaceIO(afeParams: AfeParams) extends Bundle {
   val patternType = Output(PatternSelect())
 }
 
+// 本端是发起方，也是训练图样发送端。对端 RX 比较图样，随后通过旁带把结果送回来。
 class TxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
     extends Module {
   val io = IO(new Bundle {
@@ -65,9 +66,11 @@ class TxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
     VecInit(Seq.fill(afeParams.mbLanes)(0.U(1.W)))
   )
   switch(comparisonModeReg) {
+    // 先让对端清计数并准备检测，再启动本端 writer。最后一拍送完后查询结果。
     is(1.U) { // Aggregate comparison
       txInitPtTestResults(0) := sbMsgExchanger.io.resp.bits(18)
     }
+    // 发送开始请求，报文携带比较模式、误差阈值等配置。
     is(0.U) { // Per-lane comparison
       switch(patternTypeReg) {
         is(PatternSelect.VALTRAIN) {
@@ -117,6 +120,7 @@ class TxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
 
   currentState := nextState
   switch(currentState) {
+    // 接收开始请求，保存对端的比较配置并响应。
     is(0.U) {
       resultValid := false.B
       when(io.start) {
@@ -141,6 +145,7 @@ class TxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 清计数请求到达时启动 reader，然后回复准备完成。
     is(1.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -159,6 +164,7 @@ class TxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
         nextState := 2.U
       }
     }
+    // 通过旁带查询并保存对端的比较结果。
     is(2.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -180,6 +186,7 @@ class TxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
         resultValid := false.B
       }
     }
+    // 交换结束消息，释放 writer 占用并报告 done。
     is(3.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -210,6 +217,7 @@ class TxInitPtTestResponderInterfaceIO extends Bundle {
   val patternType = Output(PatternSelect())
 }
 
+// Responder 代表本端 RX 接受对端 TX 的点测请求，通过共享 reader 检查收到的图样。
 class TxD2CPointTestResponder(afeParams: AfeParams, sbParams: SidebandParams)
     extends Module {
   val io = IO(new Bundle {
@@ -331,6 +339,7 @@ class TxD2CPointTestResponder(afeParams: AfeParams, sbParams: SidebandParams)
         nextState := 2.U
       }
     }
+    // 收到结果查询后结束检测，将 reader 的结果编码进响应。
     is(2.U) {
       assert(
         io.patternReaderIo.req.ready === false.B,
@@ -357,6 +366,7 @@ class TxD2CPointTestResponder(afeParams: AfeParams, sbParams: SidebandParams)
         nextState := 3.U
       }
     }
+    // 结束交换完成后释放 reader，占用信号回到空闲。
     is(3.U) {
       assert(
         io.patternReaderIo.req.ready === true.B,

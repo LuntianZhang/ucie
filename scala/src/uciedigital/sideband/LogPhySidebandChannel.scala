@@ -12,6 +12,7 @@ import circt.stage.ChiselStage
 import chisel3.util._
 import edu.berkeley.cs.uciedigital.utils.SkidBuffer
 
+// 旁带通道有三个端口。rdi 接 Adapter 的配置片段，layer 接 LogPHY 整包消息，link 接物理旁带。
 class LogPhySidebandChannel(
     sbMsgWidth: Int,
     sbLinkWidth: Int,
@@ -66,6 +67,7 @@ class LogPhySidebandChannel(
   val upperIds = Seq(0, 1) // Protocol(0) and D2D(1)
   val lowerIds = Seq() // No lower layers
 
+  // 接口节点处理 RDI 位宽和 credit，交换机按报文目的地路由，链路节点接物理旁带。
   val rdiIntfNode = Module(
     new SidebandInterfaceNode(sbMsgWidth, rdiNcWidth, numCredits, queueDepths)
   )
@@ -86,9 +88,11 @@ class LogPhySidebandChannel(
   // Only a word that is actually there can be RAW. With the queue empty its
   // bits are whatever entry it last held, and a stale RAW tag there would
   // steer the layer output to the link and stall the switch's own traffic.
+  // 只有已到达的链路字触发 RAW 路径选择。队列为空时跳过残留的 isRaw 标签。
   val rxIsRaw = linkNode.io.rxOut.valid && linkNode.io.rxOut.bits.isRaw
 
   // IOs for module
+  // RDI 配置有输入或输出活动时通知控制器维持时钟。旁带错误逐类送到 LogicalPhy。
   io.rdi.rxCreditReturn := rdiIntfNode.io.rxCreditReturn
   io.rdi.activity := io.rdi.in.valid || io.rdi.out.valid
   io.layer.status.sbParityErr := rdiIntfNode.io.sbParityErr || linkNode.io.err.sbParityErr
@@ -118,6 +122,7 @@ class LogPhySidebandChannel(
   switch.io.currLayer.from <> layerInBuffer.io.out
 
   // A RAW word has no header for the switch to route on, so it bypasses it.
+  // RAW 接收字直接送本层缓冲。PACKET 经过交换机，再按目标送上层或本层。
   switch.io.lowerLayer.from.valid := linkNode.io.rxOut.valid && !rxIsRaw
   switch.io.lowerLayer.from.bits := linkNode.io.rxOut.bits.data
 
@@ -133,6 +138,7 @@ class LogPhySidebandChannel(
   )
 
   // ready runs the other way, so it needs its own mux.
+  // ready 只返回当前被选中的数据路径，避免另一路误认为数据已经被取走。
   switch.io.currLayer.to.ready := layerOutBuffer.io.in.ready && !rxIsRaw
   linkNode.io.rxOut.ready := Mux(
     rxIsRaw,

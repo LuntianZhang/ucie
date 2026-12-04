@@ -33,6 +33,7 @@ class PatternReaderIO(numMbLanes: Int) extends Bundle {
   })
 }
 
+// 把 PHY 收到的训练字和参考图样对比，将每条 lane 的通过状态交回发起检测的状态机。
 class PatternReader(afeParams: AfeParams) extends Module {
   val io = IO(new Bundle {
     val interfaceIo = new PatternReaderIO(afeParams.mbLanes)
@@ -69,6 +70,7 @@ class PatternReader(afeParams: AfeParams) extends Module {
   // patternWidth bit iteration (a boundary can fall mid-word); marks the
   // segment holding an iter's final bit as the one that "closes" it. Returns
   // (loBit, hiBit, closesIteration) covering [0, serRatio); emits no hardware.
+  // 序列化字与训练图样的长度可能不同。先在生成 RTL 时算出一个字内的图样边界。
   def iterationSegments(
       patternWidth: Int,
       phase: Int
@@ -277,6 +279,7 @@ class PatternReader(afeParams: AfeParams) extends Module {
   // Count only while detecting.
   // Result is stable until the requester accepts it via resp.fire.
   // Per word rather than per clock, so the first word lands at phase 0.
+  // 只有检测阶段收到有效 PHY 字才推进图样相位，空档期间参考图样留在原位置。
   val counterEn = state === sDetect && io.mbRxValid
 
   io.interfaceIo.req.ready := state === sIdle
@@ -390,6 +393,7 @@ class PatternReader(afeParams: AfeParams) extends Module {
 
   // Valid lane needs to carry valtrain for every non-clock-repair pattern.
   // Used to detect if there is valid data on the data lanes.
+  // 非时钟修复图样用 valid lane 识别进来的训练字。LFSR 训练只在帧匹配时推进解扰序列。
   val validBad =
     (patternTypeReg =/= PatternSelect.CLKREPAIR) && (io.mbRxLaneIo.valid =/= valTrainRefPattern)
 
@@ -579,6 +583,7 @@ class PatternReader(afeParams: AfeParams) extends Module {
     }.otherwise {
       for (i <- 0 until afeParams.mbLanes) {
         // Error-count mode: sum mismatches, saturate preventing overflow.
+        // 误差计数累加实际不同的位数并饱和。越过阈值后该 lane 停止累加，测试结果维持失败。
         val errorSum = patternCounterReg(i) +& popCountPipe(i)
         val errorCount = Mux(
           errorSum(errCountWidth),
@@ -596,6 +601,7 @@ class PatternReader(afeParams: AfeParams) extends Module {
   // ==========================================================================
   // Outputs
   // ==========================================================================
+  // 检测结束后保持结果，直到调用方通过 resp.ready 取走。聚合模式读 aggregateStatus。
   io.interfaceIo.resp.bits.perLaneStatusBits.zipWithIndex.foreach {
     case (res, i) =>
       res := patternCompStatus(i)

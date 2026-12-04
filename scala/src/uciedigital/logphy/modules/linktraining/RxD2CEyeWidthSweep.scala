@@ -25,6 +25,7 @@ class RxInitEyeWidthSweepRequesterInterfaceIO(afeParams: AfeParams)
   val patternType = Output(PatternSelect())
 }
 
+// 本端 RX 发起眼宽扫描并提供比较结果。对端 TX 发送图样和推进测点。
 class RxD2CEyeWidthSweepRequester(
     afeParams: AfeParams,
     sbParams: SidebandParams
@@ -151,6 +152,7 @@ class RxD2CEyeWidthSweepRequester(
 
   currentState := nextState
   switch(currentState) {
+    // Requester 发送 RX 发起的眼宽扫描 START 请求。
     is(0.U) {
       resultValid := false.B
       when(io.start) {
@@ -178,6 +180,7 @@ class RxD2CEyeWidthSweepRequester(
         }
       }
     }
+    // 收到清计数请求后，让本端 reader 准备比较。
     is(1.U) {
       when(!gotLFSRClearReq) {
         sbMsgExchanger.io.rxRefBitPattern.valid := true.B
@@ -202,6 +205,7 @@ class RxD2CEyeWidthSweepRequester(
         nextState := 2.U
       }
     }
+    // 对端查询结果时停止 reader，再把本地比较值装进回应。
     is(2.U) {
       assert(
         io.patternReaderIo.req.ready === false.B,
@@ -233,6 +237,7 @@ class RxD2CEyeWidthSweepRequester(
         nextState := 3.U
       }
     }
+    // 若对端继续测则重新清计数，收到 Sweep Done 则进入结束握手。
     is(3.U) {
       when(io.sbLaneIo.rx.valid) {
         when(SBMsgCompare(io.sbLaneIo.rx.bits.data, SBM.LFSR_CLEAR_ERROR_REQ)) {
@@ -254,6 +259,7 @@ class RxD2CEyeWidthSweepRequester(
         }
       }
     }
+    // 发 RX 眼宽扫描 END 请求，收到回应后释放 reader。
     is(4.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -289,6 +295,7 @@ class RxInitEyeWidthSweepResponderInterfaceIO(afeParams: AfeParams)
   val patternType = Output(PatternSelect())
 }
 
+// 对端发起扫描时，本端占用 writer 发训练图样，接收结果后等待下一步。
 class RxD2CEyeWidthSweepResponder(
     afeParams: AfeParams,
     sbParams: SidebandParams
@@ -378,6 +385,7 @@ class RxD2CEyeWidthSweepResponder(
 
   currentState := nextState
   switch(currentState) {
+    // 当前 Responder 的 START 匹配和应答使用 TX 发起的眼扫编码。
     is(0.U) {
       when(io.start) {
         resultValid := false.B
@@ -405,6 +413,7 @@ class RxD2CEyeWidthSweepResponder(
         }
       }
     }
+    // 先让对端清计数并准备 reader，再用本端 writer 发送图样。
     is(1.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -423,6 +432,7 @@ class RxD2CEyeWidthSweepResponder(
         nextState := 2.U
       }
     }
+    // 读取对端结果供控制器判断下一步。step 重复，doneStepping 结束。
     is(2.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -450,6 +460,7 @@ class RxD2CEyeWidthSweepResponder(
         }
       }
     }
+    // 发送 Sweep Done 通知，当前消息构造没有填入左右边沿数据。
     is(3.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -469,6 +480,7 @@ class RxD2CEyeWidthSweepResponder(
         nextState := 4.U
       }
     }
+    // 完成 RX 眼宽扫描 END 交换后释放 writer。
     is(4.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(

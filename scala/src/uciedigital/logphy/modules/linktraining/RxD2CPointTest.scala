@@ -25,6 +25,7 @@ class RxInitPtTestRequesterInterfaceIO(afeParams: AfeParams) extends Bundle {
   val patternType = Output(PatternSelect())
 }
 
+// 本端 RX 发起点测并用 reader 比较，图样由对端 TX 发过来。
 class RxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
     extends Module {
   val io = IO(new Bundle {
@@ -66,11 +67,13 @@ class RxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
     VecInit(Seq.fill(afeParams.mbLanes)(false.B))
   )
   switch(comparisonModeReg) {
+    // 对端要求清计数时启动 reader，然后确认接收端已经准备好。
     is(1.U) { // Aggregate comparison
       rxInitPtTestLocalResults(
         0
       ) := io.patternReaderIo.resp.bits.aggregateStatus
     }
+    // 启动 RX 发起的旁带流程，保存本地比较模式和阈值。
     is(0.U) { // Per-lane comparison
       for (i <- 0 until afeParams.mbLanes) {
         rxInitPtTestLocalResults(i) := io.patternReaderIo.resp.bits
@@ -124,6 +127,7 @@ class RxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
 
   currentState := nextState
   switch(currentState) {
+    // 记录对端给出的发送相位值，并应答测试起始。
     is(0.U) {
       when(io.start) {
         resultValid := false.B
@@ -149,6 +153,7 @@ class RxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
         }
       }
     }
+    // 先发送清计数请求，等对端 reader 应答后再启动 writer。
     is(1.U) {
       sbMsgExchanger.io.rxRefBitPattern.valid := true.B
       sbMsgExchanger.io.rxRefBitPattern.bits := SBM.LFSR_CLEAR_ERROR_REQ
@@ -166,6 +171,7 @@ class RxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
         nextState := 2.U
       }
     }
+    // 收到对端发完图样的通知后停止 reader，保存本地结果并回复。
     is(2.U) {
       assert(
         io.patternReaderIo.req.ready === false.B,
@@ -196,6 +202,7 @@ class RxD2CPointTestRequester(afeParams: AfeParams, sbParams: SidebandParams)
         nextState := 3.U
       }
     }
+    // 用结束报文收尾，然后释放 reader。
     is(3.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -227,6 +234,7 @@ class RxInitPtTestResponderInterfaceIO extends Bundle {
   val patternType = Output(PatternSelect())
 }
 
+// 接收对端 RX 发来的开始请求，在本端启动 writer 发送图样。
 class RxD2CPointTestResponder(afeParams: AfeParams, sbParams: SidebandParams)
     extends Module {
   val io = IO(new Bundle {
@@ -325,6 +333,7 @@ class RxD2CPointTestResponder(afeParams: AfeParams, sbParams: SidebandParams)
         nextState := 2.U
       }
     }
+    // 图样发完后告诉对端 TX Count Done，让它可以结束比较。
     is(2.U) {
       sbMsgExchanger.io.req.valid := true.B
       sbMsgExchanger.io.req.bits := SBMsgCreate(
@@ -341,6 +350,7 @@ class RxD2CPointTestResponder(afeParams: AfeParams, sbParams: SidebandParams)
       }
 
     }
+    // 收到结束请求后回复并释放 writer。
     is(3.U) {
       sbMsgExchanger.io.rxRefBitPattern.valid := true.B
       sbMsgExchanger.io.rxRefBitPattern.bits := SBM.END_RX_INIT_D2C_POINT_TEST_REQ

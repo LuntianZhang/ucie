@@ -16,6 +16,7 @@ class RDIWakeHsResponderCtrlIO extends Bundle {
   val clocksUngatedAndStable = Input(Bool()) // From Clock Control Unit
 }
 
+// Adapter 先发 lpWakeReq。LogPHY 负责等本端时钟就绪，再给 plWakeAck。
 class RDIWakeHandshakeResponder() extends Module {
   val io = IO(new Bundle {
     val ctrl = new RDIWakeHsResponderCtrlIO()
@@ -43,6 +44,7 @@ class RDIWakeHandshakeResponder() extends Module {
         nextState := State.sUNGATE
       }
     }
+    // 提出解门控请求，等待 PHY 状态里的时钟稳定标志。
     is(State.sUNGATE) {
       io.ctrl.ungateClocks := true.B
       // Rule 2: Wait for clocks to be ready + bubble cycle
@@ -50,11 +52,13 @@ class RDIWakeHandshakeResponder() extends Module {
         nextState := State.sACK_ASSERT
       }
     }
+    // 看到时钟稳定后切到下一状态拉高 ACK，回送唤醒已可用。
     is(State.sACK_ASSERT) {
       io.ctrl.ungateClocks := true.B
       io.rdi.plWakeAck := true.B
       nextState := State.sWAKE_ACTIVE
     }
+    // 在 Adapter 撤销唤醒请求之前，继续保持时钟请求和 ACK。
     is(State.sWAKE_ACTIVE) {
       io.ctrl.ungateClocks := true.B
       io.rdi.plWakeAck := true.B
@@ -63,6 +67,7 @@ class RDIWakeHandshakeResponder() extends Module {
         nextState := State.sACK_DEASSERT
       }
     }
+    // 先看到 Adapter 请求下降，再撤 ACK 并回到空闲。
     is(State.sACK_DEASSERT) {
       // Drop ack only after req is low
       io.rdi.plWakeAck := false.B

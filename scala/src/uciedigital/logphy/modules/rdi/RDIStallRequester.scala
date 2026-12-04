@@ -17,6 +17,7 @@ class RDIStallRequesterCtrlIO extends Bundle {
   val inIdle = Output(Bool()) // Indicates handshake is fully reset
 }
 
+// LogPHY 请求暂停，Adapter 在自己的主带暂停流程完成后返回确认。
 class RDIStallRequester() extends Module {
   val io = IO(new Bundle {
     val ctrl = new RDIStallRequesterCtrlIO()
@@ -44,6 +45,7 @@ class RDIStallRequester() extends Module {
   io.ctrl.inIdle := currentState === State.sIDLE
 
   switch(currentState) {
+    // 只在旧确认已经拉低时接受新暂停请求，避免误用上一轮确认。
     is(State.sIDLE) {
       // Rule 2: A rising edge on pl_stallreq must ONLY occur when lp_stallack is de-asserted.
       // Gate the start condition with `!io.rdi.lpStallAck` to guarantee this.
@@ -51,6 +53,7 @@ class RDIStallRequester() extends Module {
         nextState := State.sWAIT_ACK_ASSERT
       }
     }
+    // 保持 plStallReq，等 Adapter 返回 lpStallAck。
     is(State.sWAIT_ACK_ASSERT) {
       io.rdi.plStallReq := true.B
 
@@ -59,6 +62,7 @@ class RDIStallRequester() extends Module {
         nextState := State.sSTALLED
       }
     }
+    // lpStallAck 已收到，isStalled 告知外层握手进入保持阶段。
     is(State.sSTALLED) {
       io.rdi.plStallReq := true.B
       io.ctrl.isStalled := true.B
@@ -69,6 +73,7 @@ class RDIStallRequester() extends Module {
         nextState := State.sWAIT_ACK_DEASSERT
       }
     }
+    // 请求先拉低，确认随之拉低后才接受下一轮暂停。
     is(State.sWAIT_ACK_DEASSERT) {
       // Rule 3: A falling edge on pl_stallreq must only occur when lp_stallack is asserted.
       // By entering this state, plStallReq falls to false.B. Because we came from sSTALLED,

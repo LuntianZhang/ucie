@@ -11,6 +11,7 @@ import chisel3._
 import chisel3.util._
 
 // IOs are relative to the PhyLaneTrainer
+// 接口描述 MBTRAIN 可调用的校准、点测和眼宽测试，以及完成状态和逐 lane 结果。
 class MbTrainTestIntf(afeParams: AfeParams) extends Bundle {
   val txSelfCalStart = Input(Bool())
   val rxClkCalStart = Input(Bool())
@@ -83,6 +84,7 @@ class PhyTrainIO(afeParams: AfeParams) extends Bundle {
   }
 }
 
+// 连接 PHY 返回的 TX 自校准完成，并用计数窗口对 RX 时钟校准给出完成反馈。
 class PhyLaneTrainer(afeParams: AfeParams) extends Module {
   val io = IO(new Bundle {
     val phyTrainIo = new PhyTrainIO(afeParams)
@@ -96,6 +98,7 @@ class PhyLaneTrainer(afeParams: AfeParams) extends Module {
   // Recieves BER results to check if whether to do another test
   // Registers that hold the correct encoding lives here
   // RXCLKCAL settle window. Must stay under the deserializer's 512-cycle idle timeout.
+  // RXCLKCAL 请求持续时累计等待周期，撤销请求后计数清零。
   val rxClkCalDwell = 64
   val rxClkCalCounter = RegInit(0.U(log2Ceil(rxClkCalDwell + 1).W))
   when(io.phyTrainIo.mbTrain.rxClkCalStart) {
@@ -108,6 +111,7 @@ class PhyLaneTrainer(afeParams: AfeParams) extends Module {
 
   io.phyTrainIo.mbTrain.txSelfCalDone := io.txSelfCalDone
   io.phyTrainIo.mbTrain.rxClkCalDone := rxClkCalCounter === rxClkCalDwell.U
+  // 可选自适应测试目前直接报告完成。MBINIT 的自校准完成位和眼扫步进也在这里固定。
   io.phyTrainIo.mbTrain.req.start := false.B
   io.phyTrainIo.mbTrain.req.testKind := TrainingTestType.Either
   // No calibration hardware, so a capable state completes without running a test.

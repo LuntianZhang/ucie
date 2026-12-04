@@ -12,6 +12,7 @@ import edu.berkeley.cs.uciedigital.sideband._
 import chisel3._
 import chisel3.util._
 
+// 为状态机记住当前消息是否已发送、预期消息是否已收到，一轮结束后由 clear 重新开始。
 class SidebandMessageExchanger(sbParams: SidebandParams) extends Module {
   val io = IO(new Bundle {
     // io.req.valid and io.rxRefBitPattern.valid is decoupled because
@@ -33,6 +34,7 @@ class SidebandMessageExchanger(sbParams: SidebandParams) extends Module {
   io.resp.bits := io.sbLaneIo.rx.bits.data
   io.resp.valid := false.B
 
+  // 直到 TX ready 为高才记为已发送。上游在握手前应保持 req.valid 和报文内容。
   io.sbLaneIo.tx.valid := !msgSent && io.req.valid // io.req.valid should be sticky
   io.sbLaneIo.tx.bits.data := io.req.bits
   io.sbLaneIo.rx.ready := false.B
@@ -42,6 +44,7 @@ class SidebandMessageExchanger(sbParams: SidebandParams) extends Module {
   }
 
   when(
+    // 只有匹配参考消息的 RX 才拉高 ready；resp.valid 在接收这拍有效。
     !msgReceived && io.sbLaneIo.rx.valid && io.rxRefBitPattern.valid &&
       SBMsgCompare(io.sbLaneIo.rx.bits.data, io.rxRefBitPattern.bits)
   ) {
@@ -54,6 +57,7 @@ class SidebandMessageExchanger(sbParams: SidebandParams) extends Module {
     io.resp.valid := true.B
   }
 
+  // 清除的是本轮发送和接收记录。调用者切换到下一组操作时可重新使用同一个收发器。
   when(io.clear) {
     msgSent := false.B
     msgReceived := false.B

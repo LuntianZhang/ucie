@@ -2,6 +2,7 @@ package edu.berkeley.cs.uciedigital.logphy
 
 import chisel3._
 
+// 将相位、模式、迭代次数、误差阈值等参数装入训练请求接口。
 class LinkOperationParameters extends Bundle {
   /*
     Clock Phase control at Transmitter
@@ -57,6 +58,7 @@ class LinkOperationParameters extends Bundle {
   val comparisonMode = Input(UInt(1.W))
 }
 
+// PERLANE 给每根 lane 各自的结果，AGGREGATE 将参与比较的 lane 合成一个结果。
 object ComparisonMode extends ChiselEnum {
   val PERLANE, AGGREGATE = Value
 }
@@ -70,11 +72,13 @@ object MsgSource extends ChiselEnum {
   val PATTERN_GENERATOR, SB_MSG = Value
 }
 
+// 训练状态机使用的大阶段，用它区分 RESET、训练、业务和错误恢复。
 object LTState extends ChiselEnum {
   val sRESET, sSBINIT, sMBINIT, sMBTRAIN, sLINKINIT, sACTIVE, sPHYRETRAIN,
       sTRAINERROR, sL1_L2 = Value
 }
 
+// 对外可读的详细状态编码，进一步区分 MBINIT 与 MBTRAIN 的子阶段。
 object LTSMState extends ChiselEnum {
   val sRESET = Value("h00".U)
   val sSBINIT = Value("h01".U)
@@ -104,12 +108,14 @@ object LTSMState extends ChiselEnum {
   val sL1_L2 = Value("h19".U)
 }
 
+// 重训双方使用三位编码交换建议从哪个 MBTRAIN 阶段继续。
 object RetrainEncoding {
   val TXSELFCAL = "b001".U(3.W)
   val SPEEDIDLE = "b010".U(3.W)
   val REPAIR = "b100".U(3.W)
 }
 
+// 设置主带 lane 数、每根 lane 的并行字宽度以及 PHY 侧选择相位的位宽。
 case class AfeParams(
     // sbSerializerRatio: Int = 1,
     // sbWidth: Int = 1,
